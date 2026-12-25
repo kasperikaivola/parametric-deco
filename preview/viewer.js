@@ -18,7 +18,7 @@
   const transform = (m, v) => [0, 1, 2].map(r => m[r][0] * v[0] + m[r][1] * v[1] + m[r][2] * v[2] + m[r][3]);
   const colors = {
     'led-tie': [210, 213, 216], 'led-cable': [70, 80, 90], 'led-strip': [240, 210, 60],
-    'led-tray': [80, 145, 160], 'led-pad': [70, 120, 145], 'led-jaw': [80, 145, 160], 'led-input': [80, 145, 160],
+    'led-tray': [80, 145, 160], 'led-pad': [70, 120, 145], 'led-jaw': [80, 145, 160], 'led-input': [80, 145, 160], 'led-rail': [80, 145, 160],
     spine: [176, 122, 70], rib: [224, 178, 118], closure: [201, 155, 98], armour: [211, 166, 109],
     cap: [221, 177, 119], blade: [228, 186, 124], register: [151, 108, 64], retainer: [190, 96, 62],
     spacer: [163, 116, 70], 'mounting-hardware': [138, 172, 192],

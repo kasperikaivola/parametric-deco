@@ -19,12 +19,17 @@ from .geometry.symmetry import kind as symmetry_kind, matrices, mapped_id, canon
 KEY = 'lighting_supplement'
 LEGACY_LIGHTING = {'emission': 'underside', 'min_segment_leds': None, 'min_throw_mm': 10,
                    'wire_mohm_per_m': 53, 'max_voltage_drop_pct': 8}
+# Defaults that changed or arrived with the rail layout, as older supplements meant them.
+BEFORE_RAILS = {'layout': 'clamps', 'max_leds': 180, 'min_run_leds': 5, 'max_run_leds': 60,
+                'min_hidden_deg': 45}
 ROLES = {'led-tray', 'led-pad', 'led-jaw', 'led-input'}
 RETENTION_REVISION = 'checked-tie-path-v2'
 TIE_WIDTH = 2.5
 TIE_THICKNESS = LED_TIE_THICKNESS_MM
 TIE_HEAD = LED_TIE_HEAD_MM
 INPUT_CABLE_DIAMETER = 5.0
+CLAMP_HOSTS = ('armour', 'cap', 'closure', 'spine')
+AUTO_CLAMP_LEDS = 6
 
 
 def prepare_inventory(config, inventory):
@@ -385,12 +390,70 @@ def _throw(assembly, segment, existing):
     return face - max(tops)
 
 
+def power_plan(light, ordered, jumpers, feed_route):
+    """Injection groups along the data chain, their feeds and estimated voltage drops.
+
+    ``feed_route`` gives (cut length, waypoints) from the input to one segment. Jumpers that
+    enter a new group lose their V+ wire, so branch fuses are never bridged.
+    """
+    def amps(segment):
+        return segment['led_count']*light.current_per_led_ma/1000
+
+    current = sum(s['led_count'] for s in ordered)*light.current_per_led_ma/1000
+    if any(amps(s) > light.injection_limit_a + 1e-9 for s in ordered):
+        raise ValueError('lighting: one segment exceeds injection_limit_a; shorten segment')
+    branches, group, load = [], [], 0.0
+    for s in ordered:
+        if group and load + amps(s) > light.injection_limit_a + 1e-9:
+            branches.append(group)
+            group, load = [], 0.0
+        group.append(s['segment_id'])
+        load += amps(s)
+    if group:
+        branches.append(group)
+    starts = {group[0] for group in branches}
+    for jumper in jumpers:
+        if jumper['to'] in starts:
+            jumper['signals'] = ['DATA', 'GND']
+    lookup = {s['segment_id']: s for s in ordered}
+    jumper_to = {j['to']: j for j in jumpers}
+    ohm_per_mm = light.wire_mohm_per_m/1e6
+    feeds = []
+    for group in branches:
+        group_current = sum(amps(lookup[g]) for g in group)
+        feed_mm, waypoints = feed_route(group[0])
+        # Round trip (V+ and GND) along the feed, then along each V+ jumper carrying
+        # the remaining group load; strip copper itself is ignored for short segments.
+        drop, remaining = 2*feed_mm*ohm_per_mm*group_current, group_current
+        for g in group[1:]:
+            remaining -= amps(lookup[jumper_to[g]['from']])
+            drop += 2*jumper_to[g]['minimum_cut_length_mm']*ohm_per_mm*remaining
+        feeds.append({'from': 'input', 'to': group[0], 'signals': ['V+', 'GND'],
+                      'segment_ids': group, 'estimated_current_a': group_current,
+                      'required_wire_continuous_a': group_current*1.25,
+                      'waypoints_mm': waypoints,
+                      'minimum_cut_length_mm': feed_mm,
+                      'estimated_voltage_drop_v': drop,
+                      'estimated_voltage_drop_pct': 100*drop/light.voltage_v,
+                      'fuse': 'select below wire/connector rating and above normal load'})
+    return {
+        'voltage_v': light.voltage_v, 'estimated_max_current_a': current,
+        'estimated_max_power_w': current*light.voltage_v,
+        'input_connector_required_continuous_a': current*1.25,
+        'injection_groups': branches, 'feeds': feeds,
+        'wire_mohm_per_m': light.wire_mohm_per_m,
+        'worst_voltage_drop_pct': max(f['estimated_voltage_drop_pct'] for f in feeds),
+        'longest_data_jumper_mm': max(j['minimum_cut_length_mm'] for j in jumpers),
+        'branch_limit_a': light.injection_limit_a,
+        'topology': 'fused internal branches from the ONE bottom input; common ground'}, jumpers
+
+
 def _generate(config, assembly):
     light = config.lighting
     definitions, instances, segments = [], [], []
     existing = [(i, assembly.definition_for(i)) for i in assembly.instances]
     # One per module per pass prevents dense head stacks monopolising the budget.
-    hosts = [i for i in assembly.instances if i.role in ('armour', 'cap', 'closure', 'spine')
+    hosts = [i for i in assembly.instances if i.role in CLAMP_HOSTS
              and i.transform[2][2] > .999]
     modules = sorted({i.module_id for i in hosts})
     if len(modules) > light.max_segments:
@@ -562,53 +625,17 @@ def _generate(config, assembly):
                         'routing_status': 'manual_dress_around_structure_required'})
         previous, source = s['strip_end_mm'], s['segment_id']
         ordered.append(s)
-    current = sum(s['led_count'] for s in ordered)*light.current_per_led_ma/1000
+    def feed_route(name):
+        destination = next(s for s in ordered if s['segment_id'] == name)['strip_start_mm']
+        return (math.ceil(math.dist(anchor['emitter_position_mm'], destination)
+                          + light.wire_slack_mm), [anchor['emitter_position_mm'], destination])
 
-    def amps(segment):
-        return segment['led_count']*light.current_per_led_ma/1000
-
-    if any(amps(s) > light.injection_limit_a for s in ordered):
-        raise ValueError('lighting: one segment exceeds injection_limit_a; shorten segment')
-    branches, group, load = [], [], 0.0
-    for s in ordered:
-        if group and load + amps(s) > light.injection_limit_a + 1e-12:
-            branches.append(group)
-            group, load = [], 0.0
-        group.append(s['segment_id'])
-        load += amps(s)
-    if group:
-        branches.append(group)
-    starts = {group[0] for group in branches}
-    for jumper in jumpers:
-        if jumper['to'] in starts:
-            jumper['signals'] = ['DATA', 'GND']
-    segment_lookup = {s['segment_id']: s for s in ordered}
-    jumper_to = {j['to']: j for j in jumpers}
-    ohm_per_mm = light.wire_mohm_per_m/1e6
-    feeds = []
-    for group in branches:
-        destination = segment_lookup[group[0]]['strip_start_mm']
-        group_current = sum(amps(segment_lookup[g]) for g in group)
-        feed_mm = math.ceil(math.dist(anchor['emitter_position_mm'], destination)
-                            + light.wire_slack_mm)
-        # Round trip (V+ and GND) along the feed, then along each V+ jumper carrying
-        # the remaining group load; strip copper itself is ignored for short segments.
-        drop, remaining = 2*feed_mm*ohm_per_mm*group_current, group_current
-        for g in group[1:]:
-            remaining -= amps(segment_lookup[jumper_to[g]['from']])
-            drop += 2*jumper_to[g]['minimum_cut_length_mm']*ohm_per_mm*remaining
-        feeds.append({'from': 'input', 'to': group[0], 'signals': ['V+', 'GND'],
-                      'segment_ids': group, 'estimated_current_a': group_current,
-                      'required_wire_continuous_a': group_current*1.25,
-                      'waypoints_mm': [anchor['emitter_position_mm'], destination],
-                      'minimum_cut_length_mm': feed_mm,
-                      'estimated_voltage_drop_v': drop,
-                      'estimated_voltage_drop_pct': 100*drop/light.voltage_v,
-                      'fuse': 'select below wire/connector rating and above normal load'})
+    power, jumpers = power_plan(light, ordered, jumpers, feed_route)
     for segment in ordered:
         segment['throw_mm'] = _throw(assembly, segment, existing)
     metadata = {
-        'schema_version': 1, 'units': 'mm', 'config': asdict(light), 'segments': ordered,
+        'schema_version': 1, 'units': 'mm', 'layout': 'clamps', 'config': asdict(light),
+        'segments': ordered,
         'retention_revision': RETENTION_REVISION,
         'density': {'requested_max_segments': light.max_segments,
                     'achieved_segments': len(ordered), 'per_module': counts,
@@ -630,15 +657,7 @@ def _generate(config, assembly):
                   'bolt_envelopes': anchor['bolt_envelopes'],
                   'strain_relief': 'two reusable cable ties through input tray slots',
                   'port_semantics': 'controller serial pixel data input; NOT firmware programming'},
-        'power': {'voltage_v': light.voltage_v, 'estimated_max_current_a': current,
-                  'estimated_max_power_w': current*light.voltage_v,
-                  'input_connector_required_continuous_a': current*1.25,
-                  'injection_groups': branches, 'feeds': feeds,
-                  'wire_mohm_per_m': light.wire_mohm_per_m,
-                  'worst_voltage_drop_pct': max(f['estimated_voltage_drop_pct'] for f in feeds),
-                  'longest_data_jumper_mm': max(j['minimum_cut_length_mm'] for j in jumpers),
-                  'branch_limit_a': light.injection_limit_a,
-                  'topology': 'fused internal branches from the ONE bottom input; common ground'},
+        'power': power,
         'bom': [
             {'item': 'M3 through bolts', 'quantity': 2*(len(segments)+1),
              'variants': [{'length_mm': length, 'quantity': 2*sum(
@@ -663,6 +682,31 @@ def _generate(config, assembly):
                                                     'thermal', 'Wire_Arena')},
     }
     return definitions, instances, metadata
+
+
+def _design(config, assembly):
+    """New lighting parts in the requested layout."""
+    light = config.lighting
+    if light.layout != 'clamps':
+        from .lighting_rails import generate
+        rails = generate(config, assembly)
+        if rails and (light.layout == 'rails'
+                      or rails[2]['density']['led_count'] >= light.max_segments*light.segment_leds):
+            return rails
+        if light.layout == 'rails':
+            raise ValueError('lighting: no room for hidden rails on the board; use layout "auto" '
+                             'or "clamps", lower min_run_leds, or raise the relief depth')
+        # Rails do not fit this design. Give every module a clamp, with the longest strip each
+        # edge takes instead of single LEDs.
+        modules = {i.module_id for i in assembly.instances if i.role in CLAMP_HOSTS
+                   and i.transform[2][2] > .999}
+        light = replace(light, max_segments=max(light.max_segments, len(modules)))
+        if light.segment_leds == 1 and light.min_segment_leds is None:
+            most = int(light.injection_limit_a*1000/light.current_per_led_ma + 1e-9)
+            light = replace(light, segment_leds=max(1, min(AUTO_CLAMP_LEDS, most)),
+                            min_segment_leds=1)
+        config = replace(config, lighting=light)
+    return _generate(config, assembly)
 
 
 def placement_fingerprint(assembly):
@@ -693,8 +737,12 @@ def add_lighting(config, build, original_inventory=None, saved=None):
     if saved:
         # Supplements saved before the emission/length/wiring controls existed were
         # all built with the underside layout and fixed segment lengths.
-        stored = {**LEGACY_LIGHTING, **saved['config']}
-        if stored != asdict(config.lighting) or saved['base_assembly_hash'] != identity:
+        stored = {**LEGACY_LIGHTING, **BEFORE_RAILS, **saved['config']}
+        wanted = asdict(config.lighting)
+        if wanted['layout'] == 'auto':
+            # "auto" accepts whichever layout the saved parts already have.
+            wanted['layout'] = stored['layout']
+        if stored != wanted or saved['base_assembly_hash'] != identity:
             hint = ''
             if stored.get('emission') != config.lighting.emission:
                 hint = f" (saved carriers use emission={stored.get('emission')!r})"
@@ -704,7 +752,7 @@ def add_lighting(config, build, original_inventory=None, saved=None):
         definitions, instances = supplemental.definitions, supplemental.instances
         metadata = saved['metadata']
     else:
-        definitions, instances, metadata = _generate(config, build.assembly)
+        definitions, instances, metadata = _design(config, build.assembly)
         supplemental = Inventory(tuple(definitions), tuple(instances))
         saved = {'config': asdict(config.lighting), 'base_assembly_hash': identity,
                  'base_layout_none': build.inventory.layout is None,
@@ -726,10 +774,18 @@ def add_lighting(config, build, original_inventory=None, saved=None):
     return replace(build, assembly=assembly, fabrication_parts=(*build.fabrication_parts,
                    *definitions), inventory=inventory, warnings=(*build.warnings,
                    'LED physical fit, optical, electrical/thermal and Wire/Arena checks NOT RUN.',
-                   'Lighting jumper lines are routing guides; manually dress and secure cables.',
-                   f"Lighting density: {len(metadata['segments'])}/{config.lighting.max_segments} "
-                   'requested maximum segments; see capacity_limited and per_module counts.',
+                   *_density_notes(config, metadata),
                    *_electrical_warnings(config, metadata)))
+
+
+def _density_notes(config, metadata):
+    if metadata.get('layout') == 'rails':
+        d = metadata['density']
+        return (f"Lighting: {d['led_count']} LEDs on {d['achieved_segments']} hidden rails, "
+                f"limit {d['requested_max_leds']}.",)
+    return ('Lighting jumper lines are routing guides; manually dress and secure cables.',
+            f"Lighting density: {len(metadata['segments'])}/{config.lighting.max_segments} "
+            'requested maximum segments; see capacity_limited and per_module counts.')
 
 
 def _electrical_warnings(config, metadata):
@@ -752,6 +808,25 @@ def _electrical_warnings(config, metadata):
     return warnings
 
 
+def _rail_strip(segment, config):
+    """The purchased strip standing on its rail edge, as a bent band."""
+    from shapely.geometry import LineString
+    path, side = np.asarray(segment['path_mm']), np.asarray(segment['emission_direction'][:2])
+    middle = len(path)//2
+    u = path[min(middle+1, len(path)-1)] - path[middle-1]
+    left = u[0]*side[1] - u[1]*side[0] > 0
+    band = LineString(path).buffer((1 if left else -1)*config['strip_thickness_mm'],
+                                   single_sided=True, join_style='round')
+    centre = np.round(path[middle], 3)
+    name = segment['segment_id'] + '-purchased-strip'
+    part = PartDefinition.from_polygon(name, affinity.translate(band, *-centre),
+                                       config['strip_width_mm'], kind='led-strip')
+    low = segment['strip_start_mm'][2] - config['strip_width_mm']/2
+    return part, PartInstance(name, name, part.revision, (
+        (1, 0, 0, centre[0]), (0, 1, 0, centre[1]), (0, 0, 1, low), (0, 0, 0, 1)),
+        segment['module_id'], 'led-strip')
+
+
 def preview_assembly(assembly):
     """Add purchased-strip dimensional proxies only to views; never to cut inventory."""
     if not assembly.lighting:
@@ -759,6 +834,11 @@ def preview_assembly(assembly):
     definitions, instances = list(assembly.definitions), list(assembly.instances)
     config = assembly.lighting['config']
     for segment in assembly.lighting['segments']:
+        if segment.get('layout') == 'rail':
+            part, inst = _rail_strip(segment, config)
+            definitions.append(part)
+            instances.append(inst)
+            continue
         x0, y0, x1, y1 = segment['strip_local_bounds_mm']
         part = PartDefinition.from_polygon(segment['segment_id']+'-purchased-strip',
                                            box(x0, y0, x1, y1),
@@ -775,7 +855,7 @@ def preview_assembly(assembly):
                                        tuple(map(tuple, pose)), next(i.module_id for i in assembly.instances
                     if i.instance_id == segment['host_instance']), 'led-strip'))
     for clamp in [*assembly.lighting['segments'], assembly.lighting['input']]:
-        for inst, part in retention_geometry(clamp):
+        for inst, part in retention_geometry(clamp) if clamp.get('retention') else ():
             definitions.append(part)
             instances.append(inst)
     return replace(assembly, definitions=tuple(definitions), instances=tuple(instances))
