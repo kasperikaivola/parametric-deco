@@ -36,35 +36,8 @@ def pulse_reference(coordinate, edge, time, speed, phase, width):
 
 
 def projection_shader(projection):
-    from .settings import EFFECTS, COORDINATES, RANGES
-    values = asdict(projection)
-    entries = [{"NAME": name, "TYPE": "image"} for name in
-               ("localData", "worldData", "worldFineData", "edgeData")]
-    for key in ('effect', 'coordinate'):
-        options = EFFECTS if key == 'effect' else COORDINATES
-        entries.append({"NAME": key, "TYPE": "long", "VALUES": list(range(len(options))),
-                        "LABELS": list(options), "DEFAULT": options.index(values[key])})
-    for key in ('speed', 'phase', 'repeats', 'width', 'softness', 'edge_width', 'brightness'):
-        name = 'edgeWidth' if key == 'edge_width' else key
-        lo, hi = RANGES[key]
-        entries.append({"NAME": name, "TYPE": "float", "MIN": lo, "MAX": hi,
-                        "DEFAULT": values[key]})
-    entries.append({"NAME": "edgeOnly", "TYPE": "bool", "DEFAULT": projection.edge_only})
-    for key in ('color', 'background'):
-        entries.append({"NAME": key, "TYPE": "color", "DEFAULT": values[key]})
-    header = {"ISFVSN": "2", "DESCRIPTION": "Parametric Deco configurable surface content",
-              "CATEGORIES": ["Generator"], "INPUTS": entries}
-    shared = resources.files('parametric_deco.resources').joinpath('projection.glsl').read_text()
-    return '/*' + json.dumps(header, indent=2) + '*/\n' + shared + """
-void main() {
-    vec4 local = IMG_NORM_PIXEL(localData, isf_FragNormCoord);
-    vec4 world = IMG_NORM_PIXEL(worldData, isf_FragNormCoord);
-    vec4 fine = IMG_NORM_PIXEL(worldFineData, isf_FragNormCoord);
-    world.rgb = (255.0 * world.rgb + fine.rgb - 0.5) / 255.0;
-    vec4 edge = IMG_NORM_PIXEL(edgeData, isf_FragNormCoord);
-    gl_FragColor = decoEffect(local, world, edge, TIME);
-}
-"""
+    from .shader import isf_source
+    return isf_source(projection)
 
 
 def export_projector_map(assembly, atlas, projection, out_dir):
@@ -76,8 +49,10 @@ def export_projector_map(assembly, atlas, projection, out_dir):
     out = Path(out_dir) / "projector"
     out.mkdir(parents=True, exist_ok=True)
     for name, image in images.items():
-        image.save(out / atlas.manifest["inputs"][name], compress_level=1)
+        image.save(out / {**atlas.manifest["inputs"], "artworkImage": "artwork.png"}[name],
+                   compress_level=1)
     (out / "projection.fs").write_text(projection_shader(projection))
+    (out / "projection.json").write_text(json.dumps(asdict(projection), indent=2) + "\n")
     (out / "projector.json").write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
     return record
 

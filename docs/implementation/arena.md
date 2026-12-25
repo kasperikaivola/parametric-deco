@@ -54,7 +54,10 @@ Primary references read 2026-10-27:
 
 ## Quick route: one slice for the whole artwork
 
-Set `projection.projector_mm` to the measured lens position and export. Use the images
+Set `projection.projector_mm` to the measured lens position and export.
+Without Wire: `parametric-deco render BUILD --out show.mov --codec hap` gives a seamless
+clip of this view. Load it in Arena as an ordinary clip and corner-pin its slice as below.
+With Wire, content stays live: Use the images
 in `projection/projector/` instead of the atlas images in the steps above, show
 `calibration.png`, and corner-pin a single slice until its contours meet the board
 outline. Depth is already compensated, see [projector view](visual-data.md#projector-view).

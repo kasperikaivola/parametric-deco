@@ -91,19 +91,20 @@ Finite parameter choices use dropdowns: styles, arrangements, symmetry, posture,
 booleans, supported voltages and small integer ranges. Optional integer overrides
 include **Automatic (null)**. Compound lists and objects retain JSON editing.
 
-The **Projection** tab controls pulse, radial rings, checker and solid content.
-Coordinates are cross-part path, local U/V, normalized world X/Y/Z and radial
-distance. Settings include signed speed, phase, repeats, pulse width, softness,
-edge masking/width (0.01 = 1 mm), RGBA foreground/background, brightness and the
-projector position in mm used for exported projector-view images. Colors are four
-numbers in 0..1. Enable projection to show the content on actual selected faces;
-orbit, zoom and picking remain available. The viewer's show and play/pause buttons
-change the preview. Saved content settings are edited in the Projection tab.
+The **Projection** tab edits [layered content](projection-content.md). **Choose a look**
+replaces the content with a named look and keeps the measured projector position. The layer
+list selects what the controls below edit: layer 1 is the base, up to five overlays follow
+with their own blending and opacity. **Add**, **Copy**, **Remove** and **Up** manage them.
+Colours open a picker with alpha; the palette takes up to three further colour stops.
+Tempo, grading, atlas size, board projection and the projector position are at the bottom.
+Enable **Show content** to see it on the actual selected faces; orbit, zoom and picking
+remain available. In the viewer, **Look**, **Light level**, **Room light** and the layer
+checkboxes only change the preview; saved settings are edited in the Projection tab.
 
 The WebGL renderer and exported ISF use the same GLSL function. Meshes and data
 textures upload once per scene; animation updates GPU uniforms. Content edits do
-not rebuild CAD, reload the page or reset the camera. Atlas dimensions and face
-selection repack in a worker from the last validated assembly, without CAD
+not rebuild CAD, reload the page or reset the camera. Atlas dimensions, face
+selection, part patterns and board projection repack in a worker from the last validated assembly, without CAD
 construction. Static assembly viewing remains available without WebGL.
 
 Settings live in the optional schema-v2 `projection` object. Older requests use

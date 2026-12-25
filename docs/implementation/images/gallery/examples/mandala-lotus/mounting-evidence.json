@@ -1,0 +1,2822 @@
+{
+  "backplate": {
+    "backplate": {
+      "rotation_deg": 22.5,
+      "sides": 8
+    },
+    "definition_id": "backplate",
+    "fingerprint": "64a19588a6bd4cc032bcdc00426c8ff8a9c9537610e8a0a56d8c0c38f1e86958",
+    "grid": {
+      "edge_margin_mm": 15,
+      "hole_diameter_mm": 6.5,
+      "offset_mm": 25,
+      "origin_x_mm": 0,
+      "origin_y_mm": 0,
+      "pitch_x_mm": 50,
+      "pitch_y_mm": 43.30127018922193
+    },
+    "grid_hole_count": 361,
+    "size_mm": [
+      1000,
+      1000
+    ],
+    "standard": "universal-triangular-board-v3",
+    "stock_mm": 6
+  },
+  "end_supports": {
+    "all_parts_reach_backplate": true,
+    "revision": "triangular-symmetric-mounts-v3",
+    "spans": [
+      {
+        "part_id": "tier1-0-plate",
+        "path_endpoints_mm": [
+          [
+            145.44900449503123,
+            0.0
+          ],
+          [
+            484.8300149834374,
+            65.33084451901819
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584334,
+        "placed_station_fractions": [
+          0.0794991413343759,
+          0.24217850689572576,
+          0.4435382898023932,
+          0.8166208342259875
+        ],
+        "station_ids": [
+          "end-clamp-3",
+          "end-clamp-6",
+          "end-clamp-17",
+          "end-clamp-20"
+        ]
+      },
+      {
+        "part_id": "tier1-2-plate",
+        "path_endpoints_mm": [
+          [
+            -72.72450224751562,
+            125.96253284785405
+          ],
+          [
+            -298.9931784958798,
+            387.2096872333377
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584334,
+        "placed_station_fractions": [
+          0.07949914133437591,
+          0.2421785068957258,
+          0.4435382898023931,
+          0.8166208342259876
+        ],
+        "station_ids": [
+          "end-clamp-4",
+          "end-clamp-7",
+          "end-clamp-15",
+          "end-clamp-18"
+        ]
+      },
+      {
+        "part_id": "tier1-4-plate",
+        "path_endpoints_mm": [
+          [
+            -72.72450224751562,
+            -125.96253284785405
+          ],
+          [
+            -185.8368364875576,
+            -452.54053175235595
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584335,
+        "placed_station_fractions": [
+          0.07949914133437594,
+          0.2421785068957257,
+          0.44353828980239274,
+          0.8166208342259875
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-8",
+          "end-clamp-16",
+          "end-clamp-19"
+        ]
+      },
+      {
+        "part_id": "tier1-1-plate",
+        "path_endpoints_mm": [
+          [
+            72.72450224751563,
+            125.96253284785405
+          ],
+          [
+            185.83683648755766,
+            452.54053175235595
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584335,
+        "placed_station_fractions": [
+          0.24217850689572568,
+          0.44353828980239274,
+          0.8166208342259874
+        ],
+        "station_ids": [
+          "end-clamp-9",
+          "end-clamp-12",
+          "end-clamp-24"
+        ]
+      },
+      {
+        "part_id": "tier1-3-plate",
+        "path_endpoints_mm": [
+          [
+            -145.44900449503123,
+            1.4210854715202004e-14
+          ],
+          [
+            -484.8300149834374,
+            -65.33084451901817
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584333,
+        "placed_station_fractions": [
+          0.2421785068957259,
+          0.44353828980239307,
+          0.8166208342259877
+        ],
+        "station_ids": [
+          "end-clamp-10",
+          "end-clamp-13",
+          "end-clamp-25"
+        ]
+      },
+      {
+        "part_id": "tier1-5-plate",
+        "path_endpoints_mm": [
+          [
+            72.7245022475156,
+            -125.96253284785406
+          ],
+          [
+            298.99317849587976,
+            -387.2096872333378
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 347.0769849584335,
+        "placed_station_fractions": [
+          0.24217850689572584,
+          0.44353828980239274,
+          0.8166208342259875
+        ],
+        "station_ids": [
+          "end-clamp-11",
+          "end-clamp-14",
+          "end-clamp-26"
+        ]
+      },
+      {
+        "part_id": "tier2-0-plate",
+        "path_endpoints_mm": [
+          [
+            94.04389026778976,
+            54.296265361748034
+          ],
+          [
+            303.95233666731906,
+            236.09999222680636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.8715186775093,
+        "placed_station_fractions": [
+          0.23071488388117267,
+          0.3444364848614253,
+          0.8779766613019587
+        ],
+        "station_ids": [
+          "end-clamp-3",
+          "end-clamp-21",
+          "end-clamp-24"
+        ]
+      },
+      {
+        "part_id": "tier2-2-plate",
+        "path_endpoints_mm": [
+          [
+            -94.04389026778975,
+            54.296265361748056
+          ],
+          [
+            -356.4447594353823,
+            145.18044898013542
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.8715186775092,
+        "placed_station_fractions": [
+          0.23071488388117276,
+          0.34443648486142464,
+          0.8779766613019587
+        ],
+        "station_ids": [
+          "end-clamp-4",
+          "end-clamp-22",
+          "end-clamp-25"
+        ]
+      },
+      {
+        "part_id": "tier2-4-plate",
+        "path_endpoints_mm": [
+          [
+            -1.3209257184664236e-14,
+            -108.59253072349608
+          ],
+          [
+            52.492422768063264,
+            -381.28044120694176
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.87151867750924,
+        "placed_station_fractions": [
+          0.23071488388117273,
+          0.3444364848614252,
+          0.8779766613019591
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-23",
+          "end-clamp-26"
+        ]
+      },
+      {
+        "part_id": "tier2-1-plate",
+        "path_endpoints_mm": [
+          [
+            6.649374758092004e-15,
+            108.59253072349608
+          ],
+          [
+            -52.49242276806329,
+            381.2804412069418
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.8715186775092,
+        "placed_station_fractions": [
+          0.25160909333668946,
+          0.344436484861426,
+          0.8779766613019587
+        ],
+        "station_ids": [
+          "end-clamp-9",
+          "end-clamp-15",
+          "end-clamp-18"
+        ]
+      },
+      {
+        "part_id": "tier2-3-plate",
+        "path_endpoints_mm": [
+          [
+            -94.04389026778975,
+            -54.296265361748034
+          ],
+          [
+            -303.95233666731906,
+            -236.09999222680636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.87151867750936,
+        "placed_station_fractions": [
+          0.25160909333668874,
+          0.3444364848614253,
+          0.8779766613019586
+        ],
+        "station_ids": [
+          "end-clamp-10",
+          "end-clamp-16",
+          "end-clamp-19"
+        ]
+      },
+      {
+        "part_id": "tier2-5-plate",
+        "path_endpoints_mm": [
+          [
+            94.04389026778975,
+            -54.29626536174805
+          ],
+          [
+            356.4447594353823,
+            -145.18044898013545
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 278.87151867750924,
+        "placed_station_fractions": [
+          0.25160909333668896,
+          0.3444364848614259,
+          0.8779766613019588
+        ],
+        "station_ids": [
+          "end-clamp-11",
+          "end-clamp-17",
+          "end-clamp-20"
+        ]
+      },
+      {
+        "part_id": "tier3-0-plate",
+        "path_endpoints_mm": [
+          [
+            71.83254489131673,
+            0.0
+          ],
+          [
+            277.7525069130914,
+            39.63959268919162
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.5895066386284,
+        "placed_station_fractions": [
+          0.1335203589661039,
+          0.4403300787550811,
+          0.4462347585847257,
+          0.7633521194058134
+        ],
+        "station_ids": [
+          "end-clamp-3",
+          "end-clamp-17",
+          "end-clamp-21",
+          "end-clamp-27"
+        ]
+      },
+      {
+        "part_id": "tier3-2-plate",
+        "path_endpoints_mm": [
+          [
+            -35.916272445658365,
+            62.20880869436638
+          ],
+          [
+            -173.20514772105355,
+            220.72093060695425
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.5895066386285,
+        "placed_station_fractions": [
+          0.13352035896610387,
+          0.44033007875508096,
+          0.44623475858472594,
+          0.763352119405813
+        ],
+        "station_ids": [
+          "end-clamp-4",
+          "end-clamp-15",
+          "end-clamp-22",
+          "end-clamp-28"
+        ]
+      },
+      {
+        "part_id": "tier3-4-plate",
+        "path_endpoints_mm": [
+          [
+            -35.916272445658365,
+            -62.20880869436638
+          ],
+          [
+            -104.54735919203785,
+            -260.36052329614586
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.58950663862854,
+        "placed_station_fractions": [
+          0.13352035896610384,
+          0.44033007875508096,
+          0.4462347585847243,
+          0.763352119405813
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-16",
+          "end-clamp-23",
+          "end-clamp-29"
+        ]
+      },
+      {
+        "part_id": "tier3-1-plate",
+        "path_endpoints_mm": [
+          [
+            35.91627244565837,
+            62.20880869436638
+          ],
+          [
+            104.54735919203787,
+            260.36052329614586
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.58950663862854,
+        "placed_station_fractions": [
+          0.1335203589661038,
+          0.7633521194058129
+        ],
+        "station_ids": [
+          "end-clamp-9",
+          "end-clamp-30"
+        ]
+      },
+      {
+        "part_id": "tier3-3-plate",
+        "path_endpoints_mm": [
+          [
+            -71.83254489131673,
+            7.105427357601002e-15
+          ],
+          [
+            -277.7525069130914,
+            -39.63959268919159
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.5895066386284,
+        "placed_station_fractions": [
+          0.13352035896610392,
+          0.7633521194058127
+        ],
+        "station_ids": [
+          "end-clamp-10",
+          "end-clamp-31"
+        ]
+      },
+      {
+        "part_id": "tier3-5-plate",
+        "path_endpoints_mm": [
+          [
+            35.91627244565836,
+            -62.20880869436639
+          ],
+          [
+            173.20514772105352,
+            -220.72093060695425
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 210.5895066386285,
+        "placed_station_fractions": [
+          0.13352035896610384,
+          0.763352119405813
+        ],
+        "station_ids": [
+          "end-clamp-11",
+          "end-clamp-32"
+        ]
+      },
+      {
+        "part_id": "rosette-0-plate",
+        "path_endpoints_mm": [
+          [
+            -62.0,
+            0.0
+          ],
+          [
+            62.0,
+            0.0
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 124.0,
+        "placed_station_fractions": [
+          0.0,
+          0.0967741935483871,
+          0.0967741935483871,
+          0.29838709677419356,
+          0.29838709677419356,
+          0.9032258064516129,
+          0.9032258064516129,
+          0.9032258064516129,
+          1.0
+        ],
+        "station_ids": [
+          "end-clamp-0",
+          "end-clamp-1",
+          "end-clamp-2",
+          "end-clamp-27",
+          "end-clamp-28",
+          "end-clamp-29",
+          "end-clamp-30",
+          "end-clamp-31",
+          "end-clamp-32"
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-0-tube-0",
+          "end-clamp-0-washer-front-1",
+          "end-clamp-0-washer-rear-2",
+          "end-clamp-0-shaft-3",
+          "end-clamp-0-head-4",
+          "end-clamp-0-locking-nut-5"
+        ],
+        "id": "end-clamp-0",
+        "module_id": "rosette-0",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "rosette-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "rosette-0-plate",
+        "reference_xy": [
+          -25.0,
+          -43.30127018922193
+        ],
+        "shared_modules": [
+          "rosette-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          -25,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-1-tube-0",
+          "end-clamp-1-washer-front-1",
+          "end-clamp-1-washer-rear-2",
+          "end-clamp-1-shaft-3",
+          "end-clamp-1-head-4",
+          "end-clamp-1-locking-nut-5"
+        ],
+        "id": "end-clamp-1",
+        "module_id": "rosette-0",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "rosette-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "rosette-0-plate",
+        "reference_xy": [
+          50.0,
+          0.0
+        ],
+        "shared_modules": [
+          "rosette-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          50,
+          0.0
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-2-tube-0",
+          "end-clamp-2-washer-front-1",
+          "end-clamp-2-washer-rear-2",
+          "end-clamp-2-shaft-3",
+          "end-clamp-2-head-4",
+          "end-clamp-2-locking-nut-5"
+        ],
+        "id": "end-clamp-2",
+        "module_id": "rosette-0",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "rosette-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "rosette-0-plate",
+        "reference_xy": [
+          -25.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "rosette-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          -25,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-3-tube-0",
+          "end-clamp-3-tube-1",
+          "end-clamp-3-tube-2",
+          "end-clamp-3-washer-front-3",
+          "end-clamp-3-washer-rear-4",
+          "end-clamp-3-shaft-5",
+          "end-clamp-3-head-6",
+          "end-clamp-3-locking-nut-7"
+        ],
+        "id": "end-clamp-3",
+        "module_id": "tier1-0",
+        "orbit_id": "orbit-3",
+        "plate_ids": [
+          "tier1-0-plate",
+          "tier2-0-plate",
+          "tier3-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-0-plate",
+        "reference_xy": [
+          225.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "tier1-0",
+          "tier2-0",
+          "tier3-0"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          225,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-4-tube-0",
+          "end-clamp-4-tube-1",
+          "end-clamp-4-tube-2",
+          "end-clamp-4-washer-front-3",
+          "end-clamp-4-washer-rear-4",
+          "end-clamp-4-shaft-5",
+          "end-clamp-4-head-6",
+          "end-clamp-4-locking-nut-7"
+        ],
+        "id": "end-clamp-4",
+        "module_id": "tier1-2",
+        "orbit_id": "orbit-3",
+        "plate_ids": [
+          "tier1-2-plate",
+          "tier2-2-plate",
+          "tier3-2-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-2-plate",
+        "reference_xy": [
+          225.00000000000006,
+          43.301270189221924
+        ],
+        "shared_modules": [
+          "tier1-2",
+          "tier2-2",
+          "tier3-2"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          -150,
+          173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-5-tube-0",
+          "end-clamp-5-tube-1",
+          "end-clamp-5-tube-2",
+          "end-clamp-5-washer-front-3",
+          "end-clamp-5-washer-rear-4",
+          "end-clamp-5-shaft-5",
+          "end-clamp-5-head-6",
+          "end-clamp-5-locking-nut-7"
+        ],
+        "id": "end-clamp-5",
+        "module_id": "tier1-4",
+        "orbit_id": "orbit-3",
+        "plate_ids": [
+          "tier1-4-plate",
+          "tier2-4-plate",
+          "tier3-4-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-4-plate",
+        "reference_xy": [
+          225.00000000000003,
+          43.30127018922195
+        ],
+        "shared_modules": [
+          "tier1-4",
+          "tier2-4",
+          "tier3-4"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          -75,
+          -216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-6-tube-0",
+          "end-clamp-6-washer-front-1",
+          "end-clamp-6-washer-rear-2",
+          "end-clamp-6-shaft-3",
+          "end-clamp-6-head-4",
+          "end-clamp-6-locking-nut-5"
+        ],
+        "id": "end-clamp-6",
+        "module_id": "tier1-0",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "tier1-0-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-0-plate",
+        "reference_xy": [
+          425.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "tier1-0"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          425,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-7-tube-0",
+          "end-clamp-7-washer-front-1",
+          "end-clamp-7-washer-rear-2",
+          "end-clamp-7-shaft-3",
+          "end-clamp-7-head-4",
+          "end-clamp-7-locking-nut-5"
+        ],
+        "id": "end-clamp-7",
+        "module_id": "tier1-2",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "tier1-2-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-2-plate",
+        "reference_xy": [
+          425.0000000000001,
+          43.301270189221924
+        ],
+        "shared_modules": [
+          "tier1-2"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          -250,
+          346.41016151377545
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-8-tube-0",
+          "end-clamp-8-washer-front-1",
+          "end-clamp-8-washer-rear-2",
+          "end-clamp-8-shaft-3",
+          "end-clamp-8-head-4",
+          "end-clamp-8-locking-nut-5"
+        ],
+        "id": "end-clamp-8",
+        "module_id": "tier1-4",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "tier1-4-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-4-plate",
+        "reference_xy": [
+          425.00000000000006,
+          43.30127018922198
+        ],
+        "shared_modules": [
+          "tier1-4"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          -175,
+          -389.7114317029974
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-9-tube-0",
+          "end-clamp-9-tube-1",
+          "end-clamp-9-tube-2",
+          "end-clamp-9-washer-front-3",
+          "end-clamp-9-washer-rear-4",
+          "end-clamp-9-shaft-5",
+          "end-clamp-9-head-6",
+          "end-clamp-9-locking-nut-7"
+        ],
+        "id": "end-clamp-9",
+        "module_id": "tier1-1",
+        "orbit_id": "orbit-9",
+        "plate_ids": [
+          "tier1-1-plate",
+          "tier2-1-plate",
+          "tier3-1-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-1-plate",
+        "reference_xy": [
+          75.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "tier1-1",
+          "tier2-1",
+          "tier3-1"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          75,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-10-tube-0",
+          "end-clamp-10-tube-1",
+          "end-clamp-10-tube-2",
+          "end-clamp-10-washer-front-3",
+          "end-clamp-10-washer-rear-4",
+          "end-clamp-10-shaft-5",
+          "end-clamp-10-head-6",
+          "end-clamp-10-locking-nut-7"
+        ],
+        "id": "end-clamp-10",
+        "module_id": "tier1-3",
+        "orbit_id": "orbit-9",
+        "plate_ids": [
+          "tier1-3-plate",
+          "tier2-3-plate",
+          "tier3-3-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-3-plate",
+        "reference_xy": [
+          75.00000000000003,
+          216.50635094610968
+        ],
+        "shared_modules": [
+          "tier1-3",
+          "tier2-3",
+          "tier3-3"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          -225,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-11-tube-0",
+          "end-clamp-11-tube-1",
+          "end-clamp-11-tube-2",
+          "end-clamp-11-washer-front-3",
+          "end-clamp-11-washer-rear-4",
+          "end-clamp-11-shaft-5",
+          "end-clamp-11-head-6",
+          "end-clamp-11-locking-nut-7"
+        ],
+        "id": "end-clamp-11",
+        "module_id": "tier1-5",
+        "orbit_id": "orbit-9",
+        "plate_ids": [
+          "tier1-5-plate",
+          "tier2-5-plate",
+          "tier3-5-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier1-5-plate",
+        "reference_xy": [
+          75.00000000000001,
+          216.50635094610968
+        ],
+        "shared_modules": [
+          "tier1-5",
+          "tier2-5",
+          "tier3-5"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          150,
+          -173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-12-tube-0",
+          "end-clamp-12-washer-front-1",
+          "end-clamp-12-washer-rear-2",
+          "end-clamp-12-shaft-3",
+          "end-clamp-12-head-4",
+          "end-clamp-12-locking-nut-5"
+        ],
+        "id": "end-clamp-12",
+        "module_id": "tier1-1",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "tier1-1-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-1-plate",
+        "reference_xy": [
+          175.0,
+          389.7114317029974
+        ],
+        "shared_modules": [
+          "tier1-1"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          175,
+          389.7114317029974
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-13-tube-0",
+          "end-clamp-13-washer-front-1",
+          "end-clamp-13-washer-rear-2",
+          "end-clamp-13-shaft-3",
+          "end-clamp-13-head-4",
+          "end-clamp-13-locking-nut-5"
+        ],
+        "id": "end-clamp-13",
+        "module_id": "tier1-3",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "tier1-3-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-3-plate",
+        "reference_xy": [
+          175.00000000000006,
+          389.7114317029974
+        ],
+        "shared_modules": [
+          "tier1-3"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          -425,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 40,
+          "length_mm": 40.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-14-tube-0",
+          "end-clamp-14-washer-front-1",
+          "end-clamp-14-washer-rear-2",
+          "end-clamp-14-shaft-3",
+          "end-clamp-14-head-4",
+          "end-clamp-14-locking-nut-5"
+        ],
+        "id": "end-clamp-14",
+        "module_id": "tier1-5",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "tier1-5-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier1-5-plate",
+        "reference_xy": [
+          175.00000000000003,
+          389.7114317029974
+        ],
+        "shared_modules": [
+          "tier1-5"
+        ],
+        "top_mm": 38.0,
+        "tube_lengths_mm": [
+          16.0
+        ],
+        "xy": [
+          250,
+          -346.41016151377545
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-15-tube-0",
+          "end-clamp-15-tube-1",
+          "end-clamp-15-tube-2",
+          "end-clamp-15-washer-front-3",
+          "end-clamp-15-washer-rear-4",
+          "end-clamp-15-shaft-5",
+          "end-clamp-15-head-6",
+          "end-clamp-15-locking-nut-7"
+        ],
+        "id": "end-clamp-15",
+        "module_id": "tier2-1",
+        "orbit_id": "orbit-15",
+        "plate_ids": [
+          "tier1-2-plate",
+          "tier2-1-plate",
+          "tier3-2-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-1-plate",
+        "reference_xy": [
+          -50.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "tier1-2",
+          "tier2-1",
+          "tier3-2"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          -50,
+          173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-16-tube-0",
+          "end-clamp-16-tube-1",
+          "end-clamp-16-tube-2",
+          "end-clamp-16-washer-front-3",
+          "end-clamp-16-washer-rear-4",
+          "end-clamp-16-shaft-5",
+          "end-clamp-16-head-6",
+          "end-clamp-16-locking-nut-7"
+        ],
+        "id": "end-clamp-16",
+        "module_id": "tier2-3",
+        "orbit_id": "orbit-15",
+        "plate_ids": [
+          "tier1-4-plate",
+          "tier2-3-plate",
+          "tier3-4-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-3-plate",
+        "reference_xy": [
+          -50.000000000000014,
+          173.20508075688775
+        ],
+        "shared_modules": [
+          "tier1-4",
+          "tier2-3",
+          "tier3-4"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          -125,
+          -129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-17-tube-0",
+          "end-clamp-17-tube-1",
+          "end-clamp-17-tube-2",
+          "end-clamp-17-washer-front-3",
+          "end-clamp-17-washer-rear-4",
+          "end-clamp-17-shaft-5",
+          "end-clamp-17-head-6",
+          "end-clamp-17-locking-nut-7"
+        ],
+        "id": "end-clamp-17",
+        "module_id": "tier2-5",
+        "orbit_id": "orbit-15",
+        "plate_ids": [
+          "tier1-0-plate",
+          "tier2-5-plate",
+          "tier3-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-5-plate",
+        "reference_xy": [
+          -50.00000000000001,
+          173.20508075688775
+        ],
+        "shared_modules": [
+          "tier1-0",
+          "tier2-5",
+          "tier3-0"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0,
+          40.0
+        ],
+        "xy": [
+          175,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-18-tube-0",
+          "end-clamp-18-tube-1",
+          "end-clamp-18-washer-front-2",
+          "end-clamp-18-washer-rear-3",
+          "end-clamp-18-shaft-4",
+          "end-clamp-18-head-5",
+          "end-clamp-18-locking-nut-6"
+        ],
+        "id": "end-clamp-18",
+        "module_id": "tier2-1",
+        "orbit_id": "orbit-18",
+        "plate_ids": [
+          "tier1-2-plate",
+          "tier2-1-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-1-plate",
+        "reference_xy": [
+          -50.0,
+          346.41016151377545
+        ],
+        "shared_modules": [
+          "tier1-2",
+          "tier2-1"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          -50,
+          346.41016151377545
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-19-tube-0",
+          "end-clamp-19-tube-1",
+          "end-clamp-19-washer-front-2",
+          "end-clamp-19-washer-rear-3",
+          "end-clamp-19-shaft-4",
+          "end-clamp-19-head-5",
+          "end-clamp-19-locking-nut-6"
+        ],
+        "id": "end-clamp-19",
+        "module_id": "tier2-3",
+        "orbit_id": "orbit-18",
+        "plate_ids": [
+          "tier1-4-plate",
+          "tier2-3-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-3-plate",
+        "reference_xy": [
+          -50.0,
+          346.4101615137755
+        ],
+        "shared_modules": [
+          "tier1-4",
+          "tier2-3"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          -275,
+          -216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-20-tube-0",
+          "end-clamp-20-tube-1",
+          "end-clamp-20-washer-front-2",
+          "end-clamp-20-washer-rear-3",
+          "end-clamp-20-shaft-4",
+          "end-clamp-20-head-5",
+          "end-clamp-20-locking-nut-6"
+        ],
+        "id": "end-clamp-20",
+        "module_id": "tier2-5",
+        "orbit_id": "orbit-18",
+        "plate_ids": [
+          "tier1-0-plate",
+          "tier2-5-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-5-plate",
+        "reference_xy": [
+          -50.0,
+          346.4101615137755
+        ],
+        "shared_modules": [
+          "tier1-0",
+          "tier2-5"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          325,
+          -129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-21-tube-0",
+          "end-clamp-21-tube-1",
+          "end-clamp-21-washer-front-2",
+          "end-clamp-21-washer-rear-3",
+          "end-clamp-21-shaft-4",
+          "end-clamp-21-head-5",
+          "end-clamp-21-locking-nut-6"
+        ],
+        "id": "end-clamp-21",
+        "module_id": "tier2-0",
+        "orbit_id": "orbit-21",
+        "plate_ids": [
+          "tier2-0-plate",
+          "tier3-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-0-plate",
+        "reference_xy": [
+          150.0,
+          86.60254037844386
+        ],
+        "shared_modules": [
+          "tier2-0",
+          "tier3-0"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          63.0,
+          40.0
+        ],
+        "xy": [
+          150,
+          86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-22-tube-0",
+          "end-clamp-22-tube-1",
+          "end-clamp-22-washer-front-2",
+          "end-clamp-22-washer-rear-3",
+          "end-clamp-22-shaft-4",
+          "end-clamp-22-head-5",
+          "end-clamp-22-locking-nut-6"
+        ],
+        "id": "end-clamp-22",
+        "module_id": "tier2-2",
+        "orbit_id": "orbit-21",
+        "plate_ids": [
+          "tier2-2-plate",
+          "tier3-2-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-2-plate",
+        "reference_xy": [
+          150.00000000000003,
+          86.60254037844386
+        ],
+        "shared_modules": [
+          "tier2-2",
+          "tier3-2"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          63.0,
+          40.0
+        ],
+        "xy": [
+          -150,
+          86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 132.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-23-tube-0",
+          "end-clamp-23-tube-1",
+          "end-clamp-23-washer-front-2",
+          "end-clamp-23-washer-rear-3",
+          "end-clamp-23-shaft-4",
+          "end-clamp-23-head-5",
+          "end-clamp-23-locking-nut-6"
+        ],
+        "id": "end-clamp-23",
+        "module_id": "tier2-4",
+        "orbit_id": "orbit-21",
+        "plate_ids": [
+          "tier2-4-plate",
+          "tier3-4-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier2-4-plate",
+        "reference_xy": [
+          150.00000000000003,
+          86.60254037844388
+        ],
+        "shared_modules": [
+          "tier2-4",
+          "tier3-4"
+        ],
+        "top_mm": 131.0,
+        "tube_lengths_mm": [
+          63.0,
+          40.0
+        ],
+        "xy": [
+          0,
+          -173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-24-tube-0",
+          "end-clamp-24-tube-1",
+          "end-clamp-24-washer-front-2",
+          "end-clamp-24-washer-rear-3",
+          "end-clamp-24-shaft-4",
+          "end-clamp-24-head-5",
+          "end-clamp-24-locking-nut-6"
+        ],
+        "id": "end-clamp-24",
+        "module_id": "tier2-0",
+        "orbit_id": "orbit-24",
+        "plate_ids": [
+          "tier1-1-plate",
+          "tier2-0-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-0-plate",
+        "reference_xy": [
+          275.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "tier1-1",
+          "tier2-0"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          275,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-25-tube-0",
+          "end-clamp-25-tube-1",
+          "end-clamp-25-washer-front-2",
+          "end-clamp-25-washer-rear-3",
+          "end-clamp-25-shaft-4",
+          "end-clamp-25-head-5",
+          "end-clamp-25-locking-nut-6"
+        ],
+        "id": "end-clamp-25",
+        "module_id": "tier2-2",
+        "orbit_id": "orbit-24",
+        "plate_ids": [
+          "tier1-3-plate",
+          "tier2-2-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-2-plate",
+        "reference_xy": [
+          275.00000000000006,
+          216.5063509461097
+        ],
+        "shared_modules": [
+          "tier1-3",
+          "tier2-2"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          -325,
+          129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 86.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-26-tube-0",
+          "end-clamp-26-tube-1",
+          "end-clamp-26-washer-front-2",
+          "end-clamp-26-washer-rear-3",
+          "end-clamp-26-shaft-4",
+          "end-clamp-26-head-5",
+          "end-clamp-26-locking-nut-6"
+        ],
+        "id": "end-clamp-26",
+        "module_id": "tier2-4",
+        "orbit_id": "orbit-24",
+        "plate_ids": [
+          "tier1-5-plate",
+          "tier2-4-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "tier2-4-plate",
+        "reference_xy": [
+          275.00000000000006,
+          216.5063509461097
+        ],
+        "shared_modules": [
+          "tier1-5",
+          "tier2-4"
+        ],
+        "top_mm": 85.0,
+        "tube_lengths_mm": [
+          16.0,
+          41.0
+        ],
+        "xy": [
+          50,
+          -346.41016151377545
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-27-tube-0",
+          "end-clamp-27-tube-1",
+          "end-clamp-27-washer-front-2",
+          "end-clamp-27-washer-rear-3",
+          "end-clamp-27-shaft-4",
+          "end-clamp-27-head-5",
+          "end-clamp-27-locking-nut-6"
+        ],
+        "id": "end-clamp-27",
+        "module_id": "tier3-0",
+        "orbit_id": "orbit-27",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-0-plate",
+        "reference_xy": [
+          100.0,
+          0.0
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          100,
+          0.0
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-28-tube-0",
+          "end-clamp-28-tube-1",
+          "end-clamp-28-washer-front-2",
+          "end-clamp-28-washer-rear-3",
+          "end-clamp-28-shaft-4",
+          "end-clamp-28-head-5",
+          "end-clamp-28-locking-nut-6"
+        ],
+        "id": "end-clamp-28",
+        "module_id": "tier3-2",
+        "orbit_id": "orbit-27",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-2-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-2-plate",
+        "reference_xy": [
+          100.00000000000003,
+          0.0
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-2"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          -50,
+          86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-29-tube-0",
+          "end-clamp-29-tube-1",
+          "end-clamp-29-washer-front-2",
+          "end-clamp-29-washer-rear-3",
+          "end-clamp-29-shaft-4",
+          "end-clamp-29-head-5",
+          "end-clamp-29-locking-nut-6"
+        ],
+        "id": "end-clamp-29",
+        "module_id": "tier3-4",
+        "orbit_id": "orbit-27",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-4-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-4-plate",
+        "reference_xy": [
+          100.00000000000003,
+          0.0
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-4"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          -50,
+          -86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-30-tube-0",
+          "end-clamp-30-tube-1",
+          "end-clamp-30-washer-front-2",
+          "end-clamp-30-washer-rear-3",
+          "end-clamp-30-shaft-4",
+          "end-clamp-30-head-5",
+          "end-clamp-30-locking-nut-6"
+        ],
+        "id": "end-clamp-30",
+        "module_id": "tier3-1",
+        "orbit_id": "orbit-30",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-1-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-1-plate",
+        "reference_xy": [
+          50.0,
+          86.60254037844386
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-1"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          50,
+          86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-31-tube-0",
+          "end-clamp-31-tube-1",
+          "end-clamp-31-washer-front-2",
+          "end-clamp-31-washer-rear-3",
+          "end-clamp-31-shaft-4",
+          "end-clamp-31-head-5",
+          "end-clamp-31-locking-nut-6"
+        ],
+        "id": "end-clamp-31",
+        "module_id": "tier3-3",
+        "orbit_id": "orbit-30",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-3-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-3-plate",
+        "reference_xy": [
+          50.000000000000014,
+          86.60254037844388
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-3"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          -100,
+          0.0
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-32-tube-0",
+          "end-clamp-32-tube-1",
+          "end-clamp-32-washer-front-2",
+          "end-clamp-32-washer-rear-3",
+          "end-clamp-32-shaft-4",
+          "end-clamp-32-head-5",
+          "end-clamp-32-locking-nut-6"
+        ],
+        "id": "end-clamp-32",
+        "module_id": "tier3-5",
+        "orbit_id": "orbit-30",
+        "plate_ids": [
+          "rosette-0-plate",
+          "tier3-5-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "tier3-5-plate",
+        "reference_xy": [
+          50.00000000000001,
+          86.60254037844388
+        ],
+        "shared_modules": [
+          "rosette-0",
+          "tier3-5"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          109.0,
+          41.0
+        ],
+        "xy": [
+          50,
+          -86.60254037844386
+        ]
+      }
+    ],
+    "symmetry": "C3"
+  },
+  "manufactured_support_spans": [
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-6"
+      ],
+      "distal_unbraced_path_mm": 63.646687961036996,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-0-plate",
+      "path_length_mm": 347.0769849584334,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        145.44900449503123,
+        0.0
+      ],
+      "root_support_ids": [
+        "end-clamp-3",
+        "end-clamp-17"
+      ],
+      "root_unbraced_path_mm": 27.592322281119554,
+      "station_fractions": [
+        [
+          "end-clamp-17",
+          0.0794991413343759
+        ],
+        [
+          "end-clamp-3",
+          0.24217850689572576
+        ],
+        [
+          "end-clamp-20",
+          0.4435382898023932
+        ],
+        [
+          "end-clamp-6",
+          0.8166208342259875
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-17": 44.060897631338,
+        "end-clamp-20": 147.87819789496726,
+        "end-clamp-3": 38.265899332285585,
+        "end-clamp-6": 2.666026659841452
+      },
+      "tip_mm": [
+        484.8300149834374,
+        65.33084451901819
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-7"
+      ],
+      "distal_unbraced_path_mm": 63.64668796103695,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-2-plate",
+      "path_length_mm": 347.0769849584334,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -72.72450224751562,
+        125.96253284785405
+      ],
+      "root_support_ids": [
+        "end-clamp-4",
+        "end-clamp-15"
+      ],
+      "root_unbraced_path_mm": 27.59232228111956,
+      "station_fractions": [
+        [
+          "end-clamp-15",
+          0.07949914133437591
+        ],
+        [
+          "end-clamp-4",
+          0.2421785068957258
+        ],
+        [
+          "end-clamp-18",
+          0.4435382898023931
+        ],
+        [
+          "end-clamp-7",
+          0.8166208342259876
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 44.060897631337994,
+        "end-clamp-18": 147.87819789496723,
+        "end-clamp-4": 38.26589933228559,
+        "end-clamp-7": 2.666026659841442
+      },
+      "tip_mm": [
+        -298.9931784958798,
+        387.2096872333377
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-8"
+      ],
+      "distal_unbraced_path_mm": 63.64668796103702,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-4-plate",
+      "path_length_mm": 347.0769849584335,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -72.72450224751562,
+        -125.96253284785405
+      ],
+      "root_support_ids": [
+        "end-clamp-5",
+        "end-clamp-16"
+      ],
+      "root_unbraced_path_mm": 27.59232228111958,
+      "station_fractions": [
+        [
+          "end-clamp-16",
+          0.07949914133437594
+        ],
+        [
+          "end-clamp-5",
+          0.2421785068957257
+        ],
+        [
+          "end-clamp-19",
+          0.44353828980239274
+        ],
+        [
+          "end-clamp-8",
+          0.8166208342259875
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-16": 44.060897631337994,
+        "end-clamp-19": 147.8781978949672,
+        "end-clamp-5": 38.26589933228559,
+        "end-clamp-8": 2.666026659841446
+      },
+      "tip_mm": [
+        -185.8368364875576,
+        -452.54053175235595
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-12"
+      ],
+      "distal_unbraced_path_mm": 63.64668796103705,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-1-plate",
+      "path_length_mm": 347.0769849584335,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        72.72450224751563,
+        125.96253284785405
+      ],
+      "root_support_ids": [
+        "end-clamp-9"
+      ],
+      "root_unbraced_path_mm": 84.05458599510366,
+      "station_fractions": [
+        [
+          "end-clamp-9",
+          0.24217850689572568
+        ],
+        [
+          "end-clamp-24",
+          0.44353828980239274
+        ],
+        [
+          "end-clamp-12",
+          0.8166208342259874
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-12": 2.6660266598413904,
+        "end-clamp-24": 147.87819789496717,
+        "end-clamp-9": 38.26589933228562
+      },
+      "tip_mm": [
+        185.83683648755766,
+        452.54053175235595
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-13"
+      ],
+      "distal_unbraced_path_mm": 63.646687961036896,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-3-plate",
+      "path_length_mm": 347.0769849584333,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -145.44900449503123,
+        1.4210854715202004e-14
+      ],
+      "root_support_ids": [
+        "end-clamp-10"
+      ],
+      "root_unbraced_path_mm": 84.0545859951037,
+      "station_fractions": [
+        [
+          "end-clamp-10",
+          0.2421785068957259
+        ],
+        [
+          "end-clamp-25",
+          0.44353828980239307
+        ],
+        [
+          "end-clamp-13",
+          0.8166208342259877
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-10": 38.26589933228562,
+        "end-clamp-13": 2.666026659841402,
+        "end-clamp-25": 147.87819789496717
+      },
+      "tip_mm": [
+        -484.8300149834374,
+        -65.33084451901817
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-14"
+      ],
+      "distal_unbraced_path_mm": 63.64668796103702,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier1-5-plate",
+      "path_length_mm": 347.0769849584335,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        72.7245022475156,
+        -125.96253284785406
+      ],
+      "root_support_ids": [
+        "end-clamp-11"
+      ],
+      "root_unbraced_path_mm": 84.05458599510372,
+      "station_fractions": [
+        [
+          "end-clamp-11",
+          0.24217850689572584
+        ],
+        [
+          "end-clamp-26",
+          0.44353828980239274
+        ],
+        [
+          "end-clamp-14",
+          0.8166208342259875
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-11": 38.26589933228563,
+        "end-clamp-14": 2.666026659841383,
+        "end-clamp-26": 147.87819789496717
+      },
+      "tip_mm": [
+        298.99317849587976,
+        -387.2096872333378
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-24"
+      ],
+      "distal_unbraced_path_mm": 34.02883377682286,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-0-plate",
+      "path_length_mm": 278.8715186775093,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        94.04389026778976,
+        54.296265361748034
+      ],
+      "root_support_ids": [
+        "end-clamp-21"
+      ],
+      "root_unbraced_path_mm": 64.33981004944783,
+      "station_fractions": [
+        [
+          "end-clamp-21",
+          0.23071488388117267
+        ],
+        [
+          "end-clamp-3",
+          0.3444364848614253
+        ],
+        [
+          "end-clamp-24",
+          0.8779766613019587
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-21": 3.909489701308456,
+        "end-clamp-24": 8.55812015578103,
+        "end-clamp-3": 83.86631336297437
+      },
+      "tip_mm": [
+        303.95233666731906,
+        236.09999222680636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-25"
+      ],
+      "distal_unbraced_path_mm": 34.02883377682284,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-2-plate",
+      "path_length_mm": 278.8715186775092,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -94.04389026778975,
+        54.296265361748056
+      ],
+      "root_support_ids": [
+        "end-clamp-22"
+      ],
+      "root_unbraced_path_mm": 64.33981004944783,
+      "station_fractions": [
+        [
+          "end-clamp-22",
+          0.23071488388117276
+        ],
+        [
+          "end-clamp-4",
+          0.34443648486142464
+        ],
+        [
+          "end-clamp-25",
+          0.8779766613019587
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-22": 3.9094897013084653,
+        "end-clamp-25": 8.558120155781026,
+        "end-clamp-4": 83.86631336297437
+      },
+      "tip_mm": [
+        -356.4447594353823,
+        145.18044898013542
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-26"
+      ],
+      "distal_unbraced_path_mm": 34.02883377682276,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-4-plate",
+      "path_length_mm": 278.87151867750924,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -1.3209257184664236e-14,
+        -108.59253072349608
+      ],
+      "root_support_ids": [
+        "end-clamp-23"
+      ],
+      "root_unbraced_path_mm": 64.33981004944783,
+      "station_fractions": [
+        [
+          "end-clamp-23",
+          0.23071488388117273
+        ],
+        [
+          "end-clamp-5",
+          0.3444364848614252
+        ],
+        [
+          "end-clamp-26",
+          0.8779766613019591
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-23": 3.9094897013084506,
+        "end-clamp-26": 8.558120155781047,
+        "end-clamp-5": 83.86631336297438
+      },
+      "tip_mm": [
+        52.492422768063264,
+        -381.28044120694176
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-18"
+      ],
+      "distal_unbraced_path_mm": 34.02883377682284,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-1-plate",
+      "path_length_mm": 278.8715186775092,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        6.649374758092004e-15,
+        108.59253072349608
+      ],
+      "root_support_ids": [
+        "end-clamp-15"
+      ],
+      "root_unbraced_path_mm": 70.16660997187374,
+      "station_fractions": [
+        [
+          "end-clamp-15",
+          0.25160909333668946
+        ],
+        [
+          "end-clamp-9",
+          0.344436484861426
+        ],
+        [
+          "end-clamp-18",
+          0.8779766613019587
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 45.77621701074221,
+        "end-clamp-18": 8.558120155781022,
+        "end-clamp-9": 83.86631336297437
+      },
+      "tip_mm": [
+        -52.49242276806329,
+        381.2804412069418
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-19"
+      ],
+      "distal_unbraced_path_mm": 34.0288337768229,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-3-plate",
+      "path_length_mm": 278.87151867750936,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -94.04389026778975,
+        -54.296265361748034
+      ],
+      "root_support_ids": [
+        "end-clamp-16"
+      ],
+      "root_unbraced_path_mm": 70.16660997187358,
+      "station_fractions": [
+        [
+          "end-clamp-16",
+          0.25160909333668874
+        ],
+        [
+          "end-clamp-10",
+          0.3444364848614253
+        ],
+        [
+          "end-clamp-19",
+          0.8779766613019586
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-10": 83.86631336297438,
+        "end-clamp-16": 45.7762170107422,
+        "end-clamp-19": 8.558120155781001
+      },
+      "tip_mm": [
+        -303.95233666731906,
+        -236.09999222680636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-20"
+      ],
+      "distal_unbraced_path_mm": 34.02883377682282,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier2-5-plate",
+      "path_length_mm": 278.87151867750924,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        94.04389026778975,
+        -54.29626536174805
+      ],
+      "root_support_ids": [
+        "end-clamp-17"
+      ],
+      "root_unbraced_path_mm": 70.16660997187363,
+      "station_fractions": [
+        [
+          "end-clamp-17",
+          0.25160909333668896
+        ],
+        [
+          "end-clamp-11",
+          0.3444364848614259
+        ],
+        [
+          "end-clamp-20",
+          0.8779766613019588
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-11": 83.86631336297437,
+        "end-clamp-17": 45.77621701074221,
+        "end-clamp-20": 8.558120155781017
+      },
+      "tip_mm": [
+        356.4447594353823,
+        -145.18044898013545
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-3"
+      ],
+      "distal_unbraced_path_mm": 49.835560421406804,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-0-plate",
+      "path_length_mm": 210.5895066386284,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        71.83254489131673,
+        0.0
+      ],
+      "root_support_ids": [
+        "end-clamp-27"
+      ],
+      "root_unbraced_path_mm": 28.117986520884383,
+      "station_fractions": [
+        [
+          "end-clamp-27",
+          0.1335203589661039
+        ],
+        [
+          "end-clamp-21",
+          0.4403300787550811
+        ],
+        [
+          "end-clamp-17",
+          0.4462347585847257
+        ],
+        [
+          "end-clamp-3",
+          0.7633521194058134
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-17": 53.749312390367606,
+        "end-clamp-21": 78.53299946795939,
+        "end-clamp-27": 1.103209829410499,
+        "end-clamp-3": 19.30353608923566
+      },
+      "tip_mm": [
+        277.7525069130914,
+        39.63959268919162
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-4"
+      ],
+      "distal_unbraced_path_mm": 49.8355604214069,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-2-plate",
+      "path_length_mm": 210.5895066386285,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -35.916272445658365,
+        62.20880869436638
+      ],
+      "root_support_ids": [
+        "end-clamp-28"
+      ],
+      "root_unbraced_path_mm": 28.117986520884394,
+      "station_fractions": [
+        [
+          "end-clamp-28",
+          0.13352035896610387
+        ],
+        [
+          "end-clamp-22",
+          0.44033007875508096
+        ],
+        [
+          "end-clamp-15",
+          0.44623475858472594
+        ],
+        [
+          "end-clamp-4",
+          0.763352119405813
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 53.749312390367606,
+        "end-clamp-22": 78.5329994679594,
+        "end-clamp-28": 1.1032098294104973,
+        "end-clamp-4": 19.303536089235646
+      },
+      "tip_mm": [
+        -173.20514772105355,
+        220.72093060695425
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-5"
+      ],
+      "distal_unbraced_path_mm": 49.8355604214069,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-4-plate",
+      "path_length_mm": 210.58950663862854,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -35.916272445658365,
+        -62.20880869436638
+      ],
+      "root_support_ids": [
+        "end-clamp-29"
+      ],
+      "root_unbraced_path_mm": 28.11798652088439,
+      "station_fractions": [
+        [
+          "end-clamp-29",
+          0.13352035896610384
+        ],
+        [
+          "end-clamp-23",
+          0.44033007875508096
+        ],
+        [
+          "end-clamp-16",
+          0.4462347585847243
+        ],
+        [
+          "end-clamp-5",
+          0.763352119405813
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-16": 53.7493123903676,
+        "end-clamp-23": 78.5329994679594,
+        "end-clamp-29": 1.1032098294104957,
+        "end-clamp-5": 19.303536089235664
+      },
+      "tip_mm": [
+        -104.54735919203785,
+        -260.36052329614586
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-9"
+      ],
+      "distal_unbraced_path_mm": 49.83556042140693,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-1-plate",
+      "path_length_mm": 210.58950663862854,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        35.91627244565837,
+        62.20880869436638
+      ],
+      "root_support_ids": [
+        "end-clamp-30"
+      ],
+      "root_unbraced_path_mm": 28.117986520884383,
+      "station_fractions": [
+        [
+          "end-clamp-30",
+          0.1335203589661038
+        ],
+        [
+          "end-clamp-9",
+          0.7633521194058129
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-30": 1.103209829410483,
+        "end-clamp-9": 19.30353608923569
+      },
+      "tip_mm": [
+        104.54735919203787,
+        260.36052329614586
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-10"
+      ],
+      "distal_unbraced_path_mm": 49.835560421406946,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-3-plate",
+      "path_length_mm": 210.5895066386284,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -71.83254489131673,
+        7.105427357601002e-15
+      ],
+      "root_support_ids": [
+        "end-clamp-31"
+      ],
+      "root_unbraced_path_mm": 28.11798652088439,
+      "station_fractions": [
+        [
+          "end-clamp-31",
+          0.13352035896610392
+        ],
+        [
+          "end-clamp-10",
+          0.7633521194058127
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-10": 19.30353608923569,
+        "end-clamp-31": 1.1032098294104835
+      },
+      "tip_mm": [
+        -277.7525069130914,
+        -39.63959268919159
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-11"
+      ],
+      "distal_unbraced_path_mm": 49.8355604214069,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "tier3-5-plate",
+      "path_length_mm": 210.5895066386285,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        35.91627244565836,
+        -62.20880869436639
+      ],
+      "root_support_ids": [
+        "end-clamp-32"
+      ],
+      "root_unbraced_path_mm": 28.117986520884386,
+      "station_fractions": [
+        [
+          "end-clamp-32",
+          0.13352035896610384
+        ],
+        [
+          "end-clamp-11",
+          0.763352119405813
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-11": 19.303536089235703,
+        "end-clamp-32": 1.1032098294104775
+      },
+      "tip_mm": [
+        173.20514772105352,
+        -220.72093060695425
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-1",
+        "end-clamp-27"
+      ],
+      "distal_unbraced_path_mm": 0.0,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "rosette-0-plate",
+      "path_length_mm": 124.0,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -62.0,
+        0.0
+      ],
+      "root_support_ids": [
+        "end-clamp-0",
+        "end-clamp-2",
+        "end-clamp-31"
+      ],
+      "root_unbraced_path_mm": 0.0,
+      "station_fractions": [
+        [
+          "end-clamp-31",
+          0.0
+        ],
+        [
+          "end-clamp-28",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-29",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-0",
+          0.29838709677419356
+        ],
+        [
+          "end-clamp-2",
+          0.29838709677419356
+        ],
+        [
+          "end-clamp-1",
+          0.9032258064516129
+        ],
+        [
+          "end-clamp-30",
+          0.9032258064516129
+        ],
+        [
+          "end-clamp-32",
+          0.9032258064516129
+        ],
+        [
+          "end-clamp-27",
+          1.0
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-0": 43.30127018922193,
+        "end-clamp-1": 0.0,
+        "end-clamp-2": 43.30127018922193,
+        "end-clamp-27": 38.0,
+        "end-clamp-28": 86.60254037844386,
+        "end-clamp-29": 86.60254037844386,
+        "end-clamp-30": 86.60254037844386,
+        "end-clamp-31": 38.0,
+        "end-clamp-32": 86.60254037844386
+      },
+      "tip_mm": [
+        62.0,
+        0.0
+      ]
+    }
+  ],
+  "symmetry": {
+    "actual_extruded_material_hardware_and_layer_orbits": "PASS",
+    "group": "C3"
+  },
+  "upright_joinery": []
+}

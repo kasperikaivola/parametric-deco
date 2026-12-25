@@ -1,4 +1,4 @@
-"""Render all 15 example configurations once; scene, views and evidence share one CAD.
+"""Render all 19 example configurations once; scene, views and evidence share one CAD.
 
 python scripts/design_gallery.py [--reuse]
 --reuse consumes already exported result.json records (no regeneration).
@@ -20,15 +20,18 @@ from parametric_deco.export.scene import write_scene
 from parametric_deco.export.views import render_views
 from parametric_deco.model import Assembly, BuildResult, Inventory, Issue, ValidationReport, digest
 from parametric_deco.validation import instance_bounds
+from parametric_deco.organism_assembly import FAMILIES
 from parametric_deco.supports import verify_supports, physical_paths, path_fraction, path_limit, end_covered, REVISION
 from parametric_deco.geometry.symmetry import kind as symmetry_kind, verify_symmetry
 
 REPRESENTATIVES = {'laminar': 'organism-low', 'layered-creature': 'creature-alien-six',
-                   'radial-weave': 'radial-weave', 'rib-study': 'single-module'}
+                   'radial-weave': 'radial-weave', 'rib-study': 'single-module',
+                   'mandala': 'mandala-lotus', 'moth': 'moth-emperor'}
 EXAMPLES = ('organism-low', 'organism-medium', 'organism-high', 'organism-bilateral',
             'organism-small', 'organism-large', 'creature-alien-two', 'creature-mask',
             'creature-mask-raised', 'creature-alien-six', 'radial-weave',
-            'radial-weave-reconfigured', 'single-module', 'intertwined', 'reconfigured')
+            'radial-weave-reconfigured', 'single-module', 'intertwined', 'reconfigured',
+            'mandala-lotus', 'mandala-sunflower', 'moth-emperor', 'moth-luna')
 REPLAYS = {'creature-mask-raised': 'creature-mask',
            'radial-weave-reconfigured': 'radial-weave', 'reconfigured': 'intertwined'}
 
@@ -115,7 +118,7 @@ def annotate_mounting(a, images):
             projected_ring = project_vertices(world, view)
             pixels = (projected_ring[:, :2] - center) * scale * (1, -1) + (550, 465)
             draw.line([tuple(p) for p in pixels], fill='#d9b178', width=1)
-            if panel.role in ('cap', 'closure') or a.composition.get('family') == 'laminar-organism-v2':
+            if panel.role in ('cap', 'closure') or a.composition.get('family') in FAMILIES.values():
                 anchor = part.polygon.representative_point()
                 world_anchor = pose @ np.array((anchor.x, anchor.y, part.thickness_mm, 1))
                 point = project_vertices(np.array([world_anchor[:3]]), view)[0]
@@ -286,7 +289,7 @@ def main():
             for name, e in evidence.items()},
     })
     text = ['# All implemented families and examples', '',
-            'There are **four implemented generators**, with 15 style-bearing example configurations. '
+            'There are **six implemented generators**, with 19 style-bearing example configurations. '
             '`examples/inventory.json` is a saved inventory input, not another design family or preset.', '',
             'Front (+Z onto XY) and three-quarter cameras, materials and framing are matched. '
             'Shadows are cast from the real layer heights. Blue-grey parts are the modeled tubes, bolts, washers, heads and nuts of every clamp, root bolts included. '
@@ -295,7 +298,7 @@ def main():
             'Every 1000 × 1000 example uses the identical manufactured board fingerprint; '
             '800 and 1400 mm size presets require separate board stock sizes with the same equilateral triangular grid (50 mm X, 25√3 mm rows, 25 mm stagger). '
             'Family-specific eye/aperture/trestle cuts are absent from the universal board. '
-            'The common board stays behind the artwork voids. Standard laminar presets repeat exact120° sectors including mounts; organism-bilateral is explicitly mirrored instead. Creature geometry and every support stack are exact left/right reflections.', '',
+            'The common board stays behind the artwork voids. Standard laminar presets repeat exact120° sectors including mounts; organism-bilateral is explicitly mirrored instead. Creature and moth geometry and every support stack are exact left/right reflections; mandalas repeat every 120°.', '',
             '| Example | Family / configuration | Front | Three-quarter | End clamps / panel spans | Mounting evidence |',
             '| --- | --- | --- | --- | --- | --- |']
     for name, e in evidence.items():

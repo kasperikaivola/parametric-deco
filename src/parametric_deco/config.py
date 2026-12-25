@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from .hardware import FRONT_HARDWARE_MM, REAR_HARDWARE_MM
-from .visuals.settings import Projection, projection_errors
+from .visuals.settings import Projection, projection_errors, projection_from_dict
 
 from .model import Issue, ValidationReport, canonical, safe_id
 
@@ -144,7 +144,7 @@ class Mandala:
     pointedness: float = 0.7
     twist: float = 0.35
     counter_twist: bool = False
-    openwork: int = 3
+    openwork: int = 2
     rosette: float = 1.0
     rotation_deg: float = 0.0
     profile: str = "dome"
@@ -194,7 +194,7 @@ FIGURE_LIMITS = {
     "moth": {
         "wing_lift": (-0.5, 1.0), "tail": (0.0, 1.0), "scallop": (0.0, 1.0),
         "lattice": (False, True), "veins": range(3, 9), "cross_veins": range(0, 3),
-        "eye_spots": range(0, 3), "eye_size": (0.8, 1.5), "abdomen": (0.6, 1.2),
+        "eye_spots": range(0, 3), "eye_size": (1.0, 1.4), "abdomen": (0.6, 1.2),
         "segments": range(3, 11), "antennae": (0.0, 1.1),
     },
 }
@@ -741,7 +741,8 @@ def config_from_dict(data):
                          "cutting_bed": CuttingBed, "lighting": Lighting,
                          "projection": Projection}.items():
             if key in kwargs and not (key == "cutting_bed" and kwargs[key] is None):
-                kwargs[key] = _construct(cls, kwargs[key])
+                kwargs[key] = (projection_from_dict(kwargs[key]) if cls is Projection
+                               else _construct(cls, kwargs[key]))
         c = DesignConfig(**kwargs)
         report = validate_config(c)
     except (TypeError, KeyError) as e:

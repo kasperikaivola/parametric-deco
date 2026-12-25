@@ -1,8 +1,8 @@
 # Unified design workflow
 
 Choose a style, vary its parameters, then generate or place saved inventory.
-Laminar is the default artwork; layered creature, radial weave and rib study
-retain useful different geometry and joinery behind the same public workflow.
+Laminar is the default artwork; layered creature, radial weave, rib study, mandala and
+moth have different geometry and joinery behind the same public workflow.
 
 ## Generate and explore
 
@@ -42,6 +42,8 @@ anatomy; changing only a complexity number is not the full design space.
 | `laminar` (default) | Divergent laminae, eccentric chambers, daughter branches and varied relief; composition, local anatomy, complexity and millimetre size are separate controls | `organism-low`, `organism-medium`, `organism-high`, `organism-bilateral`, `organism-small`, `organism-large` |
 | `layered-creature` | Layered shell and ribbed lateral/folded limbs; mask, armour or horn associations are valid alternate aesthetics. Counts, cavities, asymmetry, curl and rib/layer density change actual parts | `creature-alien-two`, `creature-mask`, `creature-alien-six`; `creature-mask-raised` reuses cuts |
 | `radial-weave` | Two annular strands, six alternating crossings and a central aperture. Radius/amplitude/opening vary the braid; topology is deliberately bounded | `radial-weave`; `radial-weave-reconfigured` reuses cuts |
+| `mandala` | Rings of pierced petals turned against each other around a rosette, as a dome or a bowl. Petal count, rings, twist, points and openwork change the flower | `mandala-lotus`, `mandala-sunflower` |
+| `moth` | Solid wings behind a stained-glass lattice, floating eye spots and a segmented body with antennae | `moth-emperor`, `moth-luna` |
 | `rib-study` | Straight paired-spine modules with selectable rib profiles, station spacing and explicit placements. Useful mechanical study, with fewer integrated composition controls | `single-module`, `intertwined`; `reconfigured` reuses cuts |
 
 Examples are `.json` files under `examples/`. They are current supported requests,
@@ -113,6 +115,51 @@ without changing the primary paths/layout; channels intentionally remove materia
 Low uses 7 plywood pieces including the common board; medium/high use 13. Metal end-clamp hardware is counted separately. Complexity describes anatomical detail,
 not assembly effort. Whorl/bilateral and anatomy phase give different focal layouts.
 Each plate has separated end clamps directly on universal board grid bores, with rigid tube standoffs filling the complete gap. No trestles, special board seats or offset adapters are needed. Detached plates need a cradle.
+
+## Mandala parameters
+
+Every petal is one plate on its own tube clamps, and the whole figure repeats exactly at
+120°. Bores are 50 mm apart, so a ring may shrink or grow by up to 12 % until each petal has
+bores inside its own outline. Where none fits, a round ear grows around the nearest bore.
+All clamp positions stay solid; openings are cut around them with at least 10.4 mm of wood
+between neighbours. Shares its envelope limits with laminar and stays round inside the
+shorter side of a rectangle.
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `petals` | 6 | 6, 9 or 12 | Petals in every ring |
+| `tiers` | 3 | 2–4 | Rings of petals; alternate rings turn by half a petal |
+| `petal_width` | 1.0 | 0.75–1.1 | Width relative to the space between neighbours |
+| `pointedness` | 0.7 | 0–1 | From rounded petals to long points |
+| `twist` | 0.35 | −0.6–0.6 | Sideways sweep of every petal |
+| `counter_twist` | false | true or false | Alternate rings sweep the other way |
+| `openwork` | 2 | 0–3 | Closed petals, frames, midribs, or fine side veins |
+| `rosette` | 1.0 | 0.8–1.25 | Size of the centre plate |
+| `rotation_deg` | 0 | −30–30 | Turns the whole flower on the board |
+| `profile` | `dome` | `dome`, `bowl` | Centre highest or outer ring highest |
+
+Twelve petals on an 800 mm board
+crowd the centre; some combinations then report that no bore is free.
+
+## Moth parameters
+
+Left and right are exact mirror images around one body plate. The solid wings sit low and
+catch the projection behind the raised lattice. The wings grow to the largest size that
+fits the board and follow its proportions. With all layers it needs `envelope.depth_mm` of at least 130.
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `wing_lift` | 0.35 | −0.5–1 | Drooping to raised forewings |
+| `tail` | 0.75 | 0–1 | Round hindwings to long swallow tails |
+| `scallop` | 0.5 | 0–1 | Waves along the outer wing edge |
+| `lattice` | true | true or false | Raised veined plates over the solid wings |
+| `veins` | 6 | 3–8 | Main veins per wing |
+| `cross_veins` | 1 | 0–2 | Rows of bridges between the veins |
+| `eye_spots` | 2 | 0–2 | None, forewings only, or all four wings |
+| `eye_size` | 1.0 | 1–1.4 | Diameter of the eye rings; 1.0 is 132 mm |
+| `abdomen` | 1.0 | 0.6–1.2 | Body length |
+| `segments` | 7 | 3–10 | Waves along the abdomen |
+| `antennae` | 1.0 | 0–1.1 | Antenna length; 0 removes them |
 
 ## Layered-creature parameters
 

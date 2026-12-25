@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "style": "mandala",
+  "parameters": {
+    "petals": 12,
+    "tiers": 3,
+    "twist": 0.0,
+    "pointedness": 0.45,
+    "petal_width": 1.0,
+    "openwork": 1,
+    "profile": "bowl"
+  },
+  "projection": {
+    "preset": "ember"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

@@ -150,14 +150,13 @@ def _export_into(build, out):
     write_json(out / "validation.json", build.report.to_dict())
     write_scene(build.assembly, out, config.projection)
     if not (out / "projection/error.json").exists():
-        from ..visuals.atlas import generate_atlas
+        from ..visuals.atlas import atlas_for
         from ..visuals.isf import export_projector_map
 
         settings = config.projection
         try:
-            export_projector_map(build.assembly, generate_atlas(
-                build.assembly, settings.atlas_width, settings.atlas_height,
-                surfaces=settings.surfaces), settings, out / "projection")
+            export_projector_map(build.assembly, atlas_for(build.assembly, settings), settings,
+                                 out / "projection")
         except ValueError as error:
             write_json(out / "projection/projector-error.json", {"error": str(error)})
     from .views import render_views

@@ -120,13 +120,9 @@ def _threefold(style, params):
 def _field_limit(data, path):
     name = path[-1] if path else ''
     if path[:1] == ('projection',):
-        from .visuals.settings import EFFECTS, COORDINATES, INTEGERS, RANGES
-        if name == 'effect':
-            return _enum(*EFFECTS)
-        if name == 'coordinate':
-            return _enum(*COORDINATES)
-        if name == 'surfaces':
-            return _enum('broad', 'exterior', 'all')
+        from .visuals.settings import INTEGERS, OPTIONS, RANGES
+        if name in OPTIONS:
+            return _enum(*OPTIONS[name])
         if name in RANGES:
             return _closed(*RANGES[name], integer=name in INTEGERS)
     if path == ('lighting', 'voltage_v'):
@@ -796,7 +792,8 @@ def _repair(data, path):
         if params.get('symmetry') == 'rotational':
             params['arrangement'] = 'whorl'
     if _threefold(style, params):
-        if _covers(path, ('parameters', 'focal_count')) or _covers(path, ('parameters', 'symmetry')):
+        if style == 'laminar' and (_covers(path, ('parameters', 'focal_count'))
+                                   or _covers(path, ('parameters', 'symmetry'))):
             current = params.get('focal_count', 6)
             params['focal_count'] = _nearest_option(current, (3, 6, 9), _as_previous(current))
         if _covers(path, ('grid',)) or path == ('parameters', 'symmetry'):

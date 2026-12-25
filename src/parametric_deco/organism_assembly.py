@@ -438,6 +438,8 @@ def assemble_organism(c, inventory=None):
                f"{c.envelope.width_mm:g} x {c.envelope.height_mm:g} mm.",)
               if c.style == "laminar" and c.parameters.symmetry == "rotational"
               and envelope_stretch(c) != (1, 1) else ()),
+            *(("A mandala stays round and fills only the shorter side of the board.",)
+              if c.style == "mandala" and envelope_stretch(c) != (1, 1) else ()),
         ),
         {
             "generator": FAMILIES[c.style],

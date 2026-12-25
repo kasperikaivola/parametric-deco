@@ -441,14 +441,16 @@ def moth(c):
             inset = wings[name].buffer(-9 * min(sx, sy))
             inset = _round(max(_pieces(inset), key=lambda g: g.area), 5)
             plates.append((f"{name}lattice", inset, paths[name], layer[f"{name}-lattice"], 2))
-    radius = 52 * p.eye_size
+    # Two clamps 100 mm apart need a ring of at least 66 mm radius.
+    radius = 66 * p.eye_size
     for name in ("fore", "hind")[: p.eye_spots]:
         # An eye centred on a board bore keeps both of its own clamps on its ring axis.
         centre = min((n for n in nodes if wings[name].buffer(-radius - 4).covers(Point(n))
                       and n[0] > radius + 60), key=lambda n: np.linalg.norm(n - spots[name]), default=None)
         if centre is None:
-            continue
-        disc = Point(centre).buffer(max(radius, 66), quad_segs=48)
+            raise ValueError(f"{name}eye: a {2 * radius:.0f} mm eye does not fit the wing; lower "
+                             "eye_size or eye_spots, or raise the envelope size")
+        disc = Point(centre).buffer(radius, quad_segs=48)
         line = np.column_stack((np.linspace(-62, 62, 25), np.zeros(25))) + centre
         plates.append((f"{name}eye", disc, line, layer["spot"], 3))
     body = _moth_body(p, place, c.envelope.height_mm)
