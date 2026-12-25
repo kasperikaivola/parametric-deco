@@ -18,9 +18,11 @@
   const transform = (m, v) => [0, 1, 2].map(r => m[r][0] * v[0] + m[r][1] * v[1] + m[r][2] * v[2] + m[r][3]);
   const colors = {
     'led-tie': [210, 213, 216], 'led-cable': [70, 80, 90], 'led-strip': [240, 210, 60],
-    spine: [201, 149, 89], rib: [224, 176, 113], closure: [184, 128, 73], armour: [201, 157, 102],
-    cap: [201, 157, 102], blade: [219, 176, 113], register: [151, 108, 64], retainer: [151, 108, 64],
-    backplate: [89, 69, 48], hardware: [104, 120, 140]};
+    'led-tray': [80, 145, 160], 'led-pad': [70, 120, 145], 'led-jaw': [80, 145, 160], 'led-input': [80, 145, 160],
+    spine: [176, 122, 70], rib: [224, 178, 118], closure: [201, 155, 98], armour: [211, 166, 109],
+    cap: [221, 177, 119], blade: [228, 186, 124], register: [151, 108, 64], retainer: [190, 96, 62],
+    spacer: [163, 116, 70], 'mounting-hardware': [138, 172, 192],
+    backplate: [89, 76, 62], hardware: [104, 120, 140]};
   const boxFaces = [[0,1,3],[0,3,2],[4,6,7],[4,7,5],[0,4,5],[0,5,1],[2,3,7],[2,7,6],[0,2,6],[0,6,4],[1,5,7],[1,7,3]];
   for (const inst of scene.instances) {
     const label = document.createElement('label'), check = document.createElement('input');
@@ -46,11 +48,38 @@
     const len = Math.hypot(nx, ny, nz) || 1;
     return .5 + .5 * Math.abs((nx * .3 + ny * .4 + nz * .85) / len);
   }
+  const instanceById = new Map(scene.instances.map(inst => [inst.id, inst]));
+  // The generator writes one assembly-order offset per part. Older scenes fall back to roles.
   function shiftFor(role, inst) {
+    if (inst.explode) return inst.explode;
     if (role === 'spine') return [0, Math.sign(inst.vertices[0][1] - center[1]) * .25, 0];
     if (role === 'rib' || role === 'armour') return [0, 0, 1];
     if (role === 'closure' || role === 'cap' || role === 'blade' || role === 'retainer') return [0, 0, 2];
     return [0, 0, 0];
+  }
+  function clipShift(label) {
+    const owner = label.endsWith('-clip') && instanceById.get(label.slice(0, -5));
+    return owner ? shiftFor(owner.role, owner) : [0, 0, 0];
+  }
+  const isHardware = role => role === 'mounting-hardware';
+  // Baked height cue: layers near the board are darker, so relief reads without shadows.
+  const heightCue = z => .74 + .26 * Math.max(0, Math.min(1, (z - min[2]) / Math.max(max[2] - min[2], 1)));
+  // Cut contours and sharp corners of a planar part, as pairs of world points.
+  function outlineOf(inst) {
+    const mesh = meshCache.get(inst.mesh), points = [];
+    if (!mesh.rings || isHardware(inst.role)) return points;
+    const place = (p, z) => transform(inst.transform, [p[0], p[1], z]);
+    for (const ring of mesh.rings) {
+      const n = ring.length;
+      for (let i = 0; i < n; i++) {
+        const p = ring[i], q = ring[(i + 1) % n], o = ring[(i + n - 1) % n];
+        for (const z of [0, mesh.thickness]) points.push(place(p, z), place(q, z));
+        const ax = p[0] - o[0], ay = p[1] - o[1], bx = q[0] - p[0], by = q[1] - p[1];
+        const turn = Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by));
+        if (turn > .5) points.push(place(p, 0), place(p, mesh.thickness));
+      }
+    }
+    return points;
   }
   function obtainGL() {
     // Antialiasing a full assembly is fill-rate the orbit does not need.
@@ -70,10 +99,38 @@
     return null;
   }
   const gl = obtainGL();
+  let projection = null;
+  for (const face of scene.projection?.faces || []) face.explode = instanceById.get(face.instance_id)?.explode;
+  if (scene.projection && !scene.projection.error && gl && window.decoCreateProjection) {
+    try { projection = window.decoCreateProjection(gl, scene.projection, center, requestDraw); }
+    catch (error) { $('projectionStatus').textContent = error.message; }
+  }
+  let projectionSettings = {...(scene.projection ? scene.projection.settings : {enabled: false})};
+  window.decoSetProjection = settings => {
+    projectionSettings = {...projectionSettings, ...settings};
+    $('projection').checked = projectionSettings.enabled;
+    if (projection) projection.set(projectionSettings);
+    else if (projectionSettings.enabled) $('projectionStatus').textContent =
+      scene.projection?.error || 'Animated projections require WebGL and generated projection assets.';
+    requestDraw();
+  };
+  window.decoGetProjectionState = () => projection ? projection.state() :
+    {settings: projectionSettings, frames: 0, paused: true, renderer: 'unavailable'};
+  window.decoPauseProjection = paused => {
+    if (projection) projection.pause(paused);
+    $('playProjection').textContent = paused ? 'Play projection' : 'Pause projection';
+  };
+  if (scene.projection?.error) $('projectionStatus').textContent = scene.projection.error;
+  $('projection').checked = projectionSettings.enabled;
+  $('projection').onchange = () => window.decoSetProjection({enabled: $('projection').checked});
+  $('playProjection').onclick = () => {
+    if (projection) window.decoPauseProjection(!projection.state().paused);
+  };
   const ctx = gl ? null : canvas.getContext('2d');
 
   let program = null, meshBuffer = null, fullData = null, ranges = [], pickList = [null];
   let uploadedKey = '', uploadedCount = 0, fullKey = '';
+  let lineBuffer = null, lineData = null, lineRanges = [], lineCount = 0;
   let pickTarget = null, pickColor = null, pickDepth = null, pickW = 0, pickH = 0;
   const loc = {};
 
@@ -140,7 +197,8 @@
     let cursor = 0;
     function writeFace(verts, face, shift, rgb, id) {
       const tri = face.map(i => verts[i]);
-      const shade = shadeOf(tri[0], tri[1], tri[2]);
+      const shade = shadeOf(tri[0], tri[1], tri[2]) *
+        heightCue((tri[0][2] + tri[1][2] + tri[2][2]) / 3);
       for (const v of tri) {
         data[cursor++] = v[0] - center[0];
         data[cursor++] = v[1] - center[1];
@@ -160,24 +218,49 @@
       const first = cursor / 10;
       const rgb = colors[role] || colors.rib;
       for (const face of faces) writeFace(verts, face, shift, rgb, id);
-      ranges.push({first, count: cursor / 10 - first, hardware: role === 'hardware',
+      ranges.push({first, count: cursor / 10 - first, hardware: role === 'hardware' || isHardware(role),
         backplate: role === 'backplate', instanceId: meta.id});
     }
     for (const inst of scene.instances)
       addRange(inst.vertices, meshCache.get(inst.mesh).triangles, shiftFor(inst.role, inst),
         inst.role, {id: inst.id, mesh: inst.mesh});
-    scene.hardware_bounds.forEach((b, index) => {
+    scene.hardware_bounds.forEach(b => {
       const lo = b.slice(1, 4), hi = b.slice(4, 7), verts = [];
       for (let i = 0; i < 8; i++)
         verts.push([i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]]);
-      addRange(verts, boxFaces, b[0].endsWith('-clip') ? [0, 0, 2] : [0, 0, 0], 'hardware',
-        {id: 'hardware-envelope-' + index, mesh: 'illustrative conservative hardware envelope'});
+      addRange(verts, boxFaces, clipShift(b[0]), 'hardware',
+        {id: b[0], mesh: 'clearance envelope for purchased hardware'});
     });
+    const lines = [];
+    for (const inst of scene.instances) {
+      const first = lines.length / 10, shift = shiftFor(inst.role, inst);
+      const rgb = colors[inst.role] || colors.rib;
+      for (const v of outlineOf(inst))
+        lines.push(v[0] - center[0], v[1] - center[1], v[2] - center[2],
+          rgb[0] * .0016, rgb[1] * .0014, rgb[2] * .0012, ...shift, 0);
+      lineRanges.push({first, count: lines.length / 10 - first, hardware: false,
+        backplate: inst.role === 'backplate', instanceId: inst.id});
+    }
+    lineData = new Float32Array(lines);
+    lineBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, lineData, gl.DYNAMIC_DRAW);
+    lineCount = lineData.length / 10;
     fullData = data;
     meshBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, meshBuffer);
-    const stride = 40;
     gl.bufferData(gl.ARRAY_BUFFER, fullData, gl.DYNAMIC_DRAW);
+    bindMesh();
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    uploadedCount = fullData.length / 10;
+    fullKey = visibleKey();
+    uploadedKey = fullKey;
+    pickTarget = gl.createFramebuffer();
+  }
+  function bindMesh(buffer = meshBuffer) {
+    const stride = 40;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.enableVertexAttribArray(loc.pos);
     gl.vertexAttribPointer(loc.pos, 3, gl.FLOAT, false, stride, 0);
     gl.enableVertexAttribArray(loc.color);
@@ -186,12 +269,6 @@
     gl.vertexAttribPointer(loc.shift, 3, gl.FLOAT, false, stride, 24);
     gl.enableVertexAttribArray(loc.id);
     gl.vertexAttribPointer(loc.id, 1, gl.FLOAT, false, stride, 36);
-    gl.enable(gl.DEPTH_TEST);
-    gl.disable(gl.CULL_FACE);
-    uploadedCount = fullData.length / 10;
-    fullKey = visibleKey();
-    uploadedKey = fullKey;
-    pickTarget = gl.createFramebuffer();
   }
   function visibleKey() {
     let key = ($('backing').checked ? 'b' : '') + ($('hardware').checked ? 'h' : '') + ':';
@@ -206,21 +283,26 @@
   function bindVisible() {
     const key = visibleKey();
     if (key === uploadedKey) return;
-    let data = fullData;
-    if (key !== fullKey) {
+    const visible = (source, parts) => {
+      if (key === fullKey) return source;
       let count = 0;
-      for (const range of ranges) if (shown(range)) count += range.count;
-      data = new Float32Array(count * 10);
+      for (const range of parts) if (shown(range)) count += range.count;
+      const data = new Float32Array(count * 10);
       let offset = 0;
-      for (const range of ranges) if (shown(range)) {
+      for (const range of parts) if (shown(range)) {
         const start = range.first * 10, end = (range.first + range.count) * 10;
-        data.set(fullData.subarray(start, end), offset);
+        data.set(source.subarray(start, end), offset);
         offset += end - start;
       }
-    }
+      return data;
+    };
+    const data = visible(fullData, ranges), lines = visible(lineData, lineRanges);
     gl.bindBuffer(gl.ARRAY_BUFFER, meshBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, lines, gl.DYNAMIC_DRAW);
     uploadedCount = data.length / 10;
+    lineCount = lines.length / 10;
     uploadedKey = key;
   }
   function cameraUniforms(pick) {
@@ -263,6 +345,13 @@
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, pickDepth);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
+  // Hiding the board must also remove the light that lands on it.
+  function projectionHidden() {
+    if ($('backing').checked) return hidden;
+    const result = new Set(hidden);
+    for (const inst of scene.instances) if (inst.role === 'backplate') result.add(inst.id);
+    return result;
+  }
   function paintGL() {
     if (!program) initGL();
     bindVisible();
@@ -271,8 +360,25 @@
     gl.clearColor(18 / 255, 21 / 255, 27 / 255, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
+    bindMesh();
     cameraUniforms(false);
+    // Push faces back a little so contours drawn at the same depth stay visible.
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1, 1);
     if (uploadedCount) gl.drawArrays(gl.TRIANGLES, 0, uploadedCount);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    if (projection) {
+      const pixel = Math.min(canvas.width, canvas.height) * .82 * zoom / span;
+      projection.draw({uYaw: yaw, uPitch: pitch, uScaleX: pixel * 2 / canvas.width,
+        uScaleY: pixel * 2 / canvas.height, uDepth: .9 / (span * .9 + 360),
+        uExplode: +$('explode').value || 0}, projectionHidden(), performance.now());
+    }
+    if (lineCount) {
+      gl.useProgram(program);
+      bindMesh(lineBuffer);
+      cameraUniforms(false);
+      gl.drawArrays(gl.LINES, 0, lineCount);
+    }
   }
   function pickGL(px, py) {
     if (!program) return;
@@ -287,6 +393,7 @@
     gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
+    bindMesh();
     cameraUniforms(true);
     if (uploadedCount) gl.drawArrays(gl.TRIANGLES, 0, uploadedCount);
     const pixel = new Uint8Array(4);
@@ -312,7 +419,7 @@
     for (const face of faces) {
       const tri = face.map(i => vertices[i]);
       triangles.push({v: face.map(i => p[i]), depth: face.reduce((s, i) => s + p[i][2], 0) / 3,
-        instance, role, shade: shadeOf(tri[0], tri[1], tri[2])});
+        instance, role, shade: shadeOf(tri[0], tri[1], tri[2]) * heightCue((tri[0][2] + tri[1][2] + tri[2][2]) / 3)});
     }
   }
   function paint2D() {
@@ -321,18 +428,20 @@
     triangles = [];
     const explode = +$('explode').value;
     for (const inst of scene.instances) {
-      if (hidden.has(inst.id) || inst.role === 'backplate' && !$('backing').checked) continue;
+      if (hidden.has(inst.id) || inst.role === 'backplate' && !$('backing').checked ||
+          isHardware(inst.role) && !$('hardware').checked) continue;
       const shift = shiftFor(inst.role, inst).map(n => n * explode);
       addMesh(inst.vertices.map(v => v.map((n, k) => n + shift[k])),
         meshCache.get(inst.mesh).triangles, inst, inst.role);
     }
-    if ($('hardware').checked) scene.hardware_bounds.forEach((b, index) => {
+    if ($('hardware').checked) scene.hardware_bounds.forEach(b => {
       const lo = b.slice(1, 4), hi = b.slice(4, 7), verts = [];
-      const extra = b[0].endsWith('-clip') ? explode * 2 : 0;
+      const shift = clipShift(b[0]).map(n => n * explode);
       for (let i = 0; i < 8; i++)
-        verts.push([i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2] + extra]);
+        verts.push([(i & 1 ? hi[0] : lo[0]) + shift[0], (i & 2 ? hi[1] : lo[1]) + shift[1],
+          (i & 4 ? hi[2] : lo[2]) + shift[2]]);
       addMesh(verts, boxFaces,
-        {id: 'hardware-envelope-' + index, mesh: 'illustrative conservative hardware envelope'},
+        {id: b[0], mesh: 'clearance envelope for purchased hardware'},
         'hardware');
     });
     triangles.sort((a, b) => a.depth - b.depth);
@@ -372,6 +481,7 @@
       else paint2D();
     } finally {
       drawing = false;
+      if (projection && projection.active() && !document.hidden) requestDraw();
     }
   }
   let scheduled = 0;
@@ -424,6 +534,9 @@
   $('orbit').onclick = () => { yaw = -.4; pitch = .35; draw(); };
   for (const id of ['explode', 'backing', 'hardware']) $(id).oninput = draw;
   window.addEventListener('resize', draw);
+  document.addEventListener?.('visibilitychange', () => {
+    if (!document.hidden) requestDraw();
+  });
   window.decoGetView = () => ({yaw, pitch, zoom, explode: $('explode').value,
     backing: $('backing').checked, hardware: $('hardware').checked});
   window.decoSetView = view => {
@@ -434,7 +547,9 @@
     $('hardware').checked = view.hardware !== false;
     draw();
   };
-  $('status').textContent = scene.instances.length + ' identified plywood instances · orbit preview';
+  const metal = scene.instances.filter(inst => isHardware(inst.role)).length;
+  $('status').textContent = (scene.instances.length - metal) + ' identified parts' +
+    (metal ? ' · ' + metal + ' hardware pieces' : '');
   draw();
 })().catch(error => {
   const status = document.getElementById('status');

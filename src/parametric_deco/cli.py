@@ -46,7 +46,7 @@ def main(argv=None):
     p.add_argument(
         "--visible-only",
         action="store_true",
-        help="select sampled visible broad faces from frontal projector at (0,0,2000) mm",
+        help="select sampled visible broad faces from the configured projector position",
     )
     p.add_argument('--projection-config', type=Path,
                    help='schema-v2 config whose projection settings configure ISF output')
@@ -82,34 +82,36 @@ def main(argv=None):
             return 0
         if args.command == "visuals":
             from .visuals.atlas import generate_atlas
-            from .visuals.isf import export_isf_resources
+            from .visuals.isf import export_isf_resources, export_projector_map
 
             assembly = Assembly.from_dict(
                 json.loads((args.directory / "assembly.json").read_text())
             )
+            settings = load_config(args.projection_config).projection if args.projection_config else None
+            if settings is None and (args.directory / 'projection/projection.json').exists():
+                from .visuals.settings import Projection
+                settings = Projection(**json.loads(
+                    (args.directory / 'projection/projection.json').read_text()))
+            if settings is None:
+                from .visuals.settings import Projection
+                settings = Projection(atlas_width=2048, atlas_height=2048)
             selected = args.surface_ids
             if args.visible_only:
                 if selected:
                     raise ValueError("choose --visible-only or explicit --surface")
                 from .visuals.visibility import projection_visibility
 
-                selected = projection_visibility(assembly)["recommended_surface_ids"]
-            settings = load_config(args.projection_config).projection if args.projection_config else None
-            if settings is None and (args.directory / 'projection/projection.json').exists():
-                from .visuals.settings import Projection
-                settings = Projection(**json.loads(
-                    (args.directory / 'projection/projection.json').read_text()))
+                selected = projection_visibility(
+                    assembly, settings.projector_mm)["recommended_surface_ids"]
             atlas = generate_atlas(
                 assembly,
-                args.width if args.width is not None else (settings.atlas_width if settings else 2048),
-                args.height if args.height is not None else (settings.atlas_height if settings else 2048),
-                surfaces=args.surfaces or (settings.surfaces if settings else 'broad'),
+                args.width if args.width is not None else settings.atlas_width,
+                args.height if args.height is not None else settings.atlas_height,
+                surfaces=args.surfaces or settings.surfaces,
                 surface_ids=selected,
             )
-            if settings is None:
-                from .visuals.settings import Projection
-                settings = Projection()
             result = export_isf_resources(atlas, args.out, force=args.force, projection=settings)
+            export_projector_map(assembly, atlas, settings, args.out)
             print(json.dumps({"files": len(result.paths), "out": str(args.out)}))
             return 0
         from .assembly import assemble

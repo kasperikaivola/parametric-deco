@@ -12,9 +12,12 @@ import numpy as np
 from shapely.geometry import Point, Polygon, box, MultiPoint, LineString
 from shapely.ops import nearest_points, unary_union
 from shapely import affinity, prepare
+from .geometry.creature_hollow import hollow_plate
 from .geometry.symmetry import kind as symmetry_kind, matrices as symmetry_matrices, canonical_id, mapped_id
 
 from .config import mounting_settings
+from .hardware import (FRONT_HARDWARE_MM, HEAD_MM, NUT_MM, SHAFT_MM, TUBE_OD_MM, WASHER_MM,
+                       bolt_segments, select_bolt)
 from .model import Connection, Inventory, Issue, PartDefinition, PartInstance, digest
 from .validation import instance_bounds, xy_footprint
 from .cad import overlap_volume
@@ -98,11 +101,8 @@ def physical_paths(a, c):
         local = {i.instance_id: (lobes[canonical_id(i.instance_id, c) if symmetry_kind(c) == "C3" else i.instance_id].path, "laminar-medial") for i in targets}
     elif c.style == "layered-creature":
         from .geometry.creature_profiles import limb_recipe, smooth
-        # Hollow rings sit on the silhouette margin, away from the limb centreline.
-        # The span axis accepts a bolt anywhere across that shell.
-        if not getattr(c.parameters, "hollow", False):
-            local = {i.instance_id: (smooth(limb_recipe(i.module_id, c.parameters)[0]) * c.parameters.scale,
-                                     "creature-limb") for i in targets if i.module_id != "head"}
+        local = {i.instance_id: (smooth(limb_recipe(i.module_id, c.parameters)[0]) * c.parameters.scale,
+                                 "creature-limb") for i in targets if i.module_id != "head"}
     elif c.style == "radial-weave":
         from .geometry.weave import radius, xy
         from dataclasses import replace as changed
@@ -164,6 +164,16 @@ def end_covered(path, kind, point, end):
     return close and (fraction <= path_limit(kind) if end == 0 else fraction >= 1 - path_limit(kind))
 
 
+def _hint(c):
+    """Parameters that move this style's plates relative to the board grid."""
+    if c.style == "laminar":
+        inner = c.parameters.complexity if c.parameters.secondary_lobes is None else c.parameters.secondary_lobes
+        return ("adjust spread, phase_deg or focal_count" + (", or set secondary_lobes to 0" if inner else ""))
+    return {"radial-weave": "adjust radius/amplitude or rotation",
+            "layered-creature": "adjust limb_reach, limb_width or cavity_count",
+            }.get(c.style, "move or rotate the module placement")
+
+
 def _plan(a, c):
     _arc_cache.clear()
     # Keep useful spread/intermediate supports from the original planar layout;
@@ -171,8 +181,15 @@ def _plan(a, c):
     # for another. The final path audit is independent of that initial layout.
     if symmetry_kind(c) != 'none':
         return _orbit_plan(a, c)
-    spread = _select_stations(a, c)
-    return _select_stations(a, c, spread["stations"], physical_paths(a, c))
+    try:
+        spread = _select_stations(a, c)
+        return _select_stations(a, c, spread["stations"], physical_paths(a, c))
+    except ValueError:
+        if c.style != "laminar":
+            raise
+        # The rectangle-first search can use up the only bores a crowded free layout
+        # leaves for a real path end. The path search needs no symmetry to work.
+        return _orbit_plan(a, c)
 
 
 def _orbit_plan(a, c):
@@ -192,6 +209,7 @@ def _orbit_plan(a, c):
     matrices = symmetry_matrices(c)
     edge = max(c.mounting.washer_radius_mm + 2, c.grid.hole_diameter_mm / 2 + 7)
     selected = []
+    orbit_name = {'C3': 'threefold ', 'mirror-X': 'mirrored '}.get(symmetry_kind(c), '')
     def occupied(point):
         return next((s for s in selected if Point(s['xy']).distance(point) < 1e-6), None)
     def feasible(target, point):
@@ -205,25 +223,16 @@ def _orbit_plan(a, c):
         top = max(bounds[i.instance_id][1, 2] for i in targets
                   if c.style == 'laminar' or i.module_id == target.module_id)
         plates = []
-        # A hollow shaft clamps only the shell that already contains its bearing
-        # disk. Ganging nested rings would put several shells on one bore.
-        hollow = c.style == 'layered-creature' and getattr(c.parameters, 'hollow', False)
-        if hollow and not shapes[pid].buffer(0.6).covers(point.buffer(max(edge - 0.6, 1))):
-            return None
         for other in a.instances:
             oid = other.instance_id
             if other.role == 'backplate' or bounds[oid][0, 2] >= top + 12:
                 continue
             shape = shapes[oid]
-            share_stack = (not hollow and other.module_id == target.module_id and other in targets
+            share_stack = (other.module_id == target.module_id and other in targets
                            and shape.distance(point) <= 60)
             if other != target and not shape.intersects(disk.buffer(.2)) and not share_stack:
                 continue
             if other in targets and (other.module_id == target.module_id or c.style == 'laminar'):
-                if hollow and other is not target:
-                    if shape.intersects(disk.buffer(0.2)):
-                        return None
-                    continue
                 if shape.distance(point) > 60 or any(disk.intersects(h) for h in holes[oid]
                     if abs(h.area - math.pi * (c.grid.hole_diameter_mm / 2) ** 2) >= 1):
                     return None
@@ -314,7 +323,7 @@ def _orbit_plan(a, c):
                 if candidates:
                     break
             if not candidates:
-                raise ValueError(f'{target.instance_id}: no complete {symmetry_kind(c)} grid orbit for {requirement}')
+                raise ValueError(f'{target.instance_id}: no {orbit_name}board bore for its {requirement} clamp; {_hint(c)}')
             # Simulate ALL accepted cuts plus the complete candidate orbit. A
             # pair of individually safe pads/bores can otherwise sever a neck.
             from types import SimpleNamespace
@@ -344,7 +353,7 @@ def _orbit_plan(a, c):
                 return True
             members = next((members for _, members in sorted(candidates, key=lambda item: item[0]) if material_ok(members)), None)
             if members is None:
-                raise ValueError(f'{target.instance_id}: complete orbit severs material or washer web for {requirement}')
+                raise ValueError(f'{target.instance_id}: every {orbit_name}{requirement} clamp would sever material; {_hint(c)}')
             orbit_id = f'orbit-{len(selected)}'
             for member in members.values():
                 point = Point(member['xy'])
@@ -535,12 +544,8 @@ def _select_stations(a, c, retained=None, paths=None):
                 return (edge_error, rank, fraction_error, x, y, plates)
             candidates = [item for item in map(consider, points) if item is not None]
             if not candidates:
-                hint = {"laminar": "adjust spread, phase_deg or focal_count",
-                        "radial-weave": "adjust radius/amplitude or rotation",
-                        "layered-creature": "adjust limb_reach, limb_width or cavity_count",
-                        }.get(c.style, "move or rotate the module placement")
                 raise ValueError(f"{target.instance_id}: no clear clamp near "
-                                 f"{'start' if end == 0 else 'end'}; {hint}")
+                                 f"{'start' if end == 0 else 'end'}; {_hint(c)}")
             _, _, x, y, plates = min(candidates)
             previous = next((p for p in selected if Point(p["xy"]).distance(Point(x, y)) < 1e-6), None)
             chosen = {"id": f"end-clamp-{len(selected)}", "module_id": target.module_id,
@@ -599,6 +604,11 @@ def _machined_inventory(source, plan, c, *, record=True):
     cut_parts = [i for i in a.instances
                  if any(i.instance_id in s["plate_ids"] for s in plan["stations"])]
     sections = {part.instance_id: _vertical_sections(a, part) for part in cut_parts}
+    above = {}
+    if c.style == "layered-creature" and c.parameters.hollow:
+        for module in (a.composition or {}).get("modules", ()):
+            above.update(zip(module["plate_ids"], module["plate_ids"][1:]))
+    by_id = {i.instance_id: i for i in a.instances}
     for i in a.instances:
         d = a.definition_for(i)
         canonical = canonical_id(i.instance_id, c) if symmetry_kind(c) != 'none' and _horizontal(i) and i.role != 'backplate' else i.instance_id
@@ -639,6 +649,8 @@ def _machined_inventory(source, plan, c, *, record=True):
         shape = shape.difference(unary_union(cuts)) if cuts else shape
         if cuts and c.style == "radial-weave":
             shape = shape.difference(Point(0, 0).buffer(c.parameters.opening_radius_mm + 2, quad_segs=96))
+        if i.instance_id in above:
+            shape = hollow_plate(shape, a.definition_for(by_id[above[i.instance_id]]).polygon)
         if c.style == 'layered-creature' and i.module_id == 'head' and _horizontal(i):
             half = shape.intersection(box(-10000, -10000, 0, 10000))
             shape = half.union(affinity.scale(half, xfact=-1, yfact=1, origin=(0, 0)))
@@ -646,7 +658,7 @@ def _machined_inventory(source, plan, c, *, record=True):
         # different drilled supports. Never overwrite source geometry in place.
         final = PartDefinition.from_polygon(
             i.instance_id + "-supported", shape, d.thickness_mm, d.interfaces, d.kind,
-            include_surfaces=record) if cuts else d
+            include_surfaces=record) if cuts or i.instance_id in above else d
         finished[i.instance_id] = final
         mapping[i.instance_id] = [final.definition_id, final.revision]
         if (final.definition_id, final.revision) not in {(p.definition_id, p.revision) for p in definitions}:
@@ -674,34 +686,40 @@ def _placed_plan(plan, a):
 
 
 def _hardware(a, plan, c):
-    """Model specified M6 shafts, washers and cut-to-length rigid metal tubes.
+    """Model every clamp: M6 fastener, washers, nut and cut-to-length metal tubes.
 
-    Tube OD 12 / ID 6.5, washers OD18 / ID6.5, shaft nominal6.
-    Threads, nut flats and preload are not modeled or physically validated.
+    End clamps come from the plan. Original root bores that no end clamp reuses get the
+    same real hardware, so no drilled axis is left without a listed fastener. Plywood
+    spacer rings already fill the gaps of creature roots; tubes fill all others.
+    Threads and preload are not modeled.
     """
     definitions, instances, connections = list(a.definitions), list(a.instances), list(a.connections)
     by_id = {i.instance_id: i for i in a.instances}
     board = next(i for i in a.instances if i.role == "backplate")
     board_bounds = instance_bounds(a.definition_for(board), board.transform)
-    for s in plan["stations"]:
+    known = {(p.definition_id, p.revision) for p in definitions}
+
+    def clamp(s, plates, filled=()):
         x, y = s["xy"]
-        plates = sorted([by_id[p] for p in s["plate_ids"]], key=lambda p: p.transform[2][3])
-        s["shared_modules"] = sorted({p.module_id for p in plates})
         z = board_bounds[1, 2]
         segments = []
         for p in plates:
-            bottom = instance_bounds(a.definition_for(p), p.transform)[0, 2]
-            if bottom > z + 1e-6:
-                segments.append(("tube", z, bottom, 6, c.grid.hole_diameter_mm / 2))
-            z = instance_bounds(a.definition_for(p), p.transform)[1, 2]
+            low, high = instance_bounds(a.definition_for(p), p.transform)[:, 2]
+            for start, end in sorted(filled):
+                if start >= z - 1e-6 and end <= low + 1e-6:
+                    if start > z + 1e-6:
+                        segments.append(("tube", z, start, TUBE_OD_MM / 2, c.grid.hole_diameter_mm / 2))
+                    z = end
+            if low > z + 1e-6:
+                segments.append(("tube", z, low, TUBE_OD_MM / 2, c.grid.hole_diameter_mm / 2))
+            z = high
             connections.append(Connection(p.instance_id, board.instance_id, "end-clamp-v1", s["id"]))
         s["top_mm"] = float(z)
-        segments.extend((("washer-front", z, z + 1.5, c.mounting.washer_radius_mm, 3.25),
-                         ("washer-rear", board_bounds[0, 2] - 1.5, board_bounds[0, 2], c.mounting.washer_radius_mm, 3.25),
-                         ("shaft", board_bounds[0, 2] - 1.5, z + 7, 3, 0),
-                         ("head", board_bounds[0, 2] - 5.5, board_bounds[0, 2] - 1.5, 5, 0),
-                         ("locking-nut", z + 1.5, z + 6.5, 5.7, 3.25)))
-        hardware_ids = []
+        s["tube_lengths_mm"] = [float(end - start) for _, start, end, *_ in segments]
+        s["bolt"] = select_bolt(float(z - board_bounds[0, 2]), c.mounting.hardware_outward_mm,
+                                c.mounting.rear_clearance_mm)
+        segments.extend(bolt_segments(s["bolt"], board_bounds[0, 2], z, c.mounting.washer_radius_mm))
+        s["hardware_ids"] = []
         for index, (kind, start, end, outer, inner) in enumerate(segments):
             shape = _disk(0, 0, outer)
             if inner:
@@ -709,13 +727,37 @@ def _hardware(a, plan, c):
             name = s["id"] + f"-{kind}-{index}"
             candidate = PartDefinition.from_polygon("hardware-shape", shape, end - start, kind="purchased-hardware")
             d = PartDefinition.from_polygon("hardware-" + candidate.fingerprint[:14], shape, end - start, kind="purchased-hardware")
-            if (d.definition_id, d.revision) not in {(p.definition_id, p.revision) for p in definitions}:
+            if (d.definition_id, d.revision) not in known:
+                known.add((d.definition_id, d.revision))
                 definitions.append(d)
             pose = ((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, start), (0, 0, 0, 1))
             instances.append(PartInstance(name, d.definition_id, d.revision, pose, s["module_id"], "mounting-hardware"))
             connections.append(Connection(name, plates[-1].instance_id, "end-clamp-v1", s["id"]))
-            hardware_ids.append(name)
-        s["hardware_ids"] = hardware_ids
+            s["hardware_ids"].append(name)
+
+    def height(part):
+        return part.transform[2][3]
+
+    for s in plan["stations"]:
+        plates = sorted([by_id[p] for p in s["plate_ids"]], key=height)
+        s["shared_modules"] = sorted({p.module_id for p in plates})
+        clamp(s, plates)
+    roots = []
+    for module, _, x, y in a.mounting_grid:
+        axis = Point(x, y)
+        if any(Point(s["xy"]).distance(axis) < 1e-6 for s in plan["stations"]):
+            continue
+        own = [i for i in a.instances if i.module_id == module]
+        plates = sorted((i for i in own if _horizontal(i) and i.role in ("armour", "cap", "spine", "closure")
+                         and xy_footprint(a.definition_for(i), i.transform).distance(axis)
+                         <= c.grid.hole_diameter_mm / 2 + .1), key=height)
+        rings = [tuple(instance_bounds(a.definition_for(i), i.transform)[:, 2]) for i in own
+                 if i.role == "spacer" and math.hypot(i.transform[0][3] - x, i.transform[1][3] - y) < 1e-6]
+        root = {"id": f"root-clamp-{len(roots)}", "module_id": module, "xy": [float(x), float(y)],
+                "plate_ids": [p.instance_id for p in plates],
+                "plywood_spacers": len(rings)}
+        clamp(root, plates, rings)
+        roots.append(root)
     # Complete the documented original load graph: caps capture webs; lower armour
     # is clamped on columns; closures are held by the original board bolts.
     for m in (a.composition or {}).get("modules", []):
@@ -724,7 +766,7 @@ def _hardware(a, plan, c):
             for pid in (*m.get("plate_ids", []), *m.get("key_ids", []), *m.get("spine_ids", [])):
                 if pid != cap:
                     connections.append(Connection(pid, cap, "end-clamp-v1", "captured-load-path"))
-    metadata = {**(a.composition or {}), "end_supports": plan,
+    metadata = {**(a.composition or {}), "end_supports": plan, "root_clamps": roots,
                 "universal_backplate": {"standard": "universal-triangular-board-v3",
                     "definition_id": a.definition_for(board).definition_id,
                     "fingerprint": a.definition_for(board).fingerprint,
@@ -732,18 +774,19 @@ def _hardware(a, plan, c):
                     "stock_mm": c.material.measured_mm,
                     "size_mm": [c.envelope.width_mm, c.envelope.height_mm],
                     "grid_hole_count": len(a.definition_for(board).holes)},
-                "support_hardware": {"tube_od_mm": 12, "tube_id_mm": c.grid.hole_diameter_mm,
-                                     "shaft_diameter_mm": 6, "washer_thickness_mm": 1.5,
-                                     "material": "rigid metal tube; M6 through bolts with locking nuts",
-                                     "nut_and_head": "select M6 locking nut/head within 12 mm allowance"}}
-    bounds = a.hardware_bounds
+                "support_hardware": {"tube_od_mm": TUBE_OD_MM, "tube_id_mm": c.grid.hole_diameter_mm,
+                                     "shaft_diameter_mm": SHAFT_MM, "washer_thickness_mm": WASHER_MM,
+                                     "washer_radius_mm": c.mounting.washer_radius_mm,
+                                     "nut_height_mm": NUT_MM, "head_height_mm": HEAD_MM,
+                                     "material": "rigid metal tube; M6 through bolts with nyloc nuts"}}
     if c.style == "radial-weave":
         for station in plan["stations"]:
             station["replaces_root_references"] = [list(m) for m in a.mounting_grid
                 if Point(station["xy"]).distance(Point(m[2], m[3])) < 1e-6]
-        bounds = tuple(b for b in bounds if not any(
-            Point(station["xy"]).distance(Point((b[1] + b[4]) / 2, (b[2] + b[5]) / 2)) < 1e-6
-            for station in plan["stations"]))
+    # Root envelopes are superseded by the modeled fasteners; rib clips keep theirs.
+    bounds = tuple(b for b in a.hardware_bounds if not any(
+        math.hypot((b[1] + b[4]) / 2 - x, (b[2] + b[5]) / 2 - y) < 1e-6
+        for _, _, x, y in a.mounting_grid))
     return replace(a, definitions=tuple(definitions), instances=tuple(instances),
                    connections=tuple(connections), hardware_bounds=bounds, composition=metadata)
 
@@ -784,7 +827,13 @@ def verify_supports(a, config=None):
                 span["path_length_mm"] = path.length
                 span["placed_station_fractions"] = [float(f) for f in fractions]
                 span["path_endpoints_mm"] = [list(path.coords[0]), list(path.coords[-1])]
-    for s in plan["stations"]:
+    clamps = [*plan["stations"], *(a.composition or {}).get("root_clamps", ())]
+    axes = [Point(s["xy"]) for s in clamps]
+    for module, _, x, y in a.mounting_grid:
+        if not any(axis.distance(Point(x, y)) < 1e-6 for axis in axes):
+            issues.append(Issue("error", "root_hardware", "drilled root bore has no modeled fastener", (module,)))
+    board_low, board_high = instance_bounds(a.definition_for(board), board.transform)[:, 2]
+    for s in clamps:
         x, y = s["xy"]
         for pid in (board.instance_id, *s["plate_ids"]):
             p = by_id.get(pid)
@@ -816,14 +865,22 @@ def verify_supports(a, config=None):
             if "-tube-" in hid:
                 tubes.append((b[0, 2], b[1, 2]))
             if "-shaft-" in hid:
-                board_bottom = instance_bounds(a.definition_for(board), board.transform)[0, 2]
-                if b[0, 2] > board_bottom - 1.5 + 1e-6 or b[1, 2] < s["top_mm"] + 6.5:
+                if (b[0, 2] > board_low - WASHER_MM + 1e-6
+                        or b[1, 2] < s["top_mm"] + FRONT_HARDWARE_MM - 1e-6):
                     issues.append(Issue("error", "support_hardware", "shaft does not span complete clamp stack", (hid,)))
         plates = sorted([by_id[p] for p in s["plate_ids"] if p in by_id], key=lambda p: p.transform[2][3])
-        end = instance_bounds(a.definition_for(board), board.transform)[1, 2]
+        if s.get("plywood_spacers"):
+            # Creature roots use cut plywood rings instead of tubes in these gaps.
+            tubes.extend(tuple(instance_bounds(a.definition_for(i), i.transform)[:, 2]) for i in a.instances
+                         if i.role == "spacer" and i.module_id == s["module_id"]
+                         and math.hypot(i.transform[0][3] - x, i.transform[1][3] - y) < 1e-6)
+        end = board_high
         for p in plates:
             b = instance_bounds(a.definition_for(p), p.transform)
-            if b[0, 2] > end + 1e-6 and not any(abs(lo - end) < 1e-6 and abs(hi - b[0, 2]) < 1e-6 for lo, hi in tubes):
+            for lo, hi in sorted(tubes):
+                if abs(lo - end) < 1e-6 and hi <= b[0, 2] + 1e-6:
+                    end = hi
+            if b[0, 2] > end + 1e-6:
                 issues.append(Issue("error", "support_column", "unfilled compression gap", (p.instance_id,)))
             end = b[1, 2]
     wood = [i for i in a.instances if i.role != "mounting-hardware"]

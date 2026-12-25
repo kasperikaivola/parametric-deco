@@ -19,12 +19,12 @@ parametric-deco visuals build/reconfigured --out build/reconfigured-visuals
 ```
 
 The preview binds only to 127.0.0.1:8765. Open the printed URL; Ctrl+C stops
-it. Drag or use Front/Side/Perspective, explode, toggle backing/hardware or
+it. Drag or use Front/Side/Three-quarter, explode, toggle backing/hardware or
 individual parts, and click a part for its instance and definition revision.
-It is a lightweight orthographic painter-rendered inspection tool; use GLB
-in a dedicated viewer for higher-quality rendering and dense occlusion.
+It is an orthographic WebGL viewer with contours and a height cue, and a plain canvas
+fallback; use GLB in a dedicated viewer for higher-quality rendering.
 No CDN or external JavaScript is used. Source lives in package resources;
-the preview/ directory mirrors the three files for easy inspection.
+the preview/ directory mirrors them for easy inspection.
 
 Errors return nonzero and name the relevant field/part. Existing nonempty
 outputs require explicit --force. Export stages files before copying them

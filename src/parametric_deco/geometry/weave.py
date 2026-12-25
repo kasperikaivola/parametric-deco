@@ -17,7 +17,7 @@ from shapely.ops import nearest_points, unary_union
 
 from ..config import mounting_settings
 from ..model import GeometryBundle, InterfaceStation, PartDefinition, PartInstance
-from .backplate import mounting_holes
+from .backplate import mounting_holes, outline_revision
 from .joints import slot_width
 
 
@@ -28,6 +28,7 @@ def manufacturing_request(config):
         "backplate": asdict(config.backplate),
         "mounting": mounting_settings(config.mounting),
         "backing_size_mm": [config.envelope.width_mm, config.envelope.height_mm],
+        **outline_revision(config),
     }
 
 

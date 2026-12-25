@@ -1,3 +1,4 @@
+import pytest
 from shapely.geometry import Point
 
 
@@ -211,9 +212,9 @@ def test_organism_transverse_ribs_have_real_slots_keys_and_bearing():
                 )
                 < 1e-5
             )
-            # Real key stops upward removal by bearing under cap.
+            # The wedge sits tight under the cap: it blocks removal without any lift.
             lift = np.array(key.transform)
-            lift[2, 3] += 13
+            lift[2, 3] += 0.5
             assert (
                 overlap_volume(a.definition_for(key), lift, a.definition_for(cap), cap.transform)
                 > 1
@@ -253,7 +254,7 @@ def test_organism_rejects_retainer_that_misses_its_tab():
     a = assemble(creature_config()).assembly
     key = next(i for i in a.instances if i.role == "retainer")
     pose = np.array(key.transform)
-    pose[:3, 3] += pose[:3, 0] * 20
+    pose[:3, 3] += pose[:3, 0] * 40
     altered = replace(
         a,
         instances=tuple(
@@ -265,18 +266,21 @@ def test_organism_rejects_retainer_that_misses_its_tab():
     assert any(i.code == "blade_key_engagement" for i in report.issues)
 
 
-def test_organism_retainer_has_head_and_clip_hole():
+def test_organism_wedge_is_tapered_and_has_a_clip_hole():
     from parametric_deco.geometry.creature import generate_creature
-    from shapely.geometry import box
-    from shapely.geometry import Polygon
+    from shapely.geometry import Polygon, box
 
     bundle, layout = generate_creature(creature_config())
-    key = next(d for d in bundle.definitions if d.definition_id == "organism-blade-retainer")
-    assert len(key.holes) == 1
-    assert Polygon(key.holes[0]).area > 4
-    # Head is wider than the tab window; shank is narrower.
-    assert key.polygon.intersection(box(-30, -16, 30, -8)).bounds[2] > 8
-    assert key.polygon.intersection(box(-30, 0, 30, 5)).bounds[2] <= 5
+    wedge = next(d for d in bundle.definitions if d.definition_id == "organism-blade-retainer")
+    assert len(wedge.holes) == 1
+    assert Polygon(wedge.holes[0]).area > 4
+    # Straight edge on the cap; 1:10 taper narrows toward the end that is pushed through.
+    x0, low, x1, high = wedge.polygon.bounds
+    assert high == 0
+    thick = wedge.polygon.intersection(box(x0, -50, x0 + 0.1, 50)).bounds[1]
+    thin = wedge.polygon.intersection(box(x1 - 0.1, -50, x1, 50)).bounds[1]
+    assert thin - thick == pytest.approx((x1 - x0) / 10, abs=0.02)
+    assert Polygon(wedge.holes[0]).distance(wedge.polygon.exterior) > 2
     assert all(
         j["clip_hole_diameter_mm"] == 2.5 for m in layout["modules"] for j in m["blade_joints"]
     )

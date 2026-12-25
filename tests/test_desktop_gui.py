@@ -39,7 +39,7 @@ def test_real_gui_cad_edit_orbit_stale_failure_export_and_shutdown(tmp_path, mon
         wait_until(app, lambda: window.state.ready)
         wait_until(app, lambda: javascript(app, window, 'typeof window.decoGetView') == 'function')
         assert javascript(app, window, "document.getElementById('status').textContent").endswith(
-            'identified plywood instances · orbit preview')
+            'hardware pieces')
         assert window.export_button.isEnabled()
         javascript(app, window, 'window.decoSetView({yaw:0.8,pitch:0.6,zoom:1.2})')
         first_fingerprint = window.preview_fingerprint

@@ -18,9 +18,44 @@ ROOTS = {
 }
 
 
-def retainer_blank():
-    """Outer key plate. The clip hole is cut from this outline at manufacture."""
-    return box(-5, -12, 5, 14).union(box(-9, -16, 9, -8))
+# Tusk wedge that draws each rib shoulder onto its cap. It stands on edge below the
+# cap: top edge straight against the cap underside, lower edge tapered 1:10 so driving
+# it in removes all lift, whatever the exact stock thickness and laser fit.
+WEDGE_TAPER = 0.1
+WEDGE_SPAN = (-16.0, 14.0)  # along the limb tangent, thick (driven) end first
+WEDGE_CLIP_X = 10.0
+WEDGE_SEAT = "tusk-wedge-v1"
+
+
+def wedge_depth(thickness, along=None):
+    """Wedge height below the cap; default is where the rib tab bears on it."""
+    seat = 1.4 * thickness
+    return seat if along is None else seat - WEDGE_TAPER * (along + thickness / 2)
+
+
+def wedge_profile(thickness):
+    """Side view: X along the limb tangent, Y outward from the cap underside."""
+    x0, x1 = WEDGE_SPAN
+    shape = Polygon([(x0, 0), (x1, 0), (x1, -wedge_depth(thickness, x1)),
+                     (x0, -wedge_depth(thickness, x0))])
+    clip = Point(WEDGE_CLIP_X, -wedge_depth(thickness, WEDGE_CLIP_X) / 2)
+    return shape.difference(clip.buffer(1.25, quad_segs=12))
+
+
+def wedge_footprint(thickness):
+    """Plan view in (rib width, limb tangent) coordinates, for spacing checks."""
+    return box(-thickness / 2, WEDGE_SPAN[0], thickness / 2, WEDGE_SPAN[1])
+
+
+def blade_tab(thickness, fit):
+    """Rib foot through the cap: (tab outline, wedge window), Y=0 at the cap underside.
+
+    The window reaches into the cap slot, so the wedge can only bear on the cap. The
+    foot stops 1 mm short of the plate below, which must not carry the rib.
+    """
+    half = (thickness + fit) / 2
+    return (box(-14, 1 - 3 * thickness, 14, thickness),
+            box(-half, -wedge_depth(thickness), half, thickness / 2))
 
 
 def module_roots(settings=None, grid=None, head_keepout=None, *, thickness=6, fit=0.2):
@@ -41,7 +76,7 @@ def module_roots(settings=None, grid=None, head_keepout=None, *, thickness=6, fi
                 if (xx < -10 and (xx, yy) not in occupied
                         and voids.distance(Point(xx, yy)) >= 18
                         and (bore_keepout is None or bore_keepout.distance(Point(xx, yy))
-                             >= 7 + g.hole_diameter_mm / 2 + 1e-6)
+                             >= max(7 + g.hole_diameter_mm / 2, SPACER_RADIUS + 0.1))
                         and (keepout is None or keepout.distance(Point(xx, yy)) >= HEAD_RING_CLEARANCE)):
                     candidates.append(((xx - x) ** 2 + (yy - y) ** 2, xx, yy))
         if not candidates:
@@ -55,8 +90,9 @@ def module_roots(settings=None, grid=None, head_keepout=None, *, thickness=6, fi
     roots['head'] = (left, (-left[0], left[1]))
     for name in list(ROOTS)[1:1 + p.limb_count]:
         if 'left' in name:
-            # Preserve 7 mm bearing between mounting bores and cap blade slots.
-            # Short/scaled limbs can move a seat over the nearest lattice bore.
+            # Preserve 7 mm bearing between mounting bores and cap blade slots, and room
+            # for the spacer rings, which stand next to the rib tabs and wedges below the
+            # cap. Short/scaled limbs can move a seat over the nearest lattice bore.
             slots = []
             for center, normal, *_ in rib_stations(name, settings=p):
                 tangent = np.array((normal[1], -normal[0]))
@@ -65,6 +101,8 @@ def module_roots(settings=None, grid=None, head_keepout=None, *, thickness=6, fi
                     (14 + fit / 2, -(thickness + fit) / 2),
                     (14 + fit / 2, (thickness + fit) / 2),
                     (-14 - fit / 2, (thickness + fit) / 2))]))
+                slots.append(affinity.affine_transform(wedge_footprint(thickness), [
+                    normal[0], tangent[0], normal[1], tangent[1], center[0], center[1]]))
             occupied = []
             for x, y in ROOTS[name]:
                 occupied.append(nearest(x, y, bore_keepout=unary_union(slots), occupied=occupied))
@@ -74,8 +112,9 @@ def module_roots(settings=None, grid=None, head_keepout=None, *, thickness=6, fi
     return roots
 
 
-# Head compression columns are 17 mm radius spacer rings; keep 1 mm air to limb plates.
-HEAD_RING_CLEARANCE = 18.0
+SPACER_RADIUS = 17.0
+# Head compression columns use the same rings; keep 1 mm air to limb plates.
+HEAD_RING_CLEARANCE = SPACER_RADIUS + 1
 
 
 def cavity_voids(settings=None, factor=1):
@@ -376,7 +415,9 @@ def profiles(scale=1, curl=1, *, settings=None):
             widths_j[-1] = max(18, widths_j[-1])
             shape = unary_union([sweep(points, widths_j), root, *seats])
             # Inset clipping keeps at least 10 mm rails around channel edges.
-            holes = channels.intersection(shape.buffer(-10))
+            holes = channels.intersection(shape.buffer(-10)).buffer(-1.5).buffer(1.5)
+            # Remnants between a bridge and a folded tip are scorch marks, not openings.
+            holes = unary_union([g for g in getattr(holes, "geoms", (holes,)) if g.area >= 60])
             shape = shape.difference(unary_union([holes, voids]))
             layers.append(shape)
         result[name] = layers
@@ -427,9 +468,9 @@ def rib_spacing_issues(settings, thickness=6.0, fit=0.2):
     """Parameter-only checks for crowded transverse ribs on each active limb.
 
     Mirrors generate_creature: closed cap tab slots need 7 mm between neighbours and
-    each rib's retaining key (30 mm along the limb tangent) must not touch the next.
+    each rib's retaining wedge (30 mm along the limb tangent) must not touch the next.
     """
-    key = retainer_blank()
+    key = wedge_footprint(thickness)
     issues = []
     for name in list(ROOTS)[1:1 + settings.limb_count]:
         if "right" in name:
@@ -448,67 +489,6 @@ def rib_spacing_issues(settings, thickness=6.0, fit=0.2):
                 issues.append(f"{name}: rib slots {k - 1}/{k} closer than 7 mm")
                 break
             if keys[k].intersection(keys[k - 1]).area > 1e-6:
-                issues.append(f"{name}: retaining keys of ribs {k - 1}/{k} overlap")
+                issues.append(f"{name}: retaining wedges of ribs {k - 1}/{k} overlap")
                 break
     return issues
-
-
-def _pieces(shape):
-    if shape.is_empty:
-        return []
-    if shape.geom_type == "Polygon":
-        return [shape] if shape.area > 1 else []
-    if shape.geom_type == "MultiPolygon":
-        return [g for g in shape.geoms if g.area > 1]
-    return [
-        g for g in getattr(shape, "geoms", ())
-        if getattr(g, "geom_type", "") == "Polygon" and g.area > 1
-    ]
-
-
-def _exterior(shape):
-    poly = shape if shape.geom_type == "Polygon" else max(_pieces(shape), key=lambda g: g.area)
-    return Polygon(poly.exterior)
-
-
-def hollow_shells(layers):
-    """Partition one module's silhouettes into disjoint shells on the rear plate.
-
-    A ring that breaks into islands absorbs those islands into the next inner
-    plate, so every shell stays one polygon. The cap keeps its openings and
-    rib seats; lower shells occupy the margin around it.
-    """
-    if len(layers) < 2:
-        raise ValueError("hollow shells need at least two layers")
-    outers = [_exterior(layer) for layer in layers]
-    plate = outers[0]
-    shells = []
-    for inner in outers[1:]:
-        parts = _pieces(plate.difference(inner))
-        if not parts:
-            raise ValueError("hollow ring is empty")
-        main = max(parts, key=lambda g: g.area)
-        islands = [g for g in parts if g is not main]
-        if islands:
-            grown = unary_union([inner, *islands]).buffer(0)
-            inner = grown if grown.geom_type == "Polygon" else max(_pieces(grown), key=lambda g: g.area)
-            parts = _pieces(plate.difference(inner))
-            if not parts:
-                raise ValueError("hollow ring is empty")
-            main = max(parts, key=lambda g: g.area)
-        shells.append(main)
-        plate = inner if inner.geom_type == "Polygon" else max(_pieces(inner), key=lambda g: g.area)
-    cap = layers[-1] if layers[-1].geom_type == "Polygon" else max(_pieces(layers[-1]), key=lambda g: g.area)
-    opened = _exterior(layers[-1]).difference(layers[-1])
-    cap = cap.union(plate).buffer(0).difference(opened).buffer(0)
-    cap_parts = _pieces(cap)
-    if len(cap_parts) != 1:
-        raise ValueError("hollow cap is not a single piece")
-    shells.append(cap_parts[0])
-    for j in range(len(shells) - 2, -1, -1):
-        shells[j] = shells[j].difference(unary_union(shells[j + 1 :]))
-        parts = _pieces(shells[j])
-        if len(parts) != 1:
-            raise ValueError(f"hollow layer {j} has {len(parts)} pieces")
-        shells[j] = parts[0]
-    return shells

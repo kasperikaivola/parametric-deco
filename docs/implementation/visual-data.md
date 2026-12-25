@@ -5,7 +5,7 @@ black gutters, identity, local face basis/contour and mapping in atlas.json.
 Reverse faces are excluded, and so are purchased clamp hardware, lighting
 carriers/strips and concealed joinery (spacers, register webs, retainers) unless
 named explicitly with --surface. `--visible-only` samples every remaining part in
-all four styles, including the board between the artwork.
+all four styles from `projection.projector_mm`. The board itself has no content tiles.
 
 When lighting is enabled, `lighting_targets` lists each LED segment with its host
 tile and the atlas UV / normalized world position of the lit edge, so projected
@@ -23,10 +23,14 @@ profiles. Disable sRGB conversion, colour correction, resizing, mipmaps and
 linear filtering for data. IDs use RGB24 big-endian with zero background;
 use **nearest** sampling for IDs. No interpolated categorical identities.
 Local RG are normalized face coordinates, B is global path phase, A valid.
-World RGB are normalized assembly XYZ with bounds in the manifest. Edges R
-is distance to the **actual polygon boundary** including holes, divided by
-minimum face bounding-box extent; A is validity. Phase is continuous per
-rib across its front and edge bases, with explicit ordered intervals across
+World RGB are normalized assembly XYZ with bounds in the manifest. X and Y share one
+scale centred on the board, so radial content is round on every envelope. Edges R
+is distance to the **actual polygon boundary** including holes, divided by 100 mm;
+`edge_width` 0.04 is therefore 4 mm on every part. A is validity.
+
+Path phase follows the real medial curve of a lamina, limb or radial arc from root to
+tip. All layers and ribs of one module share its interval, and mirrored creature limbs
+share theirs, so a pulse travels along the sculpture with explicit intervals across
 mechanical modules. Different ribs' path intervals meet at endpoints; this
 is content adjacency, not a claim of physical surface continuity everywhere.
 
@@ -52,3 +56,15 @@ grid. Both are real ISF 2 fragment sources with explicit image inputs. CPU
 reference/static metadata tests pass; offscreen/proprietary host checks are
 explicitly skipped without a configured host. This atlas is **unmapped
 content**: apply geometric mapping once, in Arena. Calibration is separate.
+
+## Projector view
+
+`projection/projector/` holds the same data images as seen by the projector: every
+pixel is looked up along the light ray from `projection.projector_mm` (X, Y from the
+board centre, Z from the wall, in mm) through the board plane, including shadows cast
+by higher layers and bolts. `projector.json` records the board rectangle in pixels and
+how far a flat mapping would miss the outermost raised edge, typically 20–40 mm.
+Load these images with the same `projection.fs` and map **one** slice: corner-pin it
+until the white contours of `calibration.png` sit on the board outline. Measure the
+lens position first; moving the projector needs a new export. `projector_pixels` sets
+the longer image side. The per-face atlas remains available for manual slices.

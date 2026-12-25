@@ -77,15 +77,21 @@ shaft supporting each module's multiple rail/spine layers. Both saved radial pos
 preserve those cuts; laminar modules support identical replay.
 Support all coupled layers and remove their common clamp before extraction. Long rails can require additional axes because their end regions differ.
 
-The mechanical stack at each station is rear M6 bolt head, rear 1.5 mm washer,
+The mechanical stack at each station is rear M6 bolt head, rear washer,
 board, **rigid metal compression tube in every gap**, drilled panel(s), front
-1.5 mm washer and M6 locking nut. Tube OD is 12 mm and ID matches the grid bore;
-nominal shaft diameter is 6 mm, washer OD is 18 mm. Tube cut lengths and poses are
+washer and M6 nyloc nut. Tube OD is 12 mm and ID matches the grid bore; washers are
+1.6 mm (DIN 9021, 18 mm OD), the head is 4 mm and the nut 6 mm high (DIN 985). Tube cut lengths and poses are
 modeled individually, including the board-to-first-layer gap and every gap between
 layers. Head/nut envelopes are modeled; threads and commercial locking features
 are not. Metal pieces are identified purchased hardware, excluded from plywood
-laser cuts and projection surfaces. `mounting-hardware.json` is the purchase/cut
-schedule in a build export.
+laser cuts and projection surfaces.
+
+`mounting-hardware.json` starts with a shopping list: bolts by length, nuts, washers,
+tube cuts with quantities, and rib clips. A stock bolt length is used when its thread
+stays inside the front allowance; otherwise the next length is cut down by at most
+10 mm, or M6 rod with a second nut is listed. Original root bores that no end clamp
+reuses are on the same list: radial roots get tubes, creature roots are filled by
+their plywood spacer rings. A drilled bore without a fastener fails validation.
 
 Laminar's former central trestles and unique board slots are replaced by these
 direct end clamps. Creature armour layers and radial rails/spines use the same
@@ -96,8 +102,8 @@ they do not each need independent board bolts.
 
 ## Hanging the board on a wall
 
-Clamp bolt heads and rear washers sit behind the board (5.5 mm), so validation
-requires `rear_clearance_mm` >= 5.5 and `hardware_outward_mm` >= 7 for the front
+Clamp bolt heads and rear washers sit behind the board (5.6 mm), so validation
+requires `rear_clearance_mm` >= 5.6 and `hardware_outward_mm` >= 8.6 for the front
 washer, locking nut and thread. Decos are therefore assembled onto the board
 while it lies flat, and the finished assembly is hung afterwards.
 
@@ -119,7 +125,7 @@ bearing. High fins retain 102/126/152 mm notch/capture planes; high end fins als
 bear directly on the board at their bottom feet. Rib-study spines are captured by
 closure tongues near their longitudinal ends; transverse ribs retain their paired
 spine notches and top capture. Creature's smaller decorative upright fins retain
-the 28 mm cap seat, shoulder, transverse key and specified positive clip. Those
+the 28 mm cap seat and shoulder, drawn tight by a tapered wedge below the cap. Those
 fins have intentional decorative projection beyond their seat; the gallery's
 upright-joinery records identify their actual dimensions and contact scheme.
 Physical bending stiffness is not inferred from connection counts.

@@ -5,10 +5,11 @@ import math
 
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely import contains_xy, points, distance, boundary
+from shapely import contains_xy, points, distance, boundary, line_locate_point
 
 from ..model import AtlasResult
 from ..validation import instance_bounds
+from .settings import EDGE_RANGE_MM
 
 
 def _pack_faces(records, width, height, gutter):
@@ -111,9 +112,9 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         for i in assembly.instances
         if assembly.definition_for(i).surfaces
     ]
-    minimum = np.min([b[0] for b in bounds], axis=0)
-    maximum = np.max([b[1] for b in bounds], axis=0)
+    minimum, maximum = _world_box(assembly, bounds)
     span = np.maximum(maximum - minimum, 1e-9)
+    curves = _path_curves(assembly)
     paths = {p[0]: p[1:3] for p in assembly.effect_paths}
     tiles, mapping, placements = [], {}, {}
     calibration = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -135,7 +136,11 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         world = local3d @ transform[:3, :3].T + transform[:3, 3]
         start, end = paths.get(inst.instance_id, (0.0, 1.0))
         dmin, _, dmax, _ = definition.polygon.bounds
-        along = np.clip((local3d[:, :, 0] - dmin) / (dmax - dmin), 0, 1)
+        curve = curves.get(inst.instance_id)
+        if curve is None:
+            along = np.clip((local3d[:, :, 0] - dmin) / (dmax - dmin), 0, 1)
+        else:
+            along = line_locate_point(curve, points(world[..., 0], world[..., 1]), normalized=True)
         phase = start + (end - start) * along
         local = np.stack((uu, vv, phase, valid), axis=-1)
         coords = np.concatenate(
@@ -145,7 +150,7 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         ids = np.zeros((th, tw, 4), dtype=np.uint8)
         ids[:, :, :3] = ((identity >> 16) & 255, (identity >> 8) & 255, identity & 255)
         ids[:, :, 3] = valid * 255
-        edge = np.clip(distance(points(u, v), boundary(polygon)) / min(du, dv), 0, 1)
+        edge = np.clip(distance(points(u, v), boundary(polygon)) / EDGE_RANGE_MM, 0, 1)
         edges = np.stack((edge, phase, np.zeros_like(edge), valid), axis=-1)
         for name, data in (("localData", local), ("worldData", coords), ("edgeData", edges)):
             encoded = np.rint(np.clip(data, 0, 1) * 255).astype(np.uint8)
@@ -226,7 +231,7 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
             "worldFineData": "RGBA8 residual of worldData, validity; with both sampled 0..1, "
                              "normalized xyz = (255*world + fine - 0.5)/255",
             "idData": "RGBA8 big-endian instance ID RGB24,validity; zero is background",
-            "edgeData": "RGBA8 distance to actual face boundary / min face extent,phase,0,validity",
+            "edgeData": f"RGBA8 distance to actual face boundary / {EDGE_RANGE_MM:g} mm,phase,0,validity",
         },
         "inputs": {
             "localData": "local.png",
@@ -244,6 +249,47 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         "host_validation": "not_run",
     }
     return AtlasResult(manifest, textures, mapping)
+
+
+def _world_box(assembly, bounds):
+    """World range with one XY scale around the board centre.
+
+    Separate X and Y ranges would turn radial content into ellipses on any artwork whose
+    outline is not square, and move its centre away from the board's.
+    """
+    minimum = np.min([b[0] for b in bounds], axis=0)
+    maximum = np.max([b[1] for b in bounds], axis=0)
+    board = next((instance_bounds(assembly.definition_for(i), i.transform)
+                  for i in assembly.instances if i.role == "backplate"), None)
+    centre = ((minimum + maximum) if board is None else board.sum(axis=0))[:2] / 2
+    half = max(np.abs(minimum[:2] - centre).max(), np.abs(maximum[:2] - centre).max())
+    return (np.array((*(centre - half), minimum[2])), np.array((*(centre + half), maximum[2])))
+
+
+def _path_curves(assembly):
+    """Real medial curves that path content travels along, per instance.
+
+    Without them "path" would mean the bounding-box X of each part: pulses would cross
+    curled limbs sideways instead of running from root to tip.
+    """
+    composition = assembly.composition or {}
+    if not composition.get("support_config"):
+        return {}
+    from ..config import config_from_dict
+    from ..supports import physical_paths
+
+    curves = {name: line for name, (line, kind) in physical_paths(
+        assembly, config_from_dict(composition["support_config"])).items()
+        if kind != "broad-head-span"}
+    by_module = {}
+    for i in assembly.instances:
+        if i.instance_id in curves:
+            by_module.setdefault(i.module_id, curves[i.instance_id])
+    for i in assembly.instances:
+        if (i.role in ("rib", "blade", "spine") and i.instance_id not in curves
+                and i.module_id in by_module):
+            curves[i.instance_id] = by_module[i.module_id]
+    return curves
 
 
 def _lighting_targets(assembly, placements, width, height, minimum, span):

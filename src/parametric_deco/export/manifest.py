@@ -10,9 +10,10 @@ import tempfile
 
 from ..config import CuttingBed
 from ..geometry.joints import fit_coupon
+from ..hardware import shopping_list
 from ..model import ExportResult, Inventory
 from .scene import write_scene
-from .svg import place_sheets, svg_document, write_part_svg
+from .svg import place_sheets, rear_view, svg_document, write_part_svg
 
 
 def write_json(path, value):
@@ -113,8 +114,10 @@ def _export_into(build, out):
     for part in build.fabrication_parts:
         count = counts[part.definition_id, part.revision]
         if count:
-            write_part_svg(part, cuts / f"{part.definition_id}-{part.revision}.svg")
-            part_counts.append((part, count))
+            # Mirrored so the blue ID is engraved behind the artwork, not on its face.
+            cut = rear_view(part)
+            write_part_svg(cut, cuts / f"{part.definition_id}-{part.revision}.svg")
+            part_counts.append((cut, count))
     coupon = fit_coupon(config)
     write_part_svg(coupon, cuts / "fit-coupon.svg")
     part_counts.append((coupon, 1))
@@ -146,6 +149,17 @@ def _export_into(build, out):
     )
     write_json(out / "validation.json", build.report.to_dict())
     write_scene(build.assembly, out, config.projection)
+    if not (out / "projection/error.json").exists():
+        from ..visuals.atlas import generate_atlas
+        from ..visuals.isf import export_projector_map
+
+        settings = config.projection
+        try:
+            export_projector_map(build.assembly, generate_atlas(
+                build.assembly, settings.atlas_width, settings.atlas_height,
+                surfaces=settings.surfaces), settings, out / "projection")
+        except ValueError as error:
+            write_json(out / "projection/projector-error.json", {"error": str(error)})
     from .views import render_views
 
     render_views(build.assembly, out / "views")
@@ -174,6 +188,11 @@ def _export_into(build, out):
         purchased = [i for i in build.assembly.instances if i.role == "mounting-hardware"]
         write_json(out / "mounting-hardware.json", {
             "specification": build.assembly.composition["support_hardware"],
+            "shopping_list": shopping_list(build.assembly.composition),
+            "clamps": [{key: clamp[key] for key in
+                        ("id", "module_id", "xy", "plate_ids", "tube_lengths_mm", "bolt", "top_mm")}
+                       for clamp in (*support["stations"],
+                                     *build.assembly.composition.get("root_clamps", ()))],
             "parts": [{"instance_id": i.instance_id, "definition_id": i.definition_id,
                        "length_mm": build.assembly.definition_for(i).thickness_mm,
                        "transform": i.transform} for i in purchased],
@@ -209,7 +228,8 @@ def _export_into(build, out):
                     "rear cleat through free bores before mounting the decos.\n")
     from ..visuals.visibility import projection_visibility
 
-    write_json(out / "projection-visibility.json", projection_visibility(build.assembly))
+    write_json(out / "projection-visibility.json", projection_visibility(
+        build.assembly, config.projection.projector_mm))
     if build.assembly.lighting:
         from .lighting import export_lighting
 
@@ -224,6 +244,8 @@ def _export_into(build, out):
         "coordinate_system": "X right, Y up, Z outward",
         "kerf_compensation": "laser_software_only",
         "contours": "nominal_finished",
+        "cut_view": "rear: contours are X-mirrored so engraved IDs face the wall; "
+                    "turn each part over when assembling",
         "hole_approximation": {"backplate_segments": 32, "root_segments": 64},
         "nested_layout_valid": config.cutting_bed is not None,
         "parts": [

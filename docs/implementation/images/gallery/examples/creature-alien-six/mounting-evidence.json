@@ -740,6 +740,11 @@
     "stations": [
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 173.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-0-tube-0",
           "end-clamp-0-tube-1",
@@ -749,7 +754,7 @@
           "end-clamp-0-washer-front-5",
           "end-clamp-0-washer-rear-6",
           "end-clamp-0-shaft-7",
-          "end-clamp-0-head-8",
+          "end-clamp-0-rear-nut-8",
           "end-clamp-0-locking-nut-9"
         ],
         "id": "end-clamp-0",
@@ -772,6 +777,13 @@
           "head"
         ],
         "top_mm": 166.0,
+        "tube_lengths_mm": [
+          96.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0
+        ],
         "xy": [
           0,
           -86.60254037844386
@@ -779,6 +791,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 173.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-1-tube-0",
           "end-clamp-1-tube-1",
@@ -788,7 +805,7 @@
           "end-clamp-1-washer-front-5",
           "end-clamp-1-washer-rear-6",
           "end-clamp-1-shaft-7",
-          "end-clamp-1-head-8",
+          "end-clamp-1-rear-nut-8",
           "end-clamp-1-locking-nut-9"
         ],
         "id": "end-clamp-1",
@@ -811,6 +828,13 @@
           "head"
         ],
         "top_mm": 166.0,
+        "tube_lengths_mm": [
+          96.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0
+        ],
         "xy": [
           -175,
           303.1088913245535
@@ -818,6 +842,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 173.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-2-tube-0",
           "end-clamp-2-tube-1",
@@ -827,7 +856,7 @@
           "end-clamp-2-washer-front-5",
           "end-clamp-2-washer-rear-6",
           "end-clamp-2-shaft-7",
-          "end-clamp-2-head-8",
+          "end-clamp-2-rear-nut-8",
           "end-clamp-2-locking-nut-9"
         ],
         "id": "end-clamp-2",
@@ -850,6 +879,13 @@
           "head"
         ],
         "top_mm": 166.0,
+        "tube_lengths_mm": [
+          96.0,
+          6.0,
+          6.0,
+          6.0,
+          6.0
+        ],
         "xy": [
           175,
           303.1088913245535
@@ -857,6 +893,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-3-tube-0",
           "end-clamp-3-tube-1",
@@ -886,6 +927,11 @@
           "crown-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -175,
           216.50635094610965
@@ -893,6 +939,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-4-tube-0",
           "end-clamp-4-tube-1",
@@ -922,6 +973,11 @@
           "crown-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           175,
           216.50635094610965
@@ -929,6 +985,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-5-tube-0",
           "end-clamp-5-tube-1",
@@ -958,6 +1019,11 @@
           "crown-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -350,
           0.0
@@ -965,6 +1031,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-6-tube-0",
           "end-clamp-6-tube-1",
@@ -994,6 +1065,11 @@
           "crown-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           350,
           0.0
@@ -1001,6 +1077,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-7-tube-0",
           "end-clamp-7-tube-1",
@@ -1030,6 +1111,11 @@
           "crown-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -375,
           216.50635094610965
@@ -1037,6 +1123,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-8-tube-0",
           "end-clamp-8-tube-1",
@@ -1066,6 +1157,11 @@
           "crown-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           375,
           216.50635094610965
@@ -1073,6 +1169,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-9-tube-0",
           "end-clamp-9-tube-1",
@@ -1102,6 +1203,11 @@
           "jaw-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -175,
           43.30127018922193
@@ -1109,6 +1215,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-10-tube-0",
           "end-clamp-10-tube-1",
@@ -1138,6 +1249,11 @@
           "jaw-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           175,
           43.30127018922193
@@ -1145,6 +1261,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-11-tube-0",
           "end-clamp-11-tube-1",
@@ -1174,6 +1295,11 @@
           "jaw-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -250,
           -259.8076211353316
@@ -1181,6 +1307,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-12-tube-0",
           "end-clamp-12-tube-1",
@@ -1210,6 +1341,11 @@
           "jaw-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           250,
           -259.8076211353316
@@ -1217,6 +1353,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-13-tube-0",
           "end-clamp-13-tube-1",
@@ -1246,6 +1387,11 @@
           "jaw-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -275,
           -129.9038105676658
@@ -1253,6 +1399,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-14-tube-0",
           "end-clamp-14-tube-1",
@@ -1282,6 +1433,11 @@
           "jaw-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           275,
           -129.9038105676658
@@ -1289,6 +1445,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-15-tube-0",
           "end-clamp-15-tube-1",
@@ -1318,6 +1479,11 @@
           "feeler-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -100,
           -173.20508075688772
@@ -1325,6 +1491,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-16-tube-0",
           "end-clamp-16-tube-1",
@@ -1354,6 +1525,11 @@
           "feeler-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           100,
           -173.20508075688772
@@ -1361,6 +1537,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-17-tube-0",
           "end-clamp-17-tube-1",
@@ -1390,6 +1571,11 @@
           "feeler-left"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           -75,
           -303.1088913245535
@@ -1397,6 +1583,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 85,
+          "length_mm": 85.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-18-tube-0",
           "end-clamp-18-tube-1",
@@ -1426,6 +1617,11 @@
           "feeler-right"
         ],
         "top_mm": 82.0,
+        "tube_lengths_mm": [
+          12.0,
+          12.0,
+          18.0
+        ],
         "xy": [
           75,
           -303.1088913245535
@@ -2680,10 +2876,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -51.3065475,
-        -18.0,
+        -17.0,
         51.3065475,
         43.18735639616263
       ],
@@ -2693,10 +2889,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -44.05986,
-        -18.0,
+        -17.0,
         44.05986,
         55.16429470825483
       ],
@@ -2706,10 +2902,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.827280000000002,
-        -18.0,
+        -17.0,
         27.827280000000002,
         48.47523968662589
       ],
@@ -2743,10 +2939,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -51.3065475,
-        -18.0,
+        -17.0,
         51.3065475,
         43.18735639616263
       ],
@@ -2756,10 +2952,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -44.05986,
-        -18.0,
+        -17.0,
         44.05986,
         55.16429470825483
       ],
@@ -2769,10 +2965,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.827280000000002,
-        -18.0,
+        -17.0,
         27.827280000000002,
         48.47523968662589
       ],
@@ -2806,10 +3002,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -42.900389999999994,
-        -18.0,
+        -17.0,
         42.900389999999994,
         43.18735639616263
       ],
@@ -2819,10 +3015,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -38.69731125,
-        -18.0,
+        -17.0,
         38.69731125,
         55.16429470825483
       ],
@@ -2832,10 +3028,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.0,
-        -18.0,
+        -17.0,
         27.0,
         48.47523968662589
       ],
@@ -2869,10 +3065,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -42.900389999999994,
-        -18.0,
+        -17.0,
         42.900389999999994,
         43.18735639616263
       ],
@@ -2882,10 +3078,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -38.69731125,
-        -18.0,
+        -17.0,
         38.69731125,
         55.16429470825483
       ],
@@ -2895,10 +3091,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.0,
-        -18.0,
+        -17.0,
         27.0,
         48.47523968662589
       ],
@@ -2932,10 +3128,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -33.044895000000004,
-        -18.0,
+        -17.0,
         33.044895000000004,
         31.07545216079265
       ],
@@ -2945,10 +3141,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -32.465160000000004,
-        -18.0,
+        -17.0,
         32.465160000000004,
         39.69884774549902
       ],
@@ -2958,10 +3154,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.0,
-        -18.0,
+        -17.0,
         27.0,
         34.8827281299262
       ],
@@ -2995,10 +3191,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -33.044895000000004,
-        -18.0,
+        -17.0,
         33.044895000000004,
         31.07545216079265
       ],
@@ -3008,10 +3204,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -32.465160000000004,
-        -18.0,
+        -17.0,
         32.465160000000004,
         39.69884774549902
       ],
@@ -3021,10 +3217,10 @@
     {
       "board_load_path": "captured join to grid-clamped structural panel",
       "decorative_fin": true,
-      "joinery": "28 mm closed cap seat, shoulder bearing and transverse retained key",
+      "joinery": "28 mm closed cap seat, shoulder bearing drawn tight by a tapered wedge",
       "local_bounds_mm": [
         -27.0,
-        -18.0,
+        -17.0,
         27.0,
         34.8827281299262
       ],

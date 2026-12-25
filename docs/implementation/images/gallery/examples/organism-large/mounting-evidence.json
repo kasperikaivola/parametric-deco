@@ -169,13 +169,18 @@
     "stations": [
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-0-tube-0",
           "end-clamp-0-tube-1",
           "end-clamp-0-washer-front-2",
           "end-clamp-0-washer-rear-3",
           "end-clamp-0-shaft-4",
-          "end-clamp-0-head-5",
+          "end-clamp-0-rear-nut-5",
           "end-clamp-0-locking-nut-6"
         ],
         "id": "end-clamp-0",
@@ -195,7 +200,11 @@
           "primary-0",
           "primary-1"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          82.0,
+          106.0
+        ],
         "xy": [
           75,
           43.30127018922193
@@ -203,13 +212,18 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-1-tube-0",
           "end-clamp-1-tube-1",
           "end-clamp-1-washer-front-2",
           "end-clamp-1-washer-rear-3",
           "end-clamp-1-shaft-4",
-          "end-clamp-1-head-5",
+          "end-clamp-1-rear-nut-5",
           "end-clamp-1-locking-nut-6"
         ],
         "id": "end-clamp-1",
@@ -229,7 +243,11 @@
           "primary-2",
           "primary-3"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          82.0,
+          106.0
+        ],
         "xy": [
           -75,
           43.30127018922193
@@ -237,13 +255,18 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-2-tube-0",
           "end-clamp-2-tube-1",
           "end-clamp-2-washer-front-2",
           "end-clamp-2-washer-rear-3",
           "end-clamp-2-shaft-4",
-          "end-clamp-2-head-5",
+          "end-clamp-2-rear-nut-5",
           "end-clamp-2-locking-nut-6"
         ],
         "id": "end-clamp-2",
@@ -263,7 +286,11 @@
           "primary-4",
           "primary-5"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          82.0,
+          106.0
+        ],
         "xy": [
           0,
           -86.60254037844386
@@ -271,6 +298,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 110,
+          "length_mm": 105.0,
+          "type": "hex bolt, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-3-tube-0",
           "end-clamp-3-washer-front-1",
@@ -294,7 +326,10 @@
         "shared_modules": [
           "primary-0"
         ],
-        "top_mm": 103.60000000000001,
+        "top_mm": 104.0,
+        "tube_lengths_mm": [
+          82.0
+        ],
         "xy": [
           525,
           303.1088913245535
@@ -302,6 +337,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 110,
+          "length_mm": 105.0,
+          "type": "hex bolt, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-4-tube-0",
           "end-clamp-4-washer-front-1",
@@ -325,7 +365,10 @@
         "shared_modules": [
           "primary-2"
         ],
-        "top_mm": 103.60000000000001,
+        "top_mm": 104.0,
+        "tube_lengths_mm": [
+          82.0
+        ],
         "xy": [
           -525,
           303.1088913245535
@@ -333,6 +376,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 110,
+          "length_mm": 105.0,
+          "type": "hex bolt, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-5-tube-0",
           "end-clamp-5-washer-front-1",
@@ -356,7 +404,10 @@
         "shared_modules": [
           "primary-4"
         ],
-        "top_mm": 103.60000000000001,
+        "top_mm": 104.0,
+        "tube_lengths_mm": [
+          82.0
+        ],
         "xy": [
           0,
           -606.217782649107
@@ -364,12 +415,17 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-6-tube-0",
           "end-clamp-6-washer-front-1",
           "end-clamp-6-washer-rear-2",
           "end-clamp-6-shaft-3",
-          "end-clamp-6-head-4",
+          "end-clamp-6-rear-nut-4",
           "end-clamp-6-locking-nut-5"
         ],
         "id": "end-clamp-6",
@@ -387,7 +443,10 @@
         "shared_modules": [
           "primary-1"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          194.0
+        ],
         "xy": [
           75,
           562.9165124598851
@@ -395,12 +454,17 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-7-tube-0",
           "end-clamp-7-washer-front-1",
           "end-clamp-7-washer-rear-2",
           "end-clamp-7-shaft-3",
-          "end-clamp-7-head-4",
+          "end-clamp-7-rear-nut-4",
           "end-clamp-7-locking-nut-5"
         ],
         "id": "end-clamp-7",
@@ -418,7 +482,10 @@
         "shared_modules": [
           "primary-3"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          194.0
+        ],
         "xy": [
           -525,
           -216.50635094610965
@@ -426,12 +493,17 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": null,
+          "length_mm": 223.0,
+          "type": "threaded rod, cut to length"
+        },
         "hardware_ids": [
           "end-clamp-8-tube-0",
           "end-clamp-8-washer-front-1",
           "end-clamp-8-washer-rear-2",
           "end-clamp-8-shaft-3",
-          "end-clamp-8-head-4",
+          "end-clamp-8-rear-nut-4",
           "end-clamp-8-locking-nut-5"
         ],
         "id": "end-clamp-8",
@@ -449,7 +521,10 @@
         "shared_modules": [
           "primary-5"
         ],
-        "top_mm": 215.8,
+        "top_mm": 216.0,
+        "tube_lengths_mm": [
+          194.0
+        ],
         "xy": [
           450,
           -346.41016151377545

@@ -9,6 +9,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from .config import mounting_settings, validate_config
 from .cad import overlap_volume
+from .geometry.backplate import envelope_stretch, outline_revision
 from .geometry.organism import anatomy, anatomy_adjustments
 from .model import (
     Assembly,
@@ -38,6 +39,9 @@ def signature(c):
             "clearance_mm": c.material.clearance_mm,
             "bore_mm": c.grid.hole_diameter_mm,
             "mounting": mounting_settings(c.mounting),
+            **outline_revision(c),
+            # Free layouts are now fitted to the board outline, so earlier cuts differ.
+            **({"layout_fit": "board-outline-v1"} if c.parameters.symmetry == "none" else {}),
         }
     )
 
@@ -172,8 +176,12 @@ def manufacture(c):
     board = generate_backplate(c).definitions[0]
     definitions, instances, modules = [board], [], []
     for lobe in lobes:
-        neck_check(lobe.shape, 10)
-        cut_ligaments(lobe.shape, 7)
+        try:
+            neck_check(lobe.shape, 10)
+            cut_ligaments(lobe.shape, 7)
+        except ValueError as error:
+            raise ValueError(f"{lobe.name}: {error}; raise swelling or the envelope size, or "
+                             "lower focal_count, channels or curvature") from None
         pid = lobe.name + "-plate"
         part = PartDefinition.from_polygon("flow-" + pid, lobe.shape, t, kind="armour")
         definitions.append(part)
@@ -393,6 +401,9 @@ def assemble_organism(c, inventory=None):
             "Sampled motions are not continuous certification.",
             *(f"Laminar detail adapted to 10 mm necks / 7 mm ligaments at this size: {note}"
               for note in anatomy_adjustments(c)),
+            *(("Rotational symmetry fills only the shorter side; use bilateral or none to fill "
+               f"{c.envelope.width_mm:g} x {c.envelope.height_mm:g} mm.",)
+              if c.parameters.symmetry == "rotational" and envelope_stretch(c) != (1, 1) else ()),
         ),
         {
             "generator": FAMILY,

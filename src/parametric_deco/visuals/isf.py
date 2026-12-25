@@ -67,6 +67,21 @@ void main() {
 """
 
 
+def export_projector_map(assembly, atlas, projection, out_dir):
+    """Projector-view inputs for the same shader; replaces per-face mapping with one slice."""
+    from .projector import generate_projector_map
+
+    images, record = generate_projector_map(
+        assembly, atlas, projection.projector_mm, projection.projector_pixels)
+    out = Path(out_dir) / "projector"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, image in images.items():
+        image.save(out / atlas.manifest["inputs"][name], compress_level=1)
+    (out / "projection.fs").write_text(projection_shader(projection))
+    (out / "projector.json").write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
+    return record
+
+
 def export_isf_resources(atlas, out_dir, force=False, *, projection=None):
     out = Path(out_dir)
     if out.exists() and any(out.iterdir()) and not force:

@@ -13,11 +13,10 @@ Ribs and spines are separate manufactured parts; do not bend a curved spine.
 With all fins seated, lower the curved capture rail axially over the twelve-mm
 radial tongues. The closed rail windows obstruct inward rib withdrawal. Check
 window seating on every fin; the rail is a separate loose part until clamped.
-There are no individual rib screws. Two root bolts through the selected backing
-grid holes and both spine/rail pads clamp the module. The manifest contains
-conservative hardware bounds, not fastener sizes, strength or torque instructions.
-The high roots require long bolts: obtain a prototype-derived bolt/spacer and
-wall-anchor design before mounting. Backing stiffness around the opening is untested.
+There are no individual rib screws. Two root bolts and a distal clamp hold each
+module; every one of them carries metal tubes in all gaps between board, spines and
+rail, so tightening cannot bend a plate. mounting-hardware.json lists bolt lengths
+and tube cuts. Backing stiffness around the opening is untested.
 
 Install low modules before high modules, using the reverse of composition.removal_order
 in assembly.json. Remove high modules before low modules, following that exact order.

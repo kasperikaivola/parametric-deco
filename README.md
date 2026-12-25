@@ -62,7 +62,7 @@ Creature anatomy is centered on equivalent grid rows; radial defaults to a verti
 [current gallery evidence](docs/implementation/gallery-evidence.json) records provenance
 and measured bounds.
 
-Build exports SVG cuts, quantities, fit coupon, scale check, immutable inventory,
+Build exports SVG cuts, a hardware shopping list, quantities, fit coupon, scale check, immutable inventory,
 identified GLB/JSON, offline viewer, inspection images, assembly instructions and
 validation report. `reconfigure CONFIG --inventory SAVED --out DIRECTORY` reuses
 manufactured cuts at supported placements. Changing geometry requires new cuts;

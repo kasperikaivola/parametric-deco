@@ -116,7 +116,7 @@ def limit_for(data, path):
 def _field_limit(data, path):
     name = path[-1] if path else ''
     if path[:1] == ('projection',):
-        from .visuals.settings import EFFECTS, COORDINATES, RANGES
+        from .visuals.settings import EFFECTS, COORDINATES, INTEGERS, RANGES
         if name == 'effect':
             return _enum(*EFFECTS)
         if name == 'coordinate':
@@ -124,7 +124,7 @@ def _field_limit(data, path):
         if name == 'surfaces':
             return _enum('broad', 'exterior', 'all')
         if name in RANGES:
-            return _closed(*RANGES[name], integer=name.startswith('atlas_'))
+            return _closed(*RANGES[name], integer=name in INTEGERS)
     if path == ('lighting', 'voltage_v'):
         return _int_choices(5, 12, 24)
     style = data.get('style')

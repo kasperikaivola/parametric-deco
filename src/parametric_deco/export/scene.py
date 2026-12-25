@@ -7,6 +7,8 @@ import numpy as np
 import trimesh
 
 from ..cad import mesh_for
+from .explode import explode_offsets
+from .views import COLORS
 
 
 def write_scene(assembly, out_dir, projection=None):
@@ -23,8 +25,11 @@ def write_scene(assembly, out_dir, projection=None):
         meshes[key] = {
             "vertices": np.round(mesh.vertices, 5).tolist(),
             "triangles": mesh.faces.tolist(),
+            "rings": [np.round(ring, 3).tolist() for ring in (definition.outer, *definition.holes)],
+            "thickness": definition.thickness_mm,
         }
     records = []
+    offsets = explode_offsets(assembly)
     for instance in assembly.instances:
         definition = assembly.definition_for(instance)
         key = definition.definition_id + "@" + definition.revision
@@ -32,12 +37,7 @@ def write_scene(assembly, out_dir, projection=None):
         mesh = trimesh.Trimesh(
             vertices=np.array(source["vertices"]) * 0.001, faces=source["triangles"], process=False
         )
-        color = ([150, 105, 63, 255] if instance.role == "backplate"
-                 else [125, 160, 180, 255] if instance.role == "mounting-hardware"
-                 else [210, 213, 216, 255] if instance.role == "led-tie"
-                 else [70, 80, 90, 255] if instance.role == "led-cable"
-                 else [240, 210, 60, 255] if instance.role == "led-strip"
-                 else [205, 158, 99, 255])
+        color = [*COLORS.get(instance.role, COLORS["part"]), 255]
         mesh.visual.vertex_colors = color
         transform = np.array(instance.transform)
         transform[:3, 3] *= 0.001
@@ -59,6 +59,7 @@ def write_scene(assembly, out_dir, projection=None):
                 "transform": instance.transform,
                 "role": instance.role,
                 "module_id": instance.module_id,
+                "explode": offsets[instance.instance_id],
             }
         )
     # Labelled conservative root hardware envelopes; not a detailed fastener design.

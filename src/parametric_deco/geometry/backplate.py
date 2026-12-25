@@ -16,15 +16,26 @@ def backplate_polygon(config):
         (math.cos(theta + 2 * math.pi * i / n), math.sin(theta + 2 * math.pi * i / n))
         for i in range(n)
     ]
-    # Uniformly fit a regular polygon; centred by its bounding box for odd polygons too.
+    # A regular polygon fitted to the shorter side, then stretched along the longer one:
+    # width and height are independent, and square stock keeps its established outline.
     xs, ys = zip(*points)
     cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
-    scale = min(
-        config.envelope.width_mm / (max(xs) - min(xs)),
-        config.envelope.height_mm / (max(ys) - min(ys)),
-    )
-    polygon = Polygon([((x - cx) * scale, (y - cy) * scale) for x, y in points])
-    return polygon
+    short = min(config.envelope.width_mm, config.envelope.height_mm)
+    scale = min(short / (max(xs) - min(xs)), short / (max(ys) - min(ys)))
+    sx, sy = (scale * factor for factor in envelope_stretch(config))
+    return Polygon([((x - cx) * sx, (y - cy) * sy) for x, y in points])
+
+
+def envelope_stretch(config):
+    """X and Y factors from the square of the shorter side to the requested envelope."""
+    width, height = config.envelope.width_mm, config.envelope.height_mm
+    short = min(width, height)
+    return width / short, height / short
+
+
+def outline_revision(config):
+    """Manufacturing-request entry for boards whose outline differs from earlier stock."""
+    return {} if envelope_stretch(config) == (1, 1) else {"board_outline": "stretched-polygon-v1"}
 
 
 @lru_cache(maxsize=16)
