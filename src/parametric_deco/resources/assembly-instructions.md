@@ -8,8 +8,8 @@
 3. Lower the real slotted upper closure onto the rib tops and end tongues. Check
    contact at every rib. Do not substitute a short cap at the root.
 4. Keep closure and bottom tray compressed together with a hand/helper. Seat on
-   backing, align both labelled grid positions and insert long root through-bolts,
-   washers and accessible rear nuts. Hardware envelope is illustrative only.
+   backing, insert both through-bolts with their tubes, washers and nuts as
+   listed in mounting-hardware.json.
 5. Inspect fit, root stiffness, tool access, retention and alignment before use.
 6. To detach: support tray FIRST; keep sandwich compressed; remove both bolts;
    follow reported module extraction direction/order. Move supported to bench.

@@ -43,7 +43,7 @@ Status distinguishes waiting/stale, building, invalid configuration, CAD failure
 cancelled and current geometry. The last good model remains
 visible with an explicit stale status while a new request runs or fails. Drag to
 orbit, scroll to zoom, click to identify; front/side/perspective, visibility,
-backplate, hardware envelopes and explode controls come from the existing viewer.
+backplate, clamp hardware and explode controls come from the existing viewer.
 Camera, zoom, explode amount, backplate visibility and hardware-envelope visibility
 persist across successful regeneration. Per-part visibility resets for each newly
 generated scene. Preview
@@ -94,7 +94,8 @@ include **Automatic (null)**. Compound lists and objects retain JSON editing.
 The **Projection** tab controls pulse, radial rings, checker and solid content.
 Coordinates are cross-part path, local U/V, normalized world X/Y/Z and radial
 distance. Settings include signed speed, phase, repeats, pulse width, softness,
-edge masking/width, RGBA foreground/background and brightness. Colors are four
+edge masking/width (0.01 = 1 mm), RGBA foreground/background, brightness and the
+projector position in mm used for exported projector-view images. Colors are four
 numbers in 0..1. Enable projection to show the content on actual selected faces;
 orbit, zoom and picking remain available. The viewer's show and play/pause buttons
 change the preview. Saved content settings are edited in the Projection tab.

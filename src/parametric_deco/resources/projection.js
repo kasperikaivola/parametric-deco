@@ -21,6 +21,7 @@ window.decoCreateProjection = function (gl, content, center, requestDraw) {
     if (role === 'spine') shift = [0, Math.sign(face.positions[0][1] - center[1]) * .25, 0];
     if (role === 'rib' || role === 'armour') shift = [0, 0, 1];
     if (['closure', 'cap', 'blade', 'retainer'].includes(role)) shift = [0, 0, 2];
+    if (face.explode) shift = face.explode;
     for (let i = 0; i < face.positions.length; i++)
       data.push(...face.positions[i].map((v, k) => v - center[k]), ...face.uv[i], ...shift);
     ranges.push({first, count: data.length / 8 - first, id: face.instance_id});

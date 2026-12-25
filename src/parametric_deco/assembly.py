@@ -221,7 +221,7 @@ def _assemble(config, inventory=None):
                         rib.instance_id, spine.instance_id, stations[0].family, rib.station_id
                     )
                 )
-            paths.append(rib.instance_id)
+        paths.append([i.instance_id for i in module_placed])
         closure_placed = next(i for i in module_placed if i.role == "closure")
         for inst in module_placed:
             if inst.role != "closure":
@@ -244,7 +244,8 @@ def _assemble(config, inventory=None):
         raise ValueError("duplicate physical instance assignment")
     count = len(paths)
     effect_paths = tuple(
-        (name, index / count, (index + 1) / count) for index, name in enumerate(paths)
+        (name, index / count, (index + 1) / count)
+        for index, names in enumerate(paths) for name in names
     )
     env = config.envelope
     assembly = Assembly(

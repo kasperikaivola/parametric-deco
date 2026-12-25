@@ -62,6 +62,11 @@
     "stations": [
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 140.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-0-tube-0",
           "end-clamp-0-washer-front-1",
@@ -84,6 +89,9 @@
           "m1"
         ],
         "top_mm": 138.0,
+        "tube_lengths_mm": [
+          116.0
+        ],
         "xy": [
           49.99999999999999,
           1.0154719916672585e-16
@@ -91,6 +99,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 140.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-1-tube-0",
           "end-clamp-1-washer-front-1",
@@ -113,6 +126,9 @@
           "m1"
         ],
         "top_mm": 138.0,
+        "tube_lengths_mm": [
+          116.0
+        ],
         "xy": [
           300.00000000000006,
           -2.524707593759249e-16

@@ -1,6 +1,6 @@
 """Branched laminae, lens chambers and clefts in a configurable anatomical field."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 import numpy as np
 from shapely import affinity, remove_repeated_points
@@ -191,10 +191,80 @@ def primary_anatomy(o, i, max_cleft=1.0, septum_radius=0.0, channel_cap=None):
     return shape, outline, path, bank, (center, rotation, morph, phase)
 
 
+def layer_height(usable, tier, index, count):
+    """Gap from the board to one layer, in whole millimetres so tubes can be cut to it.
+
+    Primary layers spread over the front 55 % of the relief, inner lobes stay near the
+    board. A single primary layer sits at the front, where the requested depth puts it.
+    """
+    low, span = (.40, .55) if tier == 0 else (.08, .23)
+    position = index / (count - 1) if count > 1 else (1 if tier == 0 else 0)
+    return float(round(usable * (low + span * position)))
+
+
+def separate_layers(lobes, c):
+    """Give crossing plates different heights when a shallow relief packs layers tightly.
+
+    Heights normally follow the lobe order. Where that leaves overlapping plates less
+    than one stock thickness apart, each repeated group moves to the nearest free height
+    of its own tier. Layouts without such a conflict are returned unchanged.
+    """
+    from shapely import STRtree
+
+    t = c.material.measured_mm
+    groups = {}
+    for lobe in lobes:
+        groups.setdefault((lobe.tier, _canonical_index(lobe.name, c.parameters)), []).append(lobe)
+    tree, crossing = STRtree([lobe.shape for lobe in lobes]), {key: set() for key in groups}
+    owner = [(lobe.tier, _canonical_index(lobe.name, c.parameters)) for lobe in lobes]
+    for a, b in zip(*tree.query([lobe.shape for lobe in lobes], predicate="intersects")):
+        if owner[a] != owner[b] and lobes[a].shape.intersection(lobes[b].shape).area > 1e-6:
+            crossing[owner[a]].add(owner[b])
+    height = {key: members[0].z for key, members in groups.items()}
+
+    def clear(key, z, placed):
+        return all(abs(z - placed[other]) >= t - 1e-9 for other in crossing[key] if other in placed)
+
+    if all(clear(key, z, height) for key, z in height.items()):
+        return lobes
+    base = c.mounting.rear_clearance_mm + t
+    usable = c.envelope.depth_mm - base - t - 14
+    placed = {}
+    # Most entangled groups choose first; ties keep the authored order.
+    for key in sorted(groups, key=lambda k: (-len(crossing[k]), k)):
+        low, high = layer_height(usable, key[0], 0, 2), layer_height(usable, key[0], 1, 2)
+        if key[0]:
+            low = min(low, 2.0)
+        options = [z for z in (height[key], *(base + n for n in range(int(low), int(high) + 1)))
+                   if clear(key, z, placed)]
+        if not options:
+            raise ValueError(
+                f"relief depth {c.envelope.depth_mm:g} mm cannot separate crossing plates; "
+                "increase envelope.depth_mm or reduce focal_count/complexity")
+        placed[key] = min(options, key=lambda z: abs(z - height[key]))
+    return [replace(lobe, z=float(placed[owner[n]])) for n, lobe in enumerate(lobes)]
+
+
 def finished_profile(polygon, affine):
     # Boolean unions can repeat a vertex exactly. Remove zero-length edges only;
     # no tolerance, smoothing, feature deletion or legacy inventory change.
     return remove_repeated_points(affinity.affine_transform(polygon, affine), tolerance=0)
+
+
+def _board_fit(c, points, margin=15):
+    """Shrink factor (at most 1) that keeps lamina centrelines on the board.
+
+    The envelope is a rectangle but the board has cut corners. Without this, free
+    layouts hang tips past the board where no bore can carry their end clamp.
+    """
+    from .backplate import backplate_polygon
+
+    ring = np.asarray(backplate_polygon(c).exterior.coords)
+    edges = np.diff(ring, axis=0)
+    normals = np.column_stack((edges[:, 1], -edges[:, 0])) / np.linalg.norm(edges, axis=1)[:, None]
+    reach = np.abs(np.einsum("ij,ij->i", normals, ring[:-1]))
+    normals *= np.sign(np.einsum("ij,ij->i", normals, ring[:-1]))[:, None]
+    return min(1.0, 1 / max(((points @ normals.T) / (reach - margin)).max(), 1e-9))
 
 
 def _unreplicated_anatomy(c, normalized=False, details=None):
@@ -209,6 +279,12 @@ def _unreplicated_anatomy(c, normalized=False, details=None):
     center = np.array(((bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2))
     if normalized:
         sx, sy, center = 1.0, 1.0, np.zeros(2)
+    else:
+        # The outermost tenth may overhang: its clamp still finds a bore beside it.
+        tips = np.concatenate([(p[2][len(p[2]) // 10:-(len(p[2]) // 10)] - center) * (sx, sy)
+                               for p in primaries])
+        inside = _board_fit(c, tips)
+        sx, sy = sx * inside, sy * inside
     affine = [sx, 0, 0, sy, -center[0] * sx, -center[1] * sy]
     base = c.mounting.rear_clearance_mm + c.material.measured_mm
     usable = c.envelope.depth_mm - base - c.material.measured_mm - 14
@@ -218,7 +294,7 @@ def _unreplicated_anatomy(c, normalized=False, details=None):
             Lobe(
                 f"primary-{i}",
                 finished_profile(shape, affine),
-                base + usable * (0.40 + 0.55 * i / max(o.focal_count - 1, 1)),
+                base + layer_height(usable, 0, i, o.focal_count),
                 (path - center) * (sx, sy),
                 0,
                 (bank - center) * (sx, sy),
@@ -232,13 +308,16 @@ def _unreplicated_anatomy(c, normalized=False, details=None):
             sub = curve(
                 (-0.24, -0.025), (0.23, 0.10 * math.sin(phase)), (0.05 + 0.08 * morph) * o.curvature
             )
-            poly = spindle(sub, 0.045 * o.swelling, o, tip=0.017)
+            # At small scales the authored tips fall below a cuttable neck; the detail
+            # levels that thicken septa set the same floor here, then drop the recesses.
+            cleft_reach, floor, _ = details.get(i, DETAIL_LEVELS[0])
+            poly = spindle(sub, 0.045 * o.swelling, o, tip=max(0.017, floor))
             # This is a separate forked recess wall, not a scaled primary curl.
             for j in range(o.complexity):
                 anchor = sub[int((0.30 + 0.20 * j) * (len(sub) - 1))]
                 end = np.array((0.04 + 0.12 * j, (-1 if j % 2 else 1) * (0.12 + 0.035 * morph)))
                 finger = curve(anchor, end, 0.035 * math.cos(phase))
-                poly = poly.union(spindle(finger, 0.025 * o.swelling, o, tip=0.016))
+                poly = poly.union(spindle(finger, 0.025 * o.swelling, o, tip=max(0.016, floor)))
             # Side-open recesses leave a substantial middle mounting node.
             # No small closed window floats as a pupil inside the primary lens.
             clefts = []
@@ -246,7 +325,8 @@ def _unreplicated_anatomy(c, normalized=False, details=None):
                 window = spindle(sub[a:b], 0.012, o, tip=0.008)
                 anchor = sub[(a + b) // 2]
                 outlet = curve(anchor, anchor + np.array((0, side * 0.14)), 0)
-                clefts.append(window.union(ribbon(outlet, np.full(len(outlet), 0.012))))
+                if cleft_reach > 0.4:
+                    clefts.append(window.union(ribbon(outlet, np.full(len(outlet), 0.012))))
             opened = poly.difference(unary_union(clefts))
             if opened.geom_type != "Polygon":
                 # Keep each side-open recess only where it leaves one connected wall.
@@ -264,7 +344,7 @@ def _unreplicated_anatomy(c, normalized=False, details=None):
                 Lobe(
                     f"secondary-1-{i}",
                     finished_profile(poly, affine),
-                    base + usable * (0.08 + 0.23 * i / max(o.focal_count - 1, 1)),
+                    base + layer_height(usable, 1, i, o.focal_count),
                     (world_path - center) * (sx, sy),
                     1,
                 )
@@ -280,8 +360,6 @@ def _separate_sectors(canonical, step=0.01, limit=40):
     spread, strong curvature) can cross into its neighbouring 120° sector and
     collide with itself. Unaffected motifs are returned unchanged.
     """
-    from dataclasses import replace
-
     def collides(lobes):
         for lobe in lobes:
             for sector in (1, 2):
@@ -347,6 +425,7 @@ def _fit_details(c):
         failing = {_canonical_index(lobe.name, o) for lobe in lobes
                    if not _cuttable(lobe.shape)}
         if not failing:
+            lobes = separate_layers(lobes, c)
             break
         raised = False
         for index in failing:
@@ -364,7 +443,7 @@ def _fit_details(c):
         change = [f"cleft {cleft:.0%}" if cleft < 1 else None,
                   f"septa {2 * septum:g} mm" if septum else None,
                   f"channels <= {cap}" if cap is not None else None]
-        notes.append(f"primary-{index}: " + ", ".join(x for x in change if x))
+        notes.append(f"region {index}: " + ", ".join(x for x in change if x))
     return lobes, tuple(notes)
 
 
@@ -414,8 +493,7 @@ def _anatomy(c, levels):
 
 
 def _symmetric_anatomy(c, details):
-    from dataclasses import replace
-    from .backplate import backplate_polygon
+    from .backplate import backplate_polygon, envelope_stretch
     o = c.parameters
     source = _unreplicated_anatomy(c, normalized=True, details=details)
     count = o.focal_count
@@ -459,17 +537,21 @@ def _symmetric_anatomy(c, details):
     # A bounding-box translation after replication would move the rotation center.
     # Inscribed-circle fitting keeps the entire repeated motif on the common board.
     radius = max(np.linalg.norm(np.asarray(lobe.shape.exterior.coords), axis=1).max() for lobe in copies)
-    board_radius = backplate_polygon(c).boundary.distance(Point(0, 0))
-    scale = min((c.envelope.width_mm - 4) / 2, (c.envelope.height_mm - 4) / 2, board_radius - 2) / radius
+    short = min(c.envelope.width_mm, c.envelope.height_mm)
+    square = replace(c, envelope=replace(c.envelope, width_mm=short, height_mm=short))
+    board_radius = backplate_polygon(square).boundary.distance(Point(0, 0))
+    scale = min((short - 4) / 2, board_radius - 2) / radius
+    # A mirror pair survives independent X/Y stretch; a 120 degree orbit does not.
+    sx, sy = ((scale * n for n in envelope_stretch(c)) if o.symmetry == "bilateral"
+              else (scale, scale))
     base = c.mounting.rear_clearance_mm + c.material.measured_mm
     usable = c.envelope.depth_mm - base - c.material.measured_mm - 14
     result = []
     for lobe in copies:
         index = int(lobe.name.rsplit('-', 1)[1])
         j = index % motif if o.symmetry == "rotational" else index // 2
-        level = (.40 + .55 * j / max(motif - 1, 1)) if lobe.tier == 0 else (.08 + .23 * j / max(motif - 1, 1))
-        result.append(replace(lobe, shape=affinity.scale(lobe.shape, xfact=scale, yfact=scale, origin=(0, 0)),
-                      major_outline=affinity.scale(lobe.major_outline, xfact=scale, yfact=scale, origin=(0, 0)) if lobe.major_outline is not None else None,
-                      path=lobe.path * scale, backing_path=lobe.backing_path * scale if lobe.backing_path is not None else None,
-                      z=base + usable * level))
+        result.append(replace(lobe, shape=affinity.scale(lobe.shape, xfact=sx, yfact=sy, origin=(0, 0)),
+                      major_outline=affinity.scale(lobe.major_outline, xfact=sx, yfact=sy, origin=(0, 0)) if lobe.major_outline is not None else None,
+                      path=lobe.path * (sx, sy), backing_path=lobe.backing_path * (sx, sy) if lobe.backing_path is not None else None,
+                      z=base + layer_height(usable, lobe.tier, j, motif)))
     return sorted(result, key=lambda lobe: (lobe.tier, int(lobe.name.rsplit('-', 1)[1]))), scale

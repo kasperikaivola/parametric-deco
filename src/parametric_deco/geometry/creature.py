@@ -16,10 +16,11 @@ from .creature_profiles import (
     rib_stations,
     smooth,
     placement_offset,
-    retainer_blank,
+    WEDGE_SEAT,
+    blade_tab,
+    wedge_profile,
 )
-from .creature_hollow import hollow_layouts
-from .backplate import generate_backplate, match_root_pattern
+from .backplate import generate_backplate, match_root_pattern, outline_revision
 
 
 def request_signature(c):
@@ -38,13 +39,14 @@ def request_signature(c):
     values["creature"] = values.pop("parameters")
     values["creature"].pop("posture")
     # Absent when false so inventories cut before this option keep their request.
-    if values["creature"].get("hollow") is False:
-        values["creature"].pop("hollow")
+    if values["creature"].pop("hollow"):
+        values["creature"]["hollow"] = "hidden-core-v1"
     values["composition"] = None
     values["module"] = asdict(ModuleRecipe())
     values["placements"] = [asdict(ModulePlacement())]
     values.pop("cutting_bed")
     values["backing_design"] = "common-polygon-v1"
+    values.update(outline_revision(c))
     return digest(values)
 
 
@@ -112,7 +114,7 @@ def generate_creature(c):
     definitions.append(ring)
     retainer = PartDefinition.from_polygon(
         "organism-blade-retainer",
-        retainer_blank().difference(Point(0, 10).buffer(1.25, quad_segs=12)),
+        wedge_profile(t),
         t,
         kind="retainer",
     )
@@ -130,22 +132,7 @@ def generate_creature(c):
         # Default nearest roots would drive head spacer columns through limb plates
         # (crowded limbs, large cavities or a shifted centering offset).
         roots_by_module = module_roots(c.parameters, local_grid, keepout, thickness=t, fit=fit)
-    hollow = c.parameters.hollow is True
-    nested = (
-        hollow_layouts(
-            c,
-            plate_profiles,
-            roots_by_module,
-            {name: key_positions(roots) for name, roots in roots_by_module.items()},
-            {name: _module_voids(c, name) for name in plate_profiles},
-            (offset_x, offset_y),
-        )
-        if hollow
-        else None
-    )
     for name, layers in plate_profiles.items():
-        if hollow:
-            layers = nested[name]
         roots = roots_by_module[name]
         match_root_pattern(c, [(x + offset_x, y + offset_y) for x, y in roots])
         keys = key_positions(roots)
@@ -163,9 +150,7 @@ def generate_creature(c):
         plate_ids = []
         for j, (shape, level) in enumerate(zip(layers, levels)):
             # Fixed-size, substantial roots are construction regions, hidden under the head.
-            # Hollow shells already tile the silhouette; a root pad would overlap the rings.
-            if not hollow:
-                shape = unary_union([shape, root_shape])
+            shape = unary_union([shape, root_shape])
             shape = shape.difference(_module_voids(c, name))
             for x, y in roots:
                 shape = shape.difference(
@@ -182,7 +167,8 @@ def generate_creature(c):
                 ):
                     nx, ny = normal
                     tangent = np.array((ny, -nx))
-                    # A substantial tab crosses a closed cap slot. A separate key bears below.
+                    # A substantial tab crosses a closed cap slot. A wedge below the cap
+                    # draws the rib shoulders tight onto it.
                     slot = blade_slot(center, normal, t, fit)
                     if any(slot.distance(other) < 7 - 1e-7 for other in blade_slots):
                         raise ValueError(f"{name} rib {k}: neighboring rib slots need 7 mm margin")
@@ -198,10 +184,8 @@ def generate_creature(c):
                             (width / 2, t),
                         ]
                     )
-                    body = Polygon(curve).union(box(-14, -3 * t, 14, t))
-                    body = body.difference(
-                        box(-5 - fit / 2, -2 * t - fit / 2, 5 + fit / 2, -t + fit / 2)
-                    )
+                    tab, window = blade_tab(t, fit)
+                    body = Polygon(curve).union(tab).difference(window)
                     if "right" in name:
                         body = affinity.scale(body, xfact=-1, yfact=1, origin=(0, 0))
                     blade = PartDefinition.from_polygon(
@@ -210,7 +194,7 @@ def generate_creature(c):
                         t,
                         (
                             InterfaceStation(
-                                "retainer", 0, t + fit, -1.5 * t, "creature-blade-key-v2"
+                                "retainer", 0, t + fit, 0, "creature-blade-key-v2"
                             ),
                         ),
                         kind="blade",
@@ -223,13 +207,14 @@ def generate_creature(c):
                         (0, 0, 0, 1),
                     )
                     bid, rid = f"{name}-blade-{k}", f"{name}-retainer-{k}"
+                    # Wedge on edge across the rib: X along the tangent, Y outward,
+                    # thickness centred in the tab window.
                     key_pose = (
-                        (nx, tangent[0], 0, center[0]),
-                        (ny, tangent[1], 0, center[1]),
-                        (0, 0, -1, zcap - t),
+                        (tangent[0], 0, -nx, center[0] + t / 2 * nx),
+                        (tangent[1], 0, -ny, center[1] + t / 2 * ny),
+                        (0, 1, 0, zcap),
                         (0, 0, 0, 1),
                     )
-                    # x,y,-z is right-handed here because tangent=(ny,-nx).
                     blade_parts.append((bid, blade, pose, rid, key_pose))
                     blade_joints.append(
                         {
@@ -239,6 +224,7 @@ def generate_creature(c):
                             "center": center.tolist(),
                             "normal": normal.tolist(),
                             "clip_hole_diameter_mm": 2.5,
+                            "seat": WEDGE_SEAT,
                         }
                     )
                 shape = shape.difference(unary_union(blade_slots))
@@ -269,11 +255,10 @@ def generate_creature(c):
             definitions.append(blade)
             place(bid, blade, 0, name, "blade", pose)
             place(rid, retainer, 0, name, "retainer", key_pose)
-        # Compression columns fill only the gaps between manufactured plates. Hollow
-        # rings do not reach the roots, so only the cap interrupts that column.
+        # Compression columns fill only the gaps between manufactured plates.
         for column, (x, y) in enumerate(roots):
             for level in range(cap_level):
-                if level in levels and not hollow:
+                if level in levels:
                     continue
                 identifier = f"{name}-column-{column}-{level}"
                 transform = ((1, 0, 0, x), (0, 1, 0, y), (0, 0, 1, base + level * t), (0, 0, 0, 1))
@@ -299,8 +284,6 @@ def generate_creature(c):
             "cap_z_mm": base + cap_level * t,
             "blade_joints": blade_joints,
         }
-        if hollow:
-            record["hollow"] = True
         modules.append(record)
     layout = {
         "family": "creature-organism-v3",

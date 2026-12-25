@@ -175,6 +175,11 @@
     "stations": [
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-0-tube-0",
           "end-clamp-0-washer-front-1",
@@ -198,7 +203,10 @@
         "shared_modules": [
           "primary-0"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           100,
           0.0
@@ -206,6 +214,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-1-tube-0",
           "end-clamp-1-washer-front-1",
@@ -229,7 +242,10 @@
         "shared_modules": [
           "primary-2"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           -50,
           86.60254037844386
@@ -237,6 +253,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-2-tube-0",
           "end-clamp-2-washer-front-1",
@@ -260,7 +281,10 @@
         "shared_modules": [
           "primary-4"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           -50,
           -86.60254037844386
@@ -268,6 +292,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-3-tube-0",
           "end-clamp-3-washer-front-1",
@@ -291,7 +320,10 @@
         "shared_modules": [
           "primary-0"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           375,
           216.50635094610965
@@ -299,6 +331,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-4-tube-0",
           "end-clamp-4-washer-front-1",
@@ -322,7 +359,10 @@
         "shared_modules": [
           "primary-2"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           -375,
           216.50635094610965
@@ -330,6 +370,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-5-tube-0",
           "end-clamp-5-washer-front-1",
@@ -353,7 +398,10 @@
         "shared_modules": [
           "primary-4"
         ],
-        "top_mm": 87.60000000000001,
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
         "xy": [
           0,
           -433.0127018922193
@@ -361,6 +409,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-6-tube-0",
           "end-clamp-6-tube-1",
@@ -387,7 +440,11 @@
           "primary-0",
           "primary-1"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          66.0,
+          84.0
+        ],
         "xy": [
           25,
           43.30127018922193
@@ -395,6 +452,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-7-tube-0",
           "end-clamp-7-tube-1",
@@ -421,7 +483,11 @@
           "primary-2",
           "primary-3"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          66.0,
+          84.0
+        ],
         "xy": [
           -50,
           0.0
@@ -429,6 +495,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-8-tube-0",
           "end-clamp-8-tube-1",
@@ -455,7 +526,11 @@
           "primary-4",
           "primary-5"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          66.0,
+          84.0
+        ],
         "xy": [
           25,
           -43.30127018922193
@@ -463,6 +538,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-9-tube-0",
           "end-clamp-9-washer-front-1",
@@ -486,7 +566,10 @@
         "shared_modules": [
           "primary-1"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
         "xy": [
           0,
           433.0127018922193
@@ -494,6 +577,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-10-tube-0",
           "end-clamp-10-washer-front-1",
@@ -517,7 +605,10 @@
         "shared_modules": [
           "primary-3"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
         "xy": [
           -375,
           -216.50635094610965
@@ -525,6 +616,11 @@
       },
       {
         "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
         "hardware_ids": [
           "end-clamp-11-tube-0",
           "end-clamp-11-washer-front-1",
@@ -548,7 +644,10 @@
         "shared_modules": [
           "primary-5"
         ],
-        "top_mm": 177.8,
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
         "xy": [
           375,
           -216.50635094610965

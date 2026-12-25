@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from .hardware import FRONT_HARDWARE_MM, REAR_HARDWARE_MM
 from .visuals.settings import Projection, projection_errors
 
 from .model import Issue, ValidationReport, canonical, safe_id
@@ -148,10 +149,6 @@ STYLE_PARAMETERS = {
     "rib-study": RibStudy,
 }
 
-
-# Separated-end clamp stack outside the plywood (see supports._hardware).
-REAR_HARDWARE_MM = 5.5
-FRONT_HARDWARE_MM = 7.0
 
 # Purchased reusable tie maxima shared by validation and lighting geometry.
 LED_TIE_THICKNESS_MM = 1.0
@@ -547,8 +544,8 @@ def validate_config(c):
         bad(
             "module.rib_widths_mm", "one compatible profile per station; preserve outside ligaments"
         )
-    # Separated-end clamps: M6 bolt head (4 mm) and rear washer (1.5 mm) sit in the
-    # rear clearance; washer (1.5), locking nut (5) and 0.5 mm thread protrude in front.
+    # M6 head and washer sit in the rear clearance; washer, nyloc nut and one visible
+    # thread protrude in front (hardware.py holds the purchased dimensions).
     if not 6.2 <= g.hole_diameter_mm <= 7:
         bad("grid.hole_diameter_mm", "separated-end M6 clamps require board bores 6.2..7 mm")
     if c.mounting.rear_clearance_mm < REAR_HARDWARE_MM:

@@ -9,6 +9,7 @@ from .cad import overlap_volume, mesh_for
 from .config import validate_config
 from .geometry.creature import generate_creature, request_signature
 from .geometry.backplate import match_root_pattern
+from .geometry.creature_profiles import WEDGE_CLIP_X, WEDGE_SEAT, wedge_depth
 from .model import (
     Assembly,
     Inventory,
@@ -32,9 +33,12 @@ def verify_creature(a):
             cap = by_id[m["cap_id"]]
             for joint in m.get("blade_joints", []):
                 blade, key = by_id[joint["blade_id"]], by_id[joint["retainer_id"]]
+                # A wedge must leave no lift. Horizontal keys in earlier inventories sit
+                # one plate below the cap; that saved stock keeps its original check.
+                wedged = joint.get("seat") == WEDGE_SEAT
                 for moving, dz, label in (
                     (blade, -1, "shoulder"),
-                    (key, 2 * a.definition_for(key).thickness_mm + 1, "key"),
+                    (key, 1 if wedged else 2 * a.definition_for(key).thickness_mm + 1, "key"),
                 ):
                     pose = np.array(moving.transform)
                     pose[2, 3] += dz
@@ -49,6 +53,22 @@ def verify_creature(a):
                                 "error",
                                 "blade_capture",
                                 f"{moving.instance_id}: missing {label} bearing",
+                            )
+                        )
+                if wedged:
+                    lifted = np.array(blade.transform)
+                    lifted[2, 3] += 1
+                    if (
+                        overlap_volume(
+                            a.definition_for(blade), lifted, a.definition_for(key), key.transform
+                        )
+                        <= 1e-5
+                    ):
+                        issues.append(
+                            Issue(
+                                "error",
+                                "blade_lift",
+                                f"{blade.instance_id}: rib can lift more than 1 mm off its cap",
                             )
                         )
                 relative = np.linalg.inv(np.array(blade.transform)) @ np.array(key.transform)
@@ -123,8 +143,7 @@ def verify_creature(a):
                     .buffer(radius, quad_segs=24)
                     .difference(Point(x, y).buffer(hole_radius + 0.05, quad_segs=24))
                 )
-                # Hollow rings sit outside the spacer column; only the cap carries the washer.
-                for pid in m["plate_ids"][-1:] if m.get("hollow") else m["plate_ids"]:
+                for pid in m["plate_ids"]:
                     plate = by_id[pid]
                     shape = xy_footprint(a.definition_for(plate), plate.transform)
                     if bearing.difference(shape).area > 1e-4:
@@ -261,15 +280,21 @@ def assemble_creature(c, inventory=None):
             tangent = np.array((normal[1], -normal[0]))
             point = np.array(joint["center"]) + (dx, dy) + 10 * tangent
             zcap, stock = m["cap_z_mm"], c.material.measured_mm
+            if joint.get("seat") == WEDGE_SEAT:
+                # Clip crosses the thin end of the wedge, parallel to the cap.
+                reach = stock / 2 + 3
+                low, high = zcap - wedge_depth(stock, WEDGE_CLIP_X), zcap - 0.5
+            else:
+                reach, low, high = 2, zcap - 2.5 * stock, zcap - 0.5 * stock
             hardware.append(
                 (
                     joint["retainer_id"] + "-clip",
-                    point[0] - 2,
-                    point[1] - 2,
-                    zcap - 2.5 * stock,
-                    point[0] + 2,
-                    point[1] + 2,
-                    zcap - 0.5 * stock,
+                    point[0] - reach,
+                    point[1] - reach,
+                    low,
+                    point[0] + reach,
+                    point[1] + reach,
+                    high,
                 )
             )
             connections.append(
@@ -290,15 +315,19 @@ def assemble_creature(c, inventory=None):
     paths = tuple(
         (m["module_id"], (0, 0, 1), tuple(range(0, 241, 12))) for m in metadata["modules"]
     )
-    visible_parts = [i for i in instances if i.role in ("armour", "cap")]
+    # All layers and ribs of a limb and of its mirrored partner share one interval, so a
+    # pulse runs from the head along both limbs together.
+    order = list(dict.fromkeys(m["module_id"].rsplit("-", 1)[0] for m in metadata["modules"]))
+    visible_parts = [i for i in instances if i.role in ("armour", "cap", "blade")]
     a = Assembly(
         tuple(definitions),
         tuple(instances),
         tuple(connections),
         tuple(mounts),
         tuple(
-            (i.instance_id, j / len(visible_parts), (j + 1) / len(visible_parts))
-            for j, i in enumerate(visible_parts)
+            (i.instance_id, order.index(i.module_id.rsplit("-", 1)[0]) / len(order),
+             (order.index(i.module_id.rsplit("-", 1)[0]) + 1) / len(order))
+            for i in visible_parts
         ),
         (c.envelope.width_mm, c.envelope.height_mm, c.envelope.depth_mm),
         tuple(hardware),

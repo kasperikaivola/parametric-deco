@@ -7,44 +7,124 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from ..cad import mesh_for
+from ..validation import instance_bounds
+from .explode import explode_offsets
+
+SIZE = (1100, 900)
+BACKGROUND = (18, 21, 27)
+SUPERSAMPLE = 2
+EXPLODE_MM = 150
+# Raking light from the upper left, in front of the artwork: shadow length shows height.
+LIGHT = np.array((-0.42, 0.55, 0.72)) / np.linalg.norm((-0.42, 0.55, 0.72))
+# Views from below see faces that light never reaches; they are lit from their own side.
+LOW_LIGHT = np.array((-0.45, -0.50, 0.74)) / np.linalg.norm((-0.45, -0.50, 0.74))
+SHADOW_PIXELS = 1400
+COLORS = {
+    "led-strip": (240, 210, 60),
+    "led-tie": (210, 213, 216),
+    "led-cable": (70, 80, 90),
+    "led-tray": (80, 145, 160),
+    "led-pad": (70, 120, 145),
+    "led-jaw": (80, 145, 160),
+    "led-input": (80, 145, 160),
+    "rib": (224, 178, 118),
+    "spine": (176, 122, 70),
+    "closure": (201, 155, 98),
+    "armour": (211, 166, 109),
+    "cap": (221, 177, 119),
+    "register": (151, 108, 64),
+    "blade": (228, 186, 124),
+    "retainer": (190, 96, 62),
+    "spacer": (163, 116, 70),
+    "part": (200, 150, 95),
+    "mounting-hardware": (138, 172, 192),
+    "backplate": (74, 64, 53),
+}
+SECTION = {role: tuple(min(255, int(c * 1.12)) for c in color) for role, color in COLORS.items()}
+
+
+def _fragments(xy, depth, width, height, limit):
+    """Pixel centres covered by many triangles at once: (flat index, depth, triangle)."""
+    low = np.maximum(np.ceil(xy[:, :, 1].min(axis=1) - 0.5 - 1e-9), 0).astype(np.int64)
+    high = np.minimum(np.floor(xy[:, :, 1].max(axis=1) - 0.5 + 1e-9), height - 1).astype(np.int64)
+    a, b, c = xy[:, 0], xy[:, 1], xy[:, 2]
+    area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    rows = np.where(np.abs(area) < 1e-12, 0, np.maximum(high - low + 1, 0))
+    tri = np.repeat(np.arange(len(xy)), rows)
+    if not len(tri):
+        return (np.empty(0, np.int64), np.empty(0), np.empty(0, np.int64))
+    first = np.repeat(np.cumsum(rows) - rows, rows)
+    y = low[tri] + np.arange(len(tri)) - first
+    centre = y + 0.5
+    left, right = np.full(len(tri), np.inf), np.full(len(tri), -np.inf)
+    for p, q in ((a, b), (b, c), (c, a)):
+        y0, y1 = p[tri, 1], q[tri, 1]
+        span = y1 - y0
+        flat = np.abs(span) < 1e-12
+        crosses = (np.minimum(y0, y1) <= centre + 1e-9) & (np.maximum(y0, y1) >= centre - 1e-9)
+        t = np.clip((centre - y0) / np.where(flat, 1, span), 0, 1)
+        x = p[tri, 0] + t * (q[tri, 0] - p[tri, 0])
+        for value in (np.where(flat, p[tri, 0], x), np.where(flat, q[tri, 0], x)):
+            left = np.where(crosses, np.minimum(left, value), left)
+            right = np.where(crosses, np.maximum(right, value), right)
+    x0 = np.maximum(np.ceil(np.where(np.isfinite(left), left, width) - 0.5 - 1e-9), 0)
+    x1 = np.minimum(np.floor(np.where(np.isfinite(right), right, -1) - 0.5 + 1e-9), width - 1)
+    count = np.maximum(x1 - x0 + 1, 0).astype(np.int64)
+    span = np.repeat(np.arange(len(tri)), count)
+    x = x0[span] + np.arange(len(span)) - np.repeat(np.cumsum(count) - count, count)
+    row, tri = y[span], tri[span]
+    # Plane equation; clamping keeps nearly edge-on faces inside their own depth range.
+    dx = ((depth[:, 1] - depth[:, 0]) * (c[:, 1] - a[:, 1])
+          - (depth[:, 2] - depth[:, 0]) * (b[:, 1] - a[:, 1])) / np.where(area == 0, 1, area)
+    dy = ((depth[:, 2] - depth[:, 0]) * (b[:, 0] - a[:, 0])
+          - (depth[:, 1] - depth[:, 0]) * (c[:, 0] - a[:, 0])) / np.where(area == 0, 1, area)
+    z = depth[tri, 0] + dx[tri] * (x + 0.5 - a[tri, 0]) + dy[tri] * (row + 0.5 - a[tri, 1])
+    z = np.clip(z, depth.min(axis=1)[tri], depth.max(axis=1)[tri])
+    index = row * width + x.astype(np.int64)
+    if limit is not None:
+        keep = z <= limit
+        return index[keep], z[keep], tri[keep]
+    return index, z, tri
+
+
+def rasterize(size, xy, depth, limit=None):
+    """Exact per-pixel visibility: (nearest triangle or -1, its depth); larger is nearer.
+
+    Sorting whole faces by average depth fails when their footprints overlap: a face may
+    be in front at one end and behind at the other. ``limit`` clips everything nearer.
+    """
+    width, height = size
+    nearest = np.full(width * height, -1, dtype=np.int64)
+    buffer = np.full(width * height, -np.inf)
+    for start in range(0, len(xy), 20000):
+        part = slice(start, start + 20000)
+        index, z, tri = _fragments(xy[part], depth[part], width, height, limit)
+        order = np.argsort(z, kind="stable")
+        index, z, tri = index[order], z[order], tri[order]
+        better = z > buffer[index]
+        # Ascending depth: the last write to a pixel is its nearest fragment.
+        buffer[index[better]] = z[better]
+        nearest[index[better]] = tri[better] + start
+    return nearest.reshape(height, width), buffer.reshape(height, width)
 
 
 def rasterize_triangles(size, triangles):
-    """Resolve orthographic visibility per pixel, with larger depth in front.
-
-    Sorting whole faces by their average depth fails when their projected
-    footprints overlap: a face may be in front at one end and behind at the
-    other. Barycentric depth interpolation also handles these crossing faces.
-    """
+    """Flat-coloured raster of ``(xy, depth, color)`` triangles."""
+    triangles = list(triangles)
     width, height = size
-    pixels = np.full((height, width, 3), (18, 21, 27), dtype=np.uint8)
-    depth_buffer = np.full((height, width), -np.inf)
-    for xy, depth, color in triangles:
-        low = np.maximum(np.floor(xy.min(axis=0)).astype(int), 0)
-        high = np.minimum(np.ceil(xy.max(axis=0)).astype(int), (width - 1, height - 1))
-        if np.any(low > high):
-            continue
-        (ax, ay), (bx, by), (cx, cy) = xy
-        denominator = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
-        if abs(denominator) < 1e-12:
-            continue
-        y, x = np.ogrid[low[1]:high[1] + 1, low[0]:high[0] + 1]
-        x, y = x + 0.5, y + 0.5
-        a = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / denominator
-        b = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / denominator
-        c = 1 - a - b
-        z = a * depth[0] + b * depth[1] + c * depth[2]
-        region = np.s_[low[1]:high[1] + 1, low[0]:high[0] + 1]
-        visible = (a >= -1e-9) & (b >= -1e-9) & (c >= -1e-9) & (z > depth_buffer[region])
-        depth_buffer[region][visible] = z[visible]
-        pixels[region][visible] = color
+    pixels = np.full((height, width, 3), BACKGROUND, dtype=np.uint8)
+    if triangles:
+        nearest, _ = rasterize(size, np.array([t[0] for t in triangles], dtype=float),
+                               np.array([t[1] for t in triangles], dtype=float))
+        colors = np.array([t[2] for t in triangles], dtype=np.uint8)
+        pixels[nearest >= 0] = colors[nearest[nearest >= 0]]
     return pixels
 
 
 def project_vertices(vertices, view):
     """Orthographic coordinates; front is XY, viewed from +Z toward the board.
 
-    The third coordinate is painter depth: larger values render in front. In a
+    The third coordinate is depth toward the viewer: larger values render in front. In a
     true front view, changing Z alone must never move a point on the image.
     """
     if view == "front":
@@ -70,234 +150,244 @@ def project_vertices(vertices, view):
     )
 
 
+class _Scene:
+    """World triangles of an assembly with per-face role, instance and normal."""
+
+    def __init__(self, assembly, instances, offsets=None):
+        faces, normals, owner, roles = [], [], [], []
+        for number, i in enumerate(instances):
+            mesh = mesh_for(assembly.definition_for(i))
+            pose = np.asarray(i.transform, dtype=float)
+            vertices = mesh.vertices @ pose[:3, :3].T + pose[:3, 3]
+            if offsets:
+                vertices = vertices + np.asarray(offsets[i.instance_id]) * EXPLODE_MM
+            corners = vertices[mesh.faces]
+            normal = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+            faces.append(corners)
+            normals.append(normal / np.maximum(np.linalg.norm(normal, axis=1), 1e-12)[:, None])
+            owner.append(np.full(len(corners), number))
+            roles.append(np.tile(COLORS.get(i.role, COLORS["part"]), (len(corners), 1)))
+        self.faces = np.concatenate(faces)
+        self.normals = np.concatenate(normals)
+        self.owner = np.concatenate(owner)
+        self.colors = np.concatenate(roles).astype(float)
+        self.shadows = {}
+
+    def shadow_map(self, light):
+        if tuple(light) not in self.shadows:
+            right = np.cross((0, 1, 0), light)
+            right /= np.linalg.norm(right)
+            basis = np.stack((right, np.cross(light, right), light))
+            points = self.faces @ basis.T
+            low = points[..., :2].min(axis=(0, 1))
+            scale = (SHADOW_PIXELS - 4) / max(np.ptp(points[..., :2], axis=(0, 1)).max(), 1e-9)
+            _, buffer = rasterize((SHADOW_PIXELS, SHADOW_PIXELS),
+                                  (points[..., :2] - low) * scale + 2, points[..., 2])
+            self.shadows[tuple(light)] = basis, low, scale, buffer
+        return self.shadows[tuple(light)]
+
+    def lit(self, world, normals, light):
+        """Fraction of light reaching each point, softened over a 3 x 3 texel tent."""
+        basis, low, scale, buffer = self.shadow_map(light)
+        # Leave the surface along its normal so a face never shadows itself.
+        points = (world + normals * 1.2) @ basis.T
+        texel = np.floor((points[:, :2] - low) * scale + 2).astype(int)
+        total = np.zeros(len(points))
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                x = np.clip(texel[:, 0] + ox, 0, SHADOW_PIXELS - 1)
+                y = np.clip(texel[:, 1] + oy, 0, SHADOW_PIXELS - 1)
+                total += points[:, 2] + 1.5 / scale + 0.4 >= buffer[y, x]
+        return total / 9
+
+
+def _render(scene, project, frame=None, clip=None, section_colors=None):
+    """Shaded, shadowed and outlined RGB image. ``project`` is a linear world-to-view map.
+
+    ``clip`` removes everything nearer than that view depth; closed solids that are cut
+    open there show their back faces, which are painted as solid section material.
+    """
+    basis = project(np.eye(3))  # Rows: view coordinates of each world axis.
+    view = scene.faces @ basis
+    points = view[..., :2] if frame is None else frame
+    low, high = points.reshape(-1, 2).min(axis=0), points.reshape(-1, 2).max(axis=0)
+    extent, centre = np.maximum(high - low, 1), (low + high) / 2
+    scale = min(980 / extent[0], 710 / extent[1])
+    ss = SUPERSAMPLE
+    size = (SIZE[0] * ss, SIZE[1] * ss)
+    pixels = ((view[..., :2] - centre) * scale * (1, -1) + (550, 465)) * ss
+    nearest, depth = rasterize(size, pixels, view[..., 2], clip)
+    image = np.empty((size[1], size[0], 3))
+    image[:] = BACKGROUND
+    hit = nearest >= 0
+    tri = nearest[hit]
+    rows, columns = np.nonzero(hit)
+    flat = np.column_stack((((columns + 0.5) / ss - 550) / scale + centre[0],
+                            -((rows + 0.5) / ss - 465) / scale + centre[1], depth[hit]))
+    toward = basis[:, 2]
+    normals = scene.normals[tri]
+    facing = normals @ toward
+    cut = np.zeros(len(tri), dtype=bool)
+    if clip is not None:
+        cut = facing < -1e-6
+    normals = np.where(facing[:, None] < 0, -normals, normals)
+    colors = scene.colors[tri]
+    if clip is None:
+        source = LOW_LIGHT if toward[1] < -0.1 else LIGHT
+        light = (np.clip(normals @ source, 0, 1)
+                 * scene.lit(flat @ np.linalg.inv(basis), normals, source))
+        shade = 0.42 + 0.62 * light + 0.06 * np.clip(normals @ toward, 0, 1)
+    else:
+        shade = np.where(cut, 1.0, 0.36)
+        if section_colors is not None:
+            colors = np.where(cut[:, None], section_colors[tri], colors)
+    image[hit] = np.clip(colors * shade[:, None], 0, 255)
+    # Dark outlines wherever the visible part, or its face class, changes.
+    face = np.abs(scene.normals[:, 2]) > 0.5
+    key = np.full(nearest.shape, -1, dtype=np.int64)
+    key[hit] = scene.owner[tri] * 4 + np.where(cut, 2, face[tri])
+    near = np.where(hit, depth, -1e9)
+    for axis in (0, 1):
+        here = (slice(None, -1), slice(None)) if axis == 0 else (slice(None), slice(None, -1))
+        there = (slice(1, None), slice(None)) if axis == 0 else (slice(None), slice(1, None))
+        edge = key[here] != key[there]
+        # Draw on the nearer side so a contour belongs to the part in front.
+        first = near[here] >= near[there]
+        for part, side in ((here, edge & first), (there, edge & ~first)):
+            target = image[part]
+            target[side] *= 0.45
+    small = image.reshape(SIZE[1], ss, SIZE[0], ss, 3).mean(axis=(1, 3))
+    return Image.fromarray(np.rint(small).astype(np.uint8)), scale
+
+
+def _annotate(image, label, note, scale=None):
+    draw = ImageDraw.Draw(image)
+    draw.text((36, 24), "PARAMETRIC DECO / " + label, font=ImageFont.load_default(size=22),
+              fill="#ece1cd", stroke_width=4, stroke_fill=BACKGROUND)
+    draw.text((36, 852), note, font=ImageFont.load_default(size=16), fill="#a7acb5",
+              stroke_width=4, stroke_fill=BACKGROUND)
+    if scale:
+        length = 100 * scale
+        draw.line((1064 - length, 858, 1064, 858), fill="#ece1cd", width=2)
+        for x in (1064 - length, 1064):
+            draw.line((x, 852, x, 864), fill="#ece1cd", width=2)
+        draw.text((1064 - length / 2, 848), "100 mm", font=ImageFont.load_default(size=16),
+                  fill="#ece1cd", anchor="ms")
+
+
+NOTES = {
+    "front": "Seen from the projector. Light from the upper left; longer shadows mean higher layers.",
+    "three-quarter": "Nominal geometry with every M6 clamp, tube and washer at real size.",
+    "oblique": "Nominal geometry with every M6 clamp, tube and washer at real size.",
+    "side": "Seen from below the artwork, wall at the bottom.",
+    "exploded": "Layers separate in stacking order; bolts stay in the board as reference axes.",
+}
+
+
 def render_views(assembly, out_dir, views=None):
     from ..lighting import preview_assembly
 
     assembly = preview_assembly(assembly)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    cached = {(d.definition_id, d.revision): mesh_for(d) for d in assembly.definitions}
-    colors = {
-        "led-strip": (240, 210, 60),
-        "led-tie": (210, 213, 216),
-        "led-cable": (70, 80, 90),
-        "led-tray": (80, 145, 160),
-        "led-pad": (70, 120, 145),
-        "led-jaw": (80, 145, 160),
-        "led-input": (80, 145, 160),
-        "rib": (218, 172, 112),
-        "spine": (161, 111, 62),
-        "closure": (189, 144, 88),
-        "armour": (201, 157, 102),
-        "cap": (201, 157, 102),
-        "register": (151, 108, 64),
-        "blade": (219, 176, 113),
-        "retainer": (151, 108, 64),
-        "spacer": (163, 116, 70),
-        "part": (200, 150, 95),
-        "mounting-hardware": (125, 160, 180),
-        "backplate": (64, 55, 45),
-    }
-    font = ImageFont.load_default(size=22)
-    modules = sorted({i.module_id for i in assembly.instances
-                      if i.role != "backplate" and not i.role.startswith("led-")})
-    creature = bool(
-        assembly.composition and assembly.composition.get("family") == "creature-organism-v3"
-    )
-    flow = bool(
-        assembly.composition
-        and assembly.composition.get("family") in ("flow-organism-v1", "laminar-organism-v2")
-    )
-    section_module = "head" if creature else modules[0] if modules else None
-    grid_flow = flow and bool((assembly.composition or {}).get("end_supports"))
     if views is None:
         views = ("front", "three-quarter", "oblique", "side", "exploded", "joint-section")
+    placed = _Scene(assembly, assembly.instances) if assembly.instances else None
     for view in views:
-        pieces = []
-        for i in assembly.instances:
-            if view == "joint-section" and i.module_id != section_module and not (grid_flow and i.role == "backplate"):
-                continue
-            if view == "joint-section" and i.role == "backplate" and not grid_flow:
-                continue
-            mesh = cached[i.definition_id, i.revision]
-            t = np.array(i.transform)
-            vertices = mesh.vertices @ t[:3, :3].T + t[:3, 3]
-            if view == "exploded":
-                vertices = vertices + np.array(
-                    (
-                        0,
-                        0,
-                        160
-                        if i.role in ("closure", "cap", "blade", "retainer")
-                        else 70
-                        if i.role in ("rib", "armour")
-                        else 0,
-                    )
-                )
-            projected = project_vertices(vertices, view)
-            pieces.append((i, mesh, projected, vertices))
-        if not pieces:
-            image = Image.new("RGB", (1100, 900), (18, 21, 27))
-            ImageDraw.Draw(image).text((36, 36), "No surfaces for " + view, font=font, fill="white")
+        if placed is None:
+            image = Image.new("RGB", SIZE, BACKGROUND)
+            _annotate(image, view.upper(), "No surfaces for " + view)
             image.save(out / f"{view}.png")
             continue
-        all_points = np.concatenate([p[2] for p in pieces])
-        minimum, maximum = all_points[:, :2].min(axis=0), all_points[:, :2].max(axis=0)
-        extent = np.maximum(maximum - minimum, 1)
-        scale = min(980 / extent[0], 710 / extent[1])
-        center = (minimum + maximum) / 2
-        image = Image.new("RGB", (1100, 900), (18, 21, 27))
-        draw = ImageDraw.Draw(image)
-        triangles = []
-        for instance, mesh, projected, vertices in pieces:
-            for face in mesh.faces:
-                xy = (projected[face, :2] - center) * scale * np.array((1, -1)) + np.array(
-                    (550, 465)
-                )
-                normal = np.cross(
-                    vertices[face[1]] - vertices[face[0]], vertices[face[2]] - vertices[face[0]]
-                )
-                shade = 0.55 + 0.45 * abs(np.dot(normal, (0.3, 0.4, 0.85))) / (
-                    np.linalg.norm(normal) or 1
-                )
-                color = tuple(int(c * shade) for c in colors.get(instance.role, colors["part"]))
-                triangles.append((projected[face, 2], xy, color, False))
-            if view == "front":
-                part = assembly.definition_for(instance)
-                pose = np.array(instance.transform)
-                if abs(pose[2, 2] - 1) < 1e-9:
-                    for ring in (part.outer, *part.holes):
-                        world = np.array([(*p, part.thickness_mm, 1) for p in ring]) @ pose.T
-                        projected_ring = project_vertices(world[:, :3], view)
-                        pixels = (projected_ring[:, :2] - center) * scale * np.array(
-                            (1, -1)
-                        ) + np.array((550, 465))
-                        for j in range(len(ring)):
-                            segment = pixels[[j, (j + 1) % len(ring)]]
-                            triangles.append(
-                                (projected_ring[j, 2:3] + 1e-6, segment, (91, 65, 39), True)
-                            )
         if view == "joint-section":
-            import trimesh
-
-            spine = next((p for p in pieces if p[0].role == "spine"), pieces[0])
-            cut_y = float(np.mean(spine[3][:, 1]))
-            if grid_flow:
-                station = next(s for s in assembly.composition["end_supports"]["stations"]
-                               if s["module_id"] == section_module)
-                cut_y = station["xy"][1]
-            elif creature or flow:
-                web = next(p for p in pieces if p[0].role == "register")
-                cut_y = web[0].transform[1][3] - assembly.definition_for(web[0]).thickness_mm / 2
-            elif (assembly.composition or {}).get("family") == "radial-weave-v1":
-                rib = next(p for p in pieces if p[0].role == "rib" and p[0].station_id == "s4")
-                pose = np.asarray(rib[0].transform)
-                cut_y = float(
-                    (pose @ np.array((0, 0, assembly.definition_for(rib[0]).thickness_mm / 2, 1)))[
-                        1
-                    ]
-                )
-            for instance, mesh, projected, vertices in pieces:
-                world_mesh = trimesh.Trimesh(vertices=vertices, faces=mesh.faces, process=False)
-                segments = trimesh.intersections.mesh_plane(world_mesh, [0, 1, 0], [0, cut_y, 0])
-                color = colors.get(instance.role, colors["part"])
-                for segment in segments:
-                    xy = (segment[:, [0, 2]] - center) * scale * np.array((1, -1)) + np.array(
-                        (550, 465)
-                    )
-                    draw.line([tuple(p) for p in xy], fill=color, width=3)
-        elif view == "front":
-            for _, xy, color, edge in sorted(triangles, key=lambda item: item[0].mean()):
-                if edge:
-                    draw.line([tuple(p) for p in xy], fill=color, width=1)
-                else:
-                    draw.polygon([tuple(p) for p in xy], fill=color)
+            image = _joint_section(assembly)
         else:
-            image = Image.fromarray(rasterize_triangles(
-                image.size, ((xy, depth, color) for depth, xy, color, _ in triangles)
-            ))
-            draw = ImageDraw.Draw(image)
-        label = "FRONT (XY / +Z TOWARD VIEWER)" if view == "front" else view.upper()
-        draw.text((36, 26), "PARAMETRIC DECO / " + label, font=font, fill="#ece1cd")
-        draw.text((36, 60), "Identified nominal geometry", font=font, fill="#a7acb5")
-        draw.text(
-            (36, 850),
-            "mm · end-clamp tubes/bolts shown; original root hardware remains simplified",
-            fill="#a7acb5",
-        )
-        if view == "joint-section":
-            draw.text(
-                (36, 810),
-                (
-                    "XZ section through head roots: plate/spacer compression and captured alignment webs"
-                    if creature
-                    else "Actual XZ section through grid bolt, tube, plate and universal board"
-                    if grid_flow
-                    else "Actual XZ section through trestle-supported lobe"
-                    if flow
-                    else "Actual XZ mesh section through central radial rib: spine notches and capture tongue"
-                    if (assembly.composition or {}).get("family") == "radial-weave-v1"
-                    else "Actual XZ mesh section through one spine: common slot datum and closure contact"
-                ),
-                fill="#edbd74",
-            )
+            scene = (_Scene(assembly, assembly.instances, explode_offsets(assembly))
+                     if view == "exploded" else placed)
+            image, scale = _render(scene, lambda v, view=view: project_vertices(v, view))
+            label = "FRONT (XY / +Z TOWARD VIEWER)" if view == "front" else view.upper()
+            _annotate(image, label, NOTES[view], scale if view in ("front", "side") else None)
         image.save(out / f"{view}.png")
+    if "joint-section" in views and any(
+            m.get("blade_joints") for m in (assembly.composition or {}).get("modules", ())):
+        render_blade_section(assembly, out)
 
-    if creature and "joint-section" in views:
-        render_blade_section(assembly, cached, out)
+
+def _section(assembly, instances, project, depth, frame_ids=None, pad=1.0):
+    """Cut solids at one view depth and look at the cut from the viewer's side."""
+    scene = _Scene(assembly, instances)
+    colors = np.concatenate([
+        np.tile(SECTION.get(i.role, SECTION["part"]),
+                (len(mesh_for(assembly.definition_for(i)).faces), 1)) for i in instances])
+    frame = None
+    if frame_ids is not None:
+        chosen = np.isin(scene.owner, [n for n, i in enumerate(instances)
+                                       if i.instance_id in frame_ids])
+        points = (scene.faces[chosen] @ project(np.eye(3)))[..., :2].reshape(-1, 2)
+        low, high = points.min(axis=0), points.max(axis=0)
+        frame = np.array((low - (high - low) * (pad - 1) / 2, high + (high - low) * (pad - 1) / 2))
+    return _render(scene, project, frame, depth, colors)
 
 
-def render_blade_section(assembly, cached, out):
-    """Actual local XZ mesh section through one fin/tab/key and supporting plates."""
-    import trimesh
+def _joint_section(assembly):
+    """XZ cut through a real clamp axis, or through a rib-study spine / radial rib."""
+    composition = assembly.composition or {}
+    family = composition.get("family")
+    creature = family == "creature-organism-v3"
+    stations = (composition.get("end_supports") or {}).get("stations", [])
+    wooden = [i for i in assembly.instances if i.role not in ("backplate", "mounting-hardware")
+              and not i.role.startswith("led-")] or list(assembly.instances)
+    modules = sorted({i.module_id for i in wooden})
+    module = "head" if creature else modules[0]
+    own = [i for i in wooden if i.module_id == module]
+    note = "Cut through one clamp: bolt, tubes, clamped plates and board."
+    upright = next((i for i in own if i.role == "spine" and abs(i.transform[2][2]) < 0.5), None)
+    if upright is not None:
+        note = "Cut through one spine: rib notches at the common datum and closure contact."
+    elif family == "radial-weave-v1":
+        upright = next(i for i in own if i.role == "rib" and i.station_id == "s4")
+        note = "Cut through the central radial rib: spine notches and capture tongue."
+    if upright is not None:
+        # Look square onto the real joint plane, whatever the module's rotation.
+        pose = np.asarray(upright.transform)
+        basis = np.stack((pose[:3, 0], pose[:3, 1], pose[:3, 2]), axis=1)
+        middle = pose[:3, 3] + basis[:, 2] * assembly.definition_for(upright).thickness_mm / 2
+    else:
+        basis = project_vertices(np.eye(3), "joint-section")
+        middle = np.array((0, next((s["xy"][1] for s in stations if s["module_id"] == module),
+                                   instance_bounds(assembly.definition_for(own[0]),
+                                                   own[0].transform)[:, 1].mean()), 0))
+    related = {module, "backing", *(m for s in stations if s["module_id"] == module
+                                     for m in s.get("shared_modules", ()))}
+    shown = [i for i in assembly.instances if i.module_id in related]
+    # Frame the module, not the metre-wide board it stands on.
+    image, scale = _section(assembly, shown, lambda v: v @ basis,
+                            float(middle @ basis[:, 2]) + 1e-4, {i.instance_id for i in own}, pad=1.12)
+    _annotate(image, "JOINT SECTION", note, scale if 100 * scale < 500 else None)
+    return image
 
+
+def render_blade_section(assembly, out):
+    """Local section through one fin, its cap slot and the wedge that draws it tight."""
     module = next(m for m in assembly.composition["modules"] if m.get("blade_joints"))
     joint = module["blade_joints"][0]
     by_id = {i.instance_id: i for i in assembly.instances}
-    blade = by_id[joint["blade_id"]]
-    pose = np.array(blade.transform)
-    plane_origin = pose[:3, 3] + pose[:3, 2] * assembly.definition_for(blade).thickness_mm / 2
-    plane_normal, transverse = pose[:3, 2], pose[:3, 0]
-    zcap = module["cap_z_mm"]
-    colors = {
-        joint["blade_id"]: "#dbb071",
-        joint["retainer_id"]: "#91704c",
-        module["cap_id"]: "#c99d66",
-        module["plate_ids"][-2]: "#75573b",
-    }
-    image = Image.new("RGB", (1100, 900), (18, 21, 27))
-    draw = ImageDraw.Draw(image)
-    font = ImageFont.load_default(size=22)
-    draw.text((36, 26), "ACTUAL CAD / TRANSVERSE RIB RETAINER SECTION", font=font, fill="white")
-    draw.text(
-        (36, 64), "Fin midplane; cap, lower plate and transverse key; mm", font=font, fill="#b0b0b0"
-    )
-    for identifier, color in colors.items():
-        inst = by_id[identifier]
-        mesh = cached[inst.definition_id, inst.revision]
-        transform = np.array(inst.transform)
-        vertices = mesh.vertices @ transform[:3, :3].T + transform[:3, 3]
-        world = trimesh.Trimesh(vertices=vertices, faces=mesh.faces, process=False)
-        sections = trimesh.intersections.mesh_plane(world, plane_normal, plane_origin)
-        for segment in sections:
-            local_x = (segment - plane_origin) @ transverse
-            local_z = segment[:, 2] - zcap
-            xy = np.column_stack((550 + local_x * 9, 530 - local_z * 9))
-            draw.line([tuple(point) for point in xy], fill=color, width=4)
-    draw.text(
-        (36, 760),
-        "Rib shoulder bears on cap; key passes through tab below cap.",
-        font=font,
-        fill="#edbd74",
-    )
-    draw.text(
-        (36, 800),
-        "Remove cap/rib subassembly to access keys. Keys need handling restraint.",
-        fill="#b0b0b0",
-    )
-    draw.text(
-        (36, 835),
-        "Not a bolt section.",
-        fill="#b0b0b0",
-    )
+    pose = np.asarray(by_id[joint["blade_id"]].transform)
+    names = [joint["blade_id"], joint["retainer_id"], module["cap_id"], module["plate_ids"][-2]]
+    shown = [by_id[name] for name in names]
+    # Look along the rib width at a plane through its middle: the wedge taper is visible.
+    right, up, toward = -pose[:3, 2], pose[:3, 1], pose[:3, 0]
+    basis = np.stack((right, up, toward), axis=1)
+    depth = float(pose[:3, 3] @ toward)
+    cap = module["cap_z_mm"]
+    x = float((pose[:3, 3] + pose[:3, 2] * assembly.definition_for(shown[0]).thickness_mm / 2) @ right)
+    scene = _Scene(assembly, shown)
+    colors = np.concatenate([
+        np.tile(SECTION.get(i.role, SECTION["part"]),
+                (len(mesh_for(assembly.definition_for(i)).faces), 1)) for i in shown])
+    frame = np.array(((x - 34, cap - 26), (x + 34, cap + 24)))
+    image, _ = _render(scene, lambda v: v @ basis, frame, depth, colors)
+    note = ("Tapered wedge bears on the cap underside and pulls the rib shoulder down."
+            if joint.get("seat") else "Horizontal key passes through the rib tab below the cap.")
+    _annotate(image, "RIB AND WEDGE SECTION", note)
     image.save(out / "rib-joint.png")

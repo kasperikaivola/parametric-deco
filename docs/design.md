@@ -65,11 +65,11 @@ once by laser software. Grade and finish are optional; no white paint is require
 
 | Setting | Meaning and style boundary |
 | --- | --- |
-| `envelope` | Every polygon board fits requested XY. Laminar sculpture fits XY with 2 mm boundary allowance and generates actual relief for depth; XY 800–1400, aspect ratio 0.7–1.4, depth 120–240. Other sculpture geometry retains explicit dimensions: creature scale/reach controls, radial millimetre radii, rib-study recipe. The envelope contains those parts rather than rescaling them; too small fails. |
+| `envelope` | The polygon board fills the requested width and height; a rectangle stretches the regular outline. Bilateral and free (`none`) laminar layouts stretch with it, rotational symmetry stays round inside the shorter side and says so. Laminar sculpture fits XY with 2 mm boundary allowance and generates actual relief for depth; XY 800–1400, aspect ratio 0.7–1.4, depth 120–240. Other sculpture geometry retains explicit dimensions: creature scale/reach controls, radial millimetre radii, rib-study recipe. The envelope contains those parts rather than rescaling them; too small fails. |
 | `material` | Nominal/measured thickness, measurement status (`assumed_unmeasured` or `measured`), fit clearance and optional grade/finish. Measured stock must remain within 1 mm of nominal. |
 | `grid` | Pitch X 50, row pitch 25√3 ≈43.301270, alternate row offset 25, origins 0, bore diameter 6.5 and edge margin 15 by default. Every style locates its deco mounting bores directly on this same predefined grid, including laminar. |
 | `backplate` | Identical physical polygon and full bore pattern for every style at matching stock size/settings; sides 8 and rotation 22.5° by default. No family-specific apertures, seats or extra drilling. |
-| `mounting` | Rear clearance 10 (≥5.5: rear M6 head + washer), hardware outward allowance 12 (≥7: washer, locking nut, thread), washer radius 9 (9–15, DIN 9021 M6); root half-span 25√3 (40–55) controls rib-study wings. Grid bores must be 6.2–7 mm for the M6 clamps. Other styles derive root spacing. `bolt_edge_offset_mm` is null by default and keeps the present grid-hole choice. A number places the bolt centre that far from the piece edge: positive outside, negative inside, within −60 to 60 mm. The bore stays on the common grid and uses the nearest legal hole. End-clamp tubes/bolts/washers/head/nut geometry is modeled; original root/clip hardware remains simplified. Every build also plans the wall hanging (`wall-mount.json`, see [mounting](implementation/mounting.md)). |
+| `mounting` | Rear clearance 10 (≥5.6: M6 head 4 + washer 1.6), hardware outward allowance 12 (≥8.6: washer 1.6, nyloc nut 6, one visible thread), washer radius 9 (9–15, DIN 9021 M6); root half-span 25√3 (40–55) controls rib-study wings. Grid bores must be 6.2–7 mm for the M6 clamps. Other styles derive root spacing. `bolt_edge_offset_mm` is null by default and keeps the present grid-hole choice. A number places the bolt centre that far from the piece edge: positive outside, negative inside, within −60 to 60 mm. The bore stays on the common grid and uses the nearest legal hole. Every clamp, including root bolts, is modeled with DIN dimensions and a buyable bolt length; rib clips are clearance envelopes. Every build also plans the wall hanging (`wall-mount.json`, see [mounting](implementation/mounting.md)). |
 | `cutting_bed` | Optional width/height and spacing (default 5). Conservative rectangular shelf placement; oversized parts fail rather than shrink. Null gives individual cuts. |
 
 ## Laminar parameters
@@ -103,10 +103,12 @@ Artwork is drawn in normalized units and fitted to the envelope, but the 10 mm
 neck and 7 mm ligament minimums are physical. Where a lamina would fall below them
 (strong curvature, low swelling, small envelopes or dense bilateral rows), that
 lamina's details adapt in steps: the open cleft shortens, septa thicken to 12 mm
-and finally channels are reduced. Silhouette, layout and layer heights never
-change, rotated/mirrored copies adapt together, and every adaptation is listed in
+and finally channels are reduced. Silhouettes never change, rotated/mirrored copies adapt together, and every adaptation is listed in
 the build warnings. Compact C3 motifs whose rotated copies would collide at a
-shared layer height are moved radially until they clear. Subdivision accumulates material
+shared layer height are moved radially until they clear. In a shallow relief, crossing
+plates that would touch move to the nearest free height. Free layouts shrink slightly
+when a tip would otherwise hang past a cut corner of the board. Layers sit a whole
+number of millimetres above the board, so tubes can be cut to size. Subdivision accumulates material
 without changing the primary paths/layout; channels intentionally remove material.
 Low uses 7 plywood pieces including the common board; medium/high use 13. Metal end-clamp hardware is counted separately. Complexity describes anatomical detail,
 not assembly effort. Whorl/bilateral and anatomy phase give different focal layouts.
@@ -129,14 +131,14 @@ All fields are inside `parameters`.
 | `scale` |1.0|0.9–1.0| XY profile AND transverse rib-height scale; roots/stock/joinery retain physical sizes |
 | `curl` |1.0|0.8–1.2| Terminal fold position |
 | `posture` |`rest`|`rest`, `raised_crown`| Placement of an unchanged manufactured inventory |
-| `hollow` | false | true or false | Nest each module's layers into its rear silhouette and clamp them at the existing heights with separate bolt lengths |
+| `hollow` | false | true or false | Cut away plywood hidden behind the next layer; same look, heights and clamps with about 15–20 % less material and weight |
 
 `hollow` false is the solid stack, and the manufacturing request omits the field.
-`hollow` true keeps the cap, ribs and front terraces, and cuts every lower shell
-from the margin of that module's rear plate. End-clamp tubes set the height.
-A combination that cannot seat those bolts fails instead of dropping a layer.
+`hollow` true keeps the cap, every visible terrace and a 16 mm rim under the plate
+above, around each bore, slot and cavity. Only the core that no viewer can see is
+removed, so silhouettes, layer heights and clamp positions match the solid stack.
 
-Rib slots and retaining keys are physical (keys are 30 mm along the limb), so short
+Rib slots and wedges are physical (wedges are 30 mm along the limb), so short
 limbs limit `ribs_per_limb`: six limbs (with the short feelers) fit at most five
 ribs at default reach. Validation reports the largest count that fits. When
 crowded limbs or large cavities would push the head's compression columns through
@@ -151,9 +153,9 @@ can fail slot ligaments or collisions. There is no artificial "laminar-only"
 artistic restriction on this style.
 
 This style has substantial assembly effort: default 179 plywood pieces, 98 spacer
-rings and 24 rib retaining keys/clips. Each cap/rib/key subassembly is serviced
-upside down in a padded cradle. A headed key crosses a tab window; a positive
-split pin/clip stop is REQUIRED against reverse withdrawal. It is retained for its distinctive
+rings and 24 rib wedges. Each cap/rib/wedge subassembly is serviced upside down in a
+padded cradle. A 1:10 tapered wedge below the cap pulls each rib shoulder tight onto
+it; a split pin or cable tie keeps the wedge from falling out. It is retained for its distinctive
 layered relief, not presented as the simplest build.
 
 ## Radial-weave parameters

@@ -52,6 +52,14 @@ Primary references read 2026-10-27:
 9. Load the compiled source in Arena, record exact versions/licensing and
    repeat zero-speed/zero-width, direction, mask, phase and relocation tests.
 
+## Quick route: one slice for the whole artwork
+
+Set `projection.projector_mm` to the measured lens position and export. Use the images
+in `projection/projector/` instead of the atlas images in the steps above, show
+`calibration.png`, and corner-pin a single slice until its contours meet the board
+outline. Depth is already compensated, see [projector view](visual-data.md#projector-view).
+Use the per-face route below for corrections on single faces.
+
 ## Mapping one actual face, then one module
 
 1. Begin with a large visible rib front face, not every cut-hole wall.

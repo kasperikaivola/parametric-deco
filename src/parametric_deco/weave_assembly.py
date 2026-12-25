@@ -231,7 +231,8 @@ def assemble_weave(config, inventory=None):
                     Connection(name, spine, part.interfaces[0].family, f"s{station}")
                 )
             connections.append(Connection(name, module["closure_id"], "radial-capture-v1", "rail"))
-            path.append(name)
+        # Fins, spines and rail of one module share its arc of the ring.
+        path.extend(((*module["rib_ids"], *module["spine_ids"], module["closure_id"]),))
     mounts = []
     hardware = []
     for module, _, x, y in layout["mounting_grid"]:
@@ -261,7 +262,8 @@ def assemble_weave(config, inventory=None):
         tuple(connections),
         tuple(mounts),
         tuple(
-            (name, index / len(path), (index + 1) / len(path)) for index, name in enumerate(path)
+            (name, index / len(path), (index + 1) / len(path))
+            for index, names in enumerate(path) for name in names
         ),
         (env.width_mm, env.height_mm, env.depth_mm),
         tuple(hardware),

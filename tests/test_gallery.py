@@ -41,7 +41,7 @@ def test_radial_gets_shared_three_quarter_view(tmp_path):
     assert {p.name for p in tmp_path.iterdir()} == {'front.png', 'three-quarter.png'}
 
 
-def test_front_raster_has_unskewed_board_and_foreground_independent_of_z(tmp_path):
+def test_front_raster_has_unskewed_board_and_only_shadows_show_height(tmp_path):
     from dataclasses import replace
     from PIL import Image
     from shapely.geometry import box
@@ -65,7 +65,10 @@ def test_front_raster_has_unskewed_board_and_foreground_independent_of_z(tmp_pat
     render_views(replace(a, instances=(raised(130), a.instances[1])), tmp_path / 'far',
                  views=('front', 'three-quarter'))
     front = np.array(Image.open(tmp_path / 'near/front.png'))
-    assert np.array_equal(front, np.array(Image.open(tmp_path / 'far/front.png')))
+    far = np.array(Image.open(tmp_path / 'far/front.png'))
+    # The cap keeps its place and look at any height; only its cast shadow moves.
+    assert np.array_equal(front[370:464, 650:744], far[370:464, 650:744])
+    assert not np.array_equal(front, far)
     assert not np.array_equal(np.array(Image.open(tmp_path / 'near/three-quarter.png')),
                               np.array(Image.open(tmp_path / 'far/three-quarter.png')))
     # 200 x 100 board fills 980 x 490 pixels, with straight parallel screen edges.

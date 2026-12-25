@@ -279,7 +279,7 @@ def create_window():
             projection_layout = QFormLayout(projection_panel)
             self.projection_controls = {}
             from dataclasses import asdict
-            from .visuals.settings import Projection, EFFECTS, COORDINATES, RANGES
+            from .visuals.settings import Projection, EFFECTS, COORDINATES, INTEGERS, RANGES
             for name, value in asdict(Projection()).items():
                 options = {'effect': EFFECTS, 'coordinate': COORDINATES,
                            'surfaces': ('broad', 'exterior', 'all')}.get(name)
@@ -293,12 +293,12 @@ def create_window():
                         lambda v, key=name: self.set_projection_value(key, v))
                 elif name in RANGES:
                     control = QDoubleSpinBox()
-                    control.setDecimals(0 if name.startswith('atlas_') else 3)
+                    control.setDecimals(0 if name in INTEGERS else 3)
                     control.setRange(*RANGES[name])
-                    control.setSingleStep(128 if name.startswith('atlas_') else 0.01)
+                    control.setSingleStep(128 if name in INTEGERS else 0.01)
                     control.setKeyboardTracking(False)
                     control.valueChanged.connect(lambda v, key=name: self.set_projection_value(
-                        key, int(v) if key.startswith('atlas_') else v))
+                        key, int(v) if key in INTEGERS else v))
                 else:
                     control = QLineEdit()
                     control.editingFinished.connect(lambda key=name, widget=control:
