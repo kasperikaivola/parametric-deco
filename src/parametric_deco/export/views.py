@@ -44,43 +44,55 @@ SECTION = {role: tuple(min(255, int(c * 1.12)) for c in color) for role, color i
 
 
 def _fragments(xy, depth, width, height, limit):
-    """Pixel centres covered by many triangles at once: (flat index, depth, triangle)."""
-    low = np.maximum(np.ceil(xy[:, :, 1].min(axis=1) - 0.5 - 1e-9), 0).astype(np.int64)
-    high = np.minimum(np.floor(xy[:, :, 1].max(axis=1) - 0.5 + 1e-9), height - 1).astype(np.int64)
-    a, b, c = xy[:, 0], xy[:, 1], xy[:, 2]
-    area = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    """Pixel centres covered by many triangles at once: (flat index, depth, triangle).
+
+    Fragments come in triangle order. Each row runs between the long edge, from lowest to
+    highest corner, and whichever short edge is at that height.
+    """
+    order = np.argsort(xy[:, :, 1], axis=1, kind="stable")
+    each = np.arange(len(xy))
+    (x0, y0), (x1, y1), (x2, y2) = (xy[each, order[:, k]].T for k in range(3))
+    area = (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)
+    low = np.maximum(np.ceil(y0 - 0.5 - 1e-9), 0).astype(np.int64)
+    high = np.minimum(np.floor(y2 - 0.5 + 1e-9), height - 1).astype(np.int64)
     rows = np.where(np.abs(area) < 1e-12, 0, np.maximum(high - low + 1, 0))
-    tri = np.repeat(np.arange(len(xy)), rows)
+    tri = np.repeat(each, rows)
+    empty = np.empty(0, np.int64), np.empty(0), np.empty(0, np.int64)
     if not len(tri):
-        return (np.empty(0, np.int64), np.empty(0), np.empty(0, np.int64))
-    first = np.repeat(np.cumsum(rows) - rows, rows)
-    y = low[tri] + np.arange(len(tri)) - first
-    centre = y + 0.5
-    left, right = np.full(len(tri), np.inf), np.full(len(tri), -np.inf)
-    for p, q in ((a, b), (b, c), (c, a)):
-        y0, y1 = p[tri, 1], q[tri, 1]
-        span = y1 - y0
-        flat = np.abs(span) < 1e-12
-        crosses = (np.minimum(y0, y1) <= centre + 1e-9) & (np.maximum(y0, y1) >= centre - 1e-9)
-        t = np.clip((centre - y0) / np.where(flat, 1, span), 0, 1)
-        x = p[tri, 0] + t * (q[tri, 0] - p[tri, 0])
-        for value in (np.where(flat, p[tri, 0], x), np.where(flat, q[tri, 0], x)):
-            left = np.where(crosses, np.minimum(left, value), left)
-            right = np.where(crosses, np.maximum(right, value), right)
-    x0 = np.maximum(np.ceil(np.where(np.isfinite(left), left, width) - 0.5 - 1e-9), 0)
-    x1 = np.minimum(np.floor(np.where(np.isfinite(right), right, -1) - 0.5 + 1e-9), width - 1)
-    count = np.maximum(x1 - x0 + 1, 0).astype(np.int64)
-    span = np.repeat(np.arange(len(tri)), count)
-    x = x0[span] + np.arange(len(span)) - np.repeat(np.cumsum(count) - count, count)
-    row, tri = y[span], tri[span]
+        return empty
+
+    def slope(xa, ya, xb, yb):
+        rise = yb - ya
+        return np.where(rise > 1e-12, (xb - xa) / np.maximum(rise, 1e-12), 0)
+
+    long, first, second = slope(x0, y0, x2, y2), slope(x0, y0, x1, y1), slope(x1, y1, x2, y2)
+    y = low[tri] + np.arange(len(tri)) - np.repeat(np.cumsum(rows) - rows, rows)
+    centre = np.clip(y + 0.5, y0[tri], y2[tri])
+    side_a = x0[tri] + long[tri] * (centre - y0[tri])
+    middle = y1[tri]
+    side_b = np.where(centre < middle, x0[tri] + first[tri] * (centre - y0[tri]),
+                      x1[tri] + second[tri] * (centre - middle))
+    left = np.maximum(np.ceil(np.minimum(side_a, side_b) - 0.5 - 1e-9), 0).astype(np.int64)
+    right = np.minimum(np.floor(np.maximum(side_a, side_b) - 0.5 + 1e-9), width - 1).astype(np.int64)
+    count = np.maximum(right - left + 1, 0)
+    used = count > 0
+    if not used.any():
+        return empty
+    tri, y, left, count = tri[used], y[used], left[used], count[used]
     # Plane equation; clamping keeps nearly edge-on faces inside their own depth range.
-    dx = ((depth[:, 1] - depth[:, 0]) * (c[:, 1] - a[:, 1])
-          - (depth[:, 2] - depth[:, 0]) * (b[:, 1] - a[:, 1])) / np.where(area == 0, 1, area)
-    dy = ((depth[:, 2] - depth[:, 0]) * (b[:, 0] - a[:, 0])
-          - (depth[:, 1] - depth[:, 0]) * (c[:, 0] - a[:, 0])) / np.where(area == 0, 1, area)
-    z = depth[tri, 0] + dx[tri] * (x + 0.5 - a[tri, 0]) + dy[tri] * (row + 0.5 - a[tri, 1])
-    z = np.clip(z, depth.min(axis=1)[tri], depth.max(axis=1)[tri])
-    index = row * width + x.astype(np.int64)
+    a, b, c = xy[:, 0], xy[:, 1], xy[:, 2]
+    turn = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (b[:, 1] - a[:, 1]) * (c[:, 0] - a[:, 0])
+    turn = np.where(turn == 0, 1, turn)
+    d1, d2 = depth[:, 1] - depth[:, 0], depth[:, 2] - depth[:, 0]
+    dx = (d1 * (c[:, 1] - a[:, 1]) - d2 * (b[:, 1] - a[:, 1])) / turn
+    dy = (d2 * (b[:, 0] - a[:, 0]) - d1 * (c[:, 0] - a[:, 0])) / turn
+    base = depth[tri, 0] + dy[tri] * (y + 0.5 - a[tri, 1]) + dx[tri] * (left + 0.5 - a[tri, 0])
+    step = np.arange(int(count.sum())) - np.repeat(np.cumsum(count) - count, count)
+    z = np.repeat(base, count) + np.repeat(dx[tri], count) * step
+    np.clip(z, np.repeat(depth.min(axis=1)[tri], count), np.repeat(depth.max(axis=1)[tri], count),
+            out=z)
+    index = np.repeat(y * width + left, count) + step
+    tri = np.repeat(tri, count)
     if limit is not None:
         keep = z <= limit
         return index[keep], z[keep], tri[keep]
@@ -99,12 +111,12 @@ def rasterize(size, xy, depth, limit=None):
     for start in range(0, len(xy), 20000):
         part = slice(start, start + 20000)
         index, z, tri = _fragments(xy[part], depth[part], width, height, limit)
-        order = np.argsort(z, kind="stable")
-        index, z, tri = index[order], z[order], tri[order]
-        better = z > buffer[index]
-        # Ascending depth: the last write to a pixel is its nearest fragment.
-        buffer[index[better]] = z[better]
-        nearest[index[better]] = tri[better] + start
+        closer = z > buffer[index]
+        index, z, tri = index[closer], z[closer], tri[closer]
+        np.maximum.at(buffer, index, z)
+        # Of equally near faces the last one wins, as fragments keep triangle order.
+        front = z == buffer[index]
+        nearest[index[front]] = tri[front] + start
     return nearest.reshape(height, width), buffer.reshape(height, width)
 
 
@@ -179,10 +191,12 @@ class _Scene:
             right /= np.linalg.norm(right)
             basis = np.stack((right, np.cross(light, right), light))
             points = self.faces @ basis.T
+            facing = self.normals @ light > -1e-9
             low = points[..., :2].min(axis=(0, 1))
             scale = (SHADOW_PIXELS - 4) / max(np.ptp(points[..., :2], axis=(0, 1)).max(), 1e-9)
             _, buffer = rasterize((SHADOW_PIXELS, SHADOW_PIXELS),
-                                  (points[..., :2] - low) * scale + 2, points[..., 2])
+                                  (points[facing][..., :2] - low) * scale + 2,
+                                  points[facing][..., 2])
             self.shadows[tuple(light)] = basis, low, scale, buffer
         return self.shadows[tuple(light)]
 
@@ -192,12 +206,14 @@ class _Scene:
         # Leave the surface along its normal so a face never shadows itself.
         points = (world + normals * 1.2) @ basis.T
         texel = np.floor((points[:, :2] - low) * scale + 2).astype(int)
-        total = np.zeros(len(points))
-        for ox in (-1, 0, 1):
-            for oy in (-1, 0, 1):
-                x = np.clip(texel[:, 0] + ox, 0, SHADOW_PIXELS - 1)
-                y = np.clip(texel[:, 1] + oy, 0, SHADOW_PIXELS - 1)
-                total += points[:, 2] + 1.5 / scale + 0.4 >= buffer[y, x]
+        total = np.zeros(len(points), dtype=np.int8)
+        height = points[:, 2] + 1.5 / scale + 0.4
+        columns = [np.clip(texel[:, 0] + n, 0, SHADOW_PIXELS - 1) for n in (-1, 0, 1)]
+        flat = buffer.ravel()
+        for n in (-1, 0, 1):
+            row = np.clip(texel[:, 1] + n, 0, SHADOW_PIXELS - 1) * SHADOW_PIXELS
+            for column in columns:
+                total += height >= flat[row + column]
         return total / 9
 
 
@@ -216,7 +232,13 @@ def _render(scene, project, frame=None, clip=None, section_colors=None):
     ss = SUPERSAMPLE
     size = (SIZE[0] * ss, SIZE[1] * ss)
     pixels = ((view[..., :2] - centre) * scale * (1, -1) + (550, 465)) * ss
-    nearest, depth = rasterize(size, pixels, view[..., 2], clip)
+    if clip is None:
+        # Parts are closed solids: a face that looks away is always behind another one.
+        shown = np.flatnonzero(scene.normals @ basis[:, 2] > -1e-9)
+        nearest, depth = rasterize(size, pixels[shown], view[shown][..., 2])
+        nearest[nearest >= 0] = shown[nearest[nearest >= 0]]
+    else:
+        nearest, depth = rasterize(size, pixels, view[..., 2], clip)
     image = np.empty((size[1], size[0], 3))
     image[:] = BACKGROUND
     hit = nearest >= 0
@@ -225,20 +247,22 @@ def _render(scene, project, frame=None, clip=None, section_colors=None):
     flat = np.column_stack((((columns + 0.5) / ss - 550) / scale + centre[0],
                             -((rows + 0.5) / ss - 465) / scale + centre[1], depth[hit]))
     toward = basis[:, 2]
-    normals = scene.normals[tri]
-    facing = normals @ toward
-    cut = np.zeros(len(tri), dtype=bool)
-    if clip is not None:
-        cut = facing < -1e-6
-    normals = np.where(facing[:, None] < 0, -normals, normals)
-    colors = scene.colors[tri]
+    # Everything that is constant over a face is worked out per face, then looked up.
+    facing = scene.normals @ toward
+    normals = np.where(facing[:, None] < 0, -scene.normals, scene.normals)
+    cut = facing[tri] < -1e-6 if clip is not None else np.zeros(len(tri), dtype=bool)
     if clip is None:
         source = LOW_LIGHT if toward[1] < -0.1 else LIGHT
-        light = (np.clip(normals @ source, 0, 1)
-                 * scene.lit(flat @ np.linalg.inv(basis), normals, source))
-        shade = 0.42 + 0.62 * light + 0.06 * np.clip(normals @ toward, 0, 1)
+        lambert = np.clip(normals @ source, 0, 1)
+        light = lambert[tri]
+        reached = np.flatnonzero(light > 0)
+        light[reached] *= scene.lit(flat[reached] @ np.linalg.inv(basis), normals[tri[reached]],
+                                    source)
+        shade = 0.62 * light + (0.42 + 0.06 * np.clip(normals @ toward, 0, 1))[tri]
+        colors = scene.colors[tri]
     else:
         shade = np.where(cut, 1.0, 0.36)
+        colors = scene.colors[tri]
         if section_colors is not None:
             colors = np.where(cut[:, None], section_colors[tri], colors)
     image[hit] = np.clip(colors * shade[:, None], 0, 255)

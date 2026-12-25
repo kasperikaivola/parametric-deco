@@ -1,6 +1,7 @@
 """Versioned immutable manufacturing and arrangement records (millimetres)."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
+from functools import cached_property
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -86,9 +87,27 @@ class PartDefinition:
     fingerprint: str
     kind: str = "part"
 
-    @property
+    @cached_property
     def polygon(self):
+        """Contour as one shared immutable geometry; parts never change after creation."""
         return Polygon(self.outer, self.holes)
+
+    @cached_property
+    def placements(self):
+        """Bounds and footprints of this part by pose, filled by ``validation``."""
+        return {}
+
+    def __hash__(self):
+        # The fingerprint already covers the contour; hashing thousands of points again
+        # on every cache lookup was slower than the cached work.
+        return hash((self.definition_id, self.fingerprint))
+
+    def __getstate__(self):
+        # Derived geometry is rebuilt on demand, so pickles hold the record alone.
+        return {f.name: getattr(self, f.name) for f in fields(self)}
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
 
     @classmethod
     def from_polygon(cls, definition_id, polygon, thickness_mm, interfaces=(), kind="part",

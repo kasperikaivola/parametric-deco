@@ -1,18 +1,23 @@
-"""The only build123d boundary. Planar finished contours remain authoritative."""
+"""The only build123d boundary. Planar finished contours remain authoritative.
+
+The solid kernel takes seconds to load and most builds never need it, so it is imported
+by the functions that use it.
+"""
 
 from functools import lru_cache
 
 import numpy as np
 import trimesh
-from build123d import Face, Location, Wire, export_step, extrude
-from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon
-from OCP.gp import gp_Pnt
 from shapely.geometry import Polygon, LineString, box
 from shapely import affinity
 
 
 def _polygon_wire(coords):
     """Same closed wire as Wire.make_polygon, without a Python Vector per vertex."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon
+    from OCP.gp import gp_Pnt
+    from build123d import Wire
+
     builder = BRepBuilderAPI_MakePolygon()
     points = [(float(x), float(y)) for x, y in coords]
     if points and (points[0][0] - points[-1][0]) ** 2 + (points[0][1] - points[-1][1]) ** 2 > 1e-12:
@@ -25,6 +30,8 @@ def _polygon_wire(coords):
 def extrude_polygon(polygon: Polygon, thickness_mm: float):
     if not polygon.is_valid or polygon.is_empty or thickness_mm <= 0:
         raise ValueError("invalid contour or thickness_mm")
+    from build123d import Face, extrude
+
     outer = _polygon_wire(polygon.exterior.coords)
     holes = [_polygon_wire(ring.coords) for ring in polygon.interiors]
     return extrude(Face(outer, holes), amount=thickness_mm, dir=(0, 0, 1))
@@ -37,6 +44,7 @@ def solid_for(definition):
 
 def placed_solid(definition, transform):
     from OCP.gp import gp_Trsf
+    from build123d import Location
 
     trsf = gp_Trsf()
     a = np.asarray(transform, dtype=float)
@@ -135,7 +143,9 @@ def _chord_product(band, strip):
         return 0.0
     left, right = xs[:-1], xs[1:]
     width = right - left
-    keep = width > 1e-15
+    # Coordinates that should coincide differ by rounding. A slice this thin cannot hold
+    # 1e-6 mm3, but its chords jump between both neighbours and would look non-linear.
+    keep = width > 1e-10
     left, width = left[keep], width[keep]
     if len(width) == 0:
         return 0.0
@@ -209,6 +219,43 @@ def _radial_rib_overlap(web, tw, plate, tp):
     return _chord_product(band, strip)
 
 
+def _upright_frame(t):
+    """(radial, normal, vertical sign) of an upright plate, else None."""
+    if (abs(t[2, 0]) > 1e-9 or abs(t[2, 2]) > 1e-9 or abs(abs(t[2, 1]) - 1.0) > 1e-9
+            or abs(t[0, 1]) > 1e-9 or abs(t[1, 1]) > 1e-9
+            or abs(np.linalg.det(t[:3, :3]) - 1.0) > 1e-8):
+        return None
+    return t[:2, 0], t[:2, 2], 1.0 if t[2, 1] > 0 else -1.0
+
+
+def _crossed_uprights_overlap(a, ta, b, tb):
+    """Exact volume of two upright plates that cross at a right angle.
+
+    Each one limits the other's length to its own thickness, so every height holds a
+    product of two chord lengths.
+    """
+    fa, fb = _upright_frame(ta), _upright_frame(tb)
+    if fa is None or fb is None or abs(np.dot(fa[0], fb[0])) > 1e-9:
+        return None
+    slabs = []
+    for (part, t, own), (other, to, across) in (((a, ta, fa), (b, tb, fb)),
+                                                ((b, tb, fb), (a, ta, fa))):
+        start = float(np.dot(own[0], to[:2, 3] - t[:2, 3]))
+        end = start + other.thickness_mm * float(np.dot(own[0], across[1]))
+        low, _, high, _ = part.polygon.bounds
+        if max(low, min(start, end)) >= min(high, max(start, end)):
+            return 0.0
+        inside = part.polygon.intersection(
+            box(min(start, end), part.polygon.bounds[1] - 1, max(start, end),
+                part.polygon.bounds[3] + 1))
+        # World height becomes the shared axis.
+        slabs.append(affinity.affine_transform(inside, [0, own[2], 1, 0, t[2, 3], 0]))
+    if any(p.is_empty for p in slabs) or (
+            max(p.bounds[0] for p in slabs) >= min(p.bounds[2] for p in slabs)):
+        return 0.0
+    return _chord_product(*slabs)
+
+
 def overlap_volume(a, ta, b, tb):
     ta, tb = np.asarray(ta), np.asarray(tb)
     # Parallel XY plates are exact prisms. Compute the same intersection without
@@ -230,6 +277,9 @@ def overlap_volume(a, ta, b, tb):
             exact = _radial_rib_overlap(web, tw, plate, tp)
         if exact is not None:
             return exact
+    exact = _crossed_uprights_overlap(a, ta, b, tb)
+    if exact is not None:
+        return exact
     return _kernel_overlap(a, tuple(map(tuple, ta)), b, tuple(map(tuple, tb)))
 
 
@@ -275,6 +325,12 @@ def _trestle_overlap(web, tw, plate, tp):
             )
             total += strip.intersection(target).area * (upper - lower)
     return total
+
+
+def export_step(*args, **kwargs):
+    from build123d import export_step as write
+
+    return write(*args, **kwargs)
 
 
 @lru_cache(maxsize=32768)

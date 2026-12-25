@@ -309,6 +309,15 @@ def _orbit_plan(a, c):
                 cost = (edge_error, fraction_error, p)
             candidates.append((cost, members))
         return candidates
+    from types import SimpleNamespace
+    memo = {}
+    def enough_wood(definition, transform, xy):
+        point = Point(xy)
+        shape = xy_footprint(definition, transform)
+        bores = [Polygon(r) for r in shape.interiors]
+        drilled = next((h for h in bores if h.centroid.distance(point) < 1e-5), None)
+        return drilled is not None and min([drilled.distance(shape.exterior),
+            *(drilled.distance(h) for h in bores if h != drilled)]) >= 7 - 1e-5
     canonical = [i for i in targets if canonical_id(i.instance_id, c) == i.instance_id]
     canonical.sort(key=lambda i: (-shapes[i.instance_id].area, i.instance_id))
     for target in canonical:
@@ -336,7 +345,6 @@ def _orbit_plan(a, c):
                 raise ValueError(f'{target.instance_id}: no {orbit_name}board bore for its {requirement} clamp; {_hint(c)}')
             # Simulate ALL accepted cuts plus the complete candidate orbit. A
             # pair of individually safe pads/bores can otherwise sever a neck.
-            from types import SimpleNamespace
             def material_ok(members):
                 trial = copy.deepcopy(selected)
                 for member in members.values():
@@ -347,18 +355,18 @@ def _orbit_plan(a, c):
                         trial.append({'xy': member['xy'], 'plate_ids': sorted(member['plate_ids'])})
                 source = SimpleNamespace(assembly=a, inventory=Inventory(a.definitions, a.instances, {}))
                 try:
-                    stock = _machined_inventory(source, {'stations': trial}, c, record=False)
+                    stock = _machined_inventory(source, {'stations': trial}, c, record=False, memo=memo)
                 except ValueError:
                     return False
-                manufactured = replace(a, definitions=stock.definitions, instances=stock.instances)
+                made = {(d.definition_id, d.revision): d for d in stock.definitions}
+                parts = {i.instance_id: i for i in stock.instances}
                 for station in trial:
-                    point = Point(station['xy'])
                     for pid in station['plate_ids']:
-                        part = next(i for i in manufactured.instances if i.instance_id == pid)
-                        shape = xy_footprint(manufactured.definition_for(part), part.transform)
-                        bores = [Polygon(r) for r in shape.interiors]
-                        drilled = next((h for h in bores if h.centroid.distance(point) < 1e-5), None)
-                        if drilled is None or min([drilled.distance(shape.exterior), *(drilled.distance(h) for h in bores if h != drilled)]) < 7 - 1e-5:
+                        part = parts[pid]
+                        key = 'wood', pid, part.revision, tuple(station['xy'])
+                        if key not in memo:
+                            memo[key] = enough_wood(made[part.definition_id, part.revision], part.transform, station['xy'])
+                        if not memo[key]:
                             return False
                 return True
             members = next((members for _, members in sorted(candidates, key=lambda item: item[0]) if material_ok(members)), None)
@@ -605,15 +613,29 @@ def _vertical_sections(a, slab):
     return unary_union(result)
 
 
-def _machined_inventory(source, plan, c, *, record=True):
-    """Each physical cut gets its own new revision; source templates stay digital."""
+def _machined_inventory(source, plan, c, *, record=True, memo=None):
+    """Each physical cut gets its own new revision; source templates stay digital.
+
+    ``memo`` lets a station search reuse plates between trials on one assembly. A plate
+    depends on its own stations and, for figure styles, on which neighbours are cut.
+    """
+    memo = {} if memo is None else memo
     a = source.assembly
     definitions, instances, mapping = [], [], {}
     finished = {}
     radius = c.grid.hole_diameter_mm / 2
     cut_parts = [i for i in a.instances
                  if any(i.instance_id in s["plate_ids"] for s in plan["stations"])]
-    sections = {part.instance_id: _vertical_sections(a, part) for part in cut_parts}
+    sections = {}
+    for part in cut_parts:
+        key = "sections", part.instance_id
+        if key not in memo:
+            memo[key] = _vertical_sections(a, part)
+        sections[part.instance_id] = memo[key]
+    levels = {}
+    if c.style in FIGURE_LIMITS:
+        for part in cut_parts:
+            levels.setdefault(part.transform[2][3], []).append(part.instance_id)
     above = {}
     if c.style == "layered-creature" and c.parameters.hollow:
         for module in (a.composition or {}).get("modules", ()):
@@ -627,13 +649,25 @@ def _machined_inventory(source, plan, c, *, record=True):
             if symmetry_kind(c) == 'C3':
                 final = source_part
             else:
-                shape = affinity.scale(source_part.polygon, xfact=-1, yfact=1, origin=(0, 0))
-                final = PartDefinition.from_polygon(i.instance_id + '-supported', shape, d.thickness_mm, d.interfaces, d.kind)
+                key = "mirrored", i.instance_id, source_part.revision
+                if key not in memo:
+                    shape = affinity.scale(source_part.polygon, xfact=-1, yfact=1, origin=(0, 0))
+                    memo[key] = PartDefinition.from_polygon(i.instance_id + '-supported', shape, d.thickness_mm, d.interfaces, d.kind)
+                final = memo[key]
             mapping[i.instance_id] = [final.definition_id, final.revision]
             if final not in definitions:
                 definitions.append(final)
             instances.append(replace(i, definition_id=final.definition_id, revision=final.revision))
             finished[i.instance_id] = final
+            continue
+        stations = tuple(tuple(s["xy"]) for s in plan["stations"] if i.instance_id in s["plate_ids"])
+        made = "made", i.instance_id, stations, tuple(levels.get(i.transform[2][3], ()))
+        if made in memo:
+            final = finished[i.instance_id] = memo[made]
+            mapping[i.instance_id] = [final.definition_id, final.revision]
+            if (final.definition_id, final.revision) not in {(p.definition_id, p.revision) for p in definitions}:
+                definitions.append(final)
+            instances.append(replace(i, definition_id=final.definition_id, revision=final.revision))
             continue
         cuts = []
         for s in plan["stations"]:
@@ -685,7 +719,7 @@ def _machined_inventory(source, plan, c, *, record=True):
         final = PartDefinition.from_polygon(
             i.instance_id + "-supported", shape, d.thickness_mm, d.interfaces, d.kind,
             include_surfaces=record) if cuts or i.instance_id in above else d
-        finished[i.instance_id] = final
+        finished[i.instance_id] = memo[made] = final
         mapping[i.instance_id] = [final.definition_id, final.revision]
         if (final.definition_id, final.revision) not in {(p.definition_id, p.revision) for p in definitions}:
             definitions.append(final)
