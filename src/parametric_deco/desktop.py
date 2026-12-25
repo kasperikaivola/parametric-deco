@@ -63,6 +63,8 @@ _STYLE_ESTIMATE_S = {
     'layered-creature': 15.0,
     'radial-weave': 25.0,
     'rib-study': 5.0,
+    'mandala': 10.0,
+    'moth': 10.0,
 }
 
 

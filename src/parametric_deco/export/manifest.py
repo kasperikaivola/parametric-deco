@@ -8,7 +8,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from ..config import CuttingBed
+from ..config import PLATE_STYLES, CuttingBed
 from ..geometry.joints import fit_coupon
 from ..hardware import shopping_list
 from ..model import ExportResult, Inventory
@@ -173,7 +173,7 @@ def _export_into(build, out):
         resources.files("parametric_deco.resources")
         .joinpath(
             "organism-assembly-instructions.md"
-            if config.style == "laminar"
+            if config.style in PLATE_STYLES
             else "creature-assembly-instructions.md"
             if config.style == "layered-creature"
             else "radial-assembly-instructions.md"

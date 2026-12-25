@@ -25,12 +25,37 @@ from .model import (
 from .validation import validate_assembly, instance_bounds, xy_footprint
 
 FAMILY = "laminar-organism-v2"
+FAMILIES = {"laminar": FAMILY, "mandala": "lotus-mandala-v1", "moth": "layered-moth-v1"}
+
+
+def plates(c):
+    """Uncut plates of any plate style, in assembly order."""
+    if c.style == "laminar":
+        return anatomy(c)
+    from .geometry.figures import figure
+    return figure(c)
+
+
+def _content_intervals(c, modules):
+    """Path interval of every plate; symmetric partners pulse together."""
+    names = [m["module_id"] for m in modules]
+    if c.style == "laminar":
+        return {name: (n / len(names), (n + 1) / len(names)) for n, name in enumerate(names)}
+    if c.style == "mandala":
+        # From the rosette outward through the rings.
+        order = ["rosette", *(f"tier{n}" for n in range(c.parameters.tiers, 0, -1))]
+        stem = {name: name.rsplit("-", 1)[0] for name in names}
+    else:
+        order = ["body", "fore", "hind"]
+        stem = {name: "body" if name.startswith("body") else name[:4] for name in names}
+    return {name: (order.index(stem[name]) / len(order), (order.index(stem[name]) + 1) / len(order))
+            for name in names}
 
 
 def signature(c):
     return digest(
         {
-            "family": FAMILY,
+            "family": FAMILIES[c.style],
             "backing_design": "common-polygon-v1",
             "backplate": asdict(c.backplate),
             "organism": asdict(c.parameters),
@@ -41,7 +66,7 @@ def signature(c):
             "mounting": mounting_settings(c.mounting),
             **outline_revision(c),
             # Free layouts are now fitted to the board outline, so earlier cuts differ.
-            **({"layout_fit": "board-outline-v1"} if c.parameters.symmetry == "none" else {}),
+            **({"layout_fit": "board-outline-v1"} if getattr(c.parameters, "symmetry", "") == "none" else {}),
         }
     )
 
@@ -171,7 +196,7 @@ def support_layout(lobe, lobes, c, used):
 
 def manufacture(c):
     from .geometry.backplate import generate_backplate
-    lobes = anatomy(c)
+    lobes = plates(c)
     t = c.material.measured_mm
     board = generate_backplate(c).definitions[0]
     definitions, instances, modules = [board], [], []
@@ -180,8 +205,11 @@ def manufacture(c):
             neck_check(lobe.shape, 10)
             cut_ligaments(lobe.shape, 7)
         except ValueError as error:
-            raise ValueError(f"{lobe.name}: {error}; raise swelling or the envelope size, or "
-                             "lower focal_count, channels or curvature") from None
+            hint = {"mandala": "raise petal_width or the envelope size, or lower openwork",
+                    "moth": "raise the envelope size, or lower veins or cross_veins"}.get(
+                        c.style, "raise swelling or the envelope size, or lower focal_count, "
+                                 "channels or curvature")
+            raise ValueError(f"{lobe.name}: {error}; {hint}") from None
         pid = lobe.name + "-plate"
         part = PartDefinition.from_polygon("flow-" + pid, lobe.shape, t, kind="armour")
         definitions.append(part)
@@ -190,7 +218,7 @@ def manufacture(c):
                         "z_mm": lobe.z, "height_mm": lobe.z - c.mounting.rear_clearance_mm - t,
                         "tier": lobe.tier, "minimum_cut_ligament_mm": None})
     instances.append(PartInstance("backplate", board.definition_id, board.revision, pose2((0, 0), 0, c.mounting.rear_clearance_mm), "backing", "backplate"))
-    layout = {"family": FAMILY, "manufacturing_request": signature(c), "modules": modules,
+    layout = {"family": FAMILIES[c.style], "manufacturing_request": signature(c), "modules": modules,
               "removal_order": [lobe.name for lobe in sorted(lobes, key=lambda lobe: -lobe.z)],
               "templates": [asdict(i) for i in instances]}
     layout["fingerprint"] = digest(layout)
@@ -205,7 +233,7 @@ def verify_organism(a):
     issues = []
     try:
         metadata = a.composition
-        if metadata.get("family") != FAMILY:
+        if metadata.get("family") not in FAMILIES.values():
             raise ValueError("flow family metadata required")
         by_id = {i.instance_id: i for i in a.instances}
         backing = by_id["backplate"]
@@ -301,9 +329,9 @@ def assemble_organism(c, inventory=None):
     else:
         inventory = Inventory.from_dict(inventory.to_dict())
         layout = json.loads(json.dumps(inventory.layout))
-        if not layout or layout.get("family") != FAMILY:
+        if not layout or layout.get("family") != FAMILIES[c.style]:
             raise ValueError(
-                "laminar-organism-v2 inventory required; earlier scroll geometry requires new cuts"
+                f"{FAMILIES[c.style]} inventory required; other geometry requires new cuts"
             )
         saved = layout.pop("fingerprint", None)
         if digest(layout) != saved:
@@ -346,7 +374,12 @@ def assemble_organism(c, inventory=None):
             for j, w in enumerate(m["web_ids"])
         )
     count = len(layout["modules"])
+    intervals = _content_intervals(c, layout["modules"])
     metadata = {
+        # Round plates send path content outward in rings instead of across.
+        "radial_modules": [m["module_id"] for m in layout["modules"]
+                           if c.style != "laminar" and ("rosette" in m["module_id"]
+                                                        or "eye" in m["module_id"])],
         **layout,
         "washer_radius_mm": c.mounting.washer_radius_mm,
         "hole_radius_mm": c.grid.hole_diameter_mm / 2,
@@ -367,7 +400,7 @@ def assemble_organism(c, inventory=None):
         tuple(instances),
         tuple(connections),
         tuple(mounts),
-        tuple((m["plate_id"], j / count, (j + 1) / count) for j, m in enumerate(layout["modules"])),
+        tuple((m["plate_id"], *intervals[m["module_id"]]) for m in layout["modules"]),
         (c.envelope.width_mm, c.envelope.height_mm, c.envelope.depth_mm),
         tuple(hardware),
         tuple(
@@ -400,13 +433,14 @@ def assemble_organism(c, inventory=None):
             "Support modules in a cradle; remove upper overlapping modules before lower ones.",
             "Sampled motions are not continuous certification.",
             *(f"Laminar detail adapted to 10 mm necks / 7 mm ligaments at this size: {note}"
-              for note in anatomy_adjustments(c)),
+              for note in (anatomy_adjustments(c) if c.style == "laminar" else ())),
             *(("Rotational symmetry fills only the shorter side; use bilateral or none to fill "
                f"{c.envelope.width_mm:g} x {c.envelope.height_mm:g} mm.",)
-              if c.parameters.symmetry == "rotational" and envelope_stretch(c) != (1, 1) else ()),
+              if c.style == "laminar" and c.parameters.symmetry == "rotational"
+              and envelope_stretch(c) != (1, 1) else ()),
         ),
         {
-            "generator": FAMILY,
+            "generator": FAMILIES[c.style],
             "mode": "existing_inventory" if inventory else "generate_new",
             "config": c.to_dict(),
             "config_hash": digest(c.to_dict()),

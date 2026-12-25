@@ -115,6 +115,7 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
     minimum, maximum = _world_box(assembly, bounds)
     span = np.maximum(maximum - minimum, 1e-9)
     curves = _path_curves(assembly)
+    round_modules = set((assembly.composition or {}).get("radial_modules", ()))
     paths = {p[0]: p[1:3] for p in assembly.effect_paths}
     tiles, mapping, placements = [], {}, {}
     calibration = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -137,7 +138,11 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         start, end = paths.get(inst.instance_id, (0.0, 1.0))
         dmin, _, dmax, _ = definition.polygon.bounds
         curve = curves.get(inst.instance_id)
-        if curve is None:
+        if inst.module_id in round_modules and curve is not None:
+            middle = curve.interpolate(0.5, normalized=True)
+            away = np.hypot(world[..., 0] - middle.x, world[..., 1] - middle.y)
+            along = np.clip(away / max(away[valid].max(), 1e-9), 0, 1) if valid.any() else away
+        elif curve is None:
             along = np.clip((local3d[:, :, 0] - dmin) / (dmax - dmin), 0, 1)
         else:
             along = line_locate_point(curve, points(world[..., 0], world[..., 1]), normalized=True)

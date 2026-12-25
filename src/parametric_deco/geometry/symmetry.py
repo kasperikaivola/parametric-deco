@@ -4,13 +4,29 @@ import re
 import numpy as np
 
 
+# Styles whose plate names carry left/right.
+PAIRED = ('layered-creature', 'moth')
+
+
+def orbit_count(config):
+    """Plates numbered around the centre in one ring."""
+    return config.parameters.petals if config.style == 'mandala' else config.parameters.focal_count
+
+
+def self_mapped(identifier, config):
+    """A plate the symmetry maps onto itself, such as a head, a body or a rosette."""
+    return kind(config) != 'none' and mapped_id(identifier, config, 1) == identifier
+
+
 def kind(config):
     if config.style == 'laminar':
         if config.parameters.symmetry == 'rotational':
             return 'C3'
         if config.parameters.symmetry == 'bilateral':
             return 'mirror-X'
-    if config.style == 'layered-creature':
+    if config.style == 'mandala':
+        return 'C3'
+    if config.style in PAIRED:
         return 'mirror-X'
     return 'none'
 
@@ -28,28 +44,29 @@ def matrices(config):
 def mapped_id(identifier, config, index):
     if not index:
         return identifier
-    if config.style == 'layered-creature':
+    if config.style in PAIRED:
         return identifier.replace('left', 'TEMP').replace('right', 'left').replace('TEMP', 'right')
-    if config.style == 'laminar':
+    if config.style in ('laminar', 'mandala') and not identifier.startswith('rosette'):
         match = re.match(r'^(.*-)(\d+)(-plate)?$', identifier)
         if not match:
             return identifier
         start, number, suffix = match.groups()
         n = int(number)
-        n = (n + index * (config.parameters.focal_count // 3)) % config.parameters.focal_count if kind(config) == 'C3' else n + (1 if n % 2 == 0 else -1)
+        n = (n + index * (orbit_count(config) // 3)) % orbit_count(config) if kind(config) == 'C3' else n + (1 if n % 2 == 0 else -1)
         return start + str(n) + (suffix or '')
     return identifier
 
 
 def canonical_id(identifier, config):
-    if config.style == 'layered-creature':
+    if config.style in PAIRED:
         return identifier.replace('right', 'left')
-    if config.style == 'laminar' and kind(config) != 'none':
+    if (config.style in ('laminar', 'mandala') and kind(config) != 'none'
+            and not identifier.startswith('rosette')):
         match = re.match(r'^(.*-)(\d+)(-plate)?$', identifier)
         if match:
             start, number, suffix = match.groups()
             n = int(number)
-            n = n % (config.parameters.focal_count // 3) if kind(config) == 'C3' else n - n % 2
+            n = n % (orbit_count(config) // 3) if kind(config) == 'C3' else n - n % 2
             return start + str(n) + (suffix or '')
     return identifier
 

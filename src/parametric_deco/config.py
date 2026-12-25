@@ -137,6 +137,35 @@ class Organism:
 
 
 @dataclass(frozen=True)
+class Mandala:
+    petals: int = 6
+    tiers: int = 3
+    petal_width: float = 1.0
+    pointedness: float = 0.7
+    twist: float = 0.35
+    counter_twist: bool = False
+    openwork: int = 3
+    rosette: float = 1.0
+    rotation_deg: float = 0.0
+    profile: str = "dome"
+
+
+@dataclass(frozen=True)
+class Moth:
+    wing_lift: float = 0.35
+    tail: float = 0.75
+    scallop: float = 0.5
+    lattice: bool = True
+    veins: int = 6
+    cross_veins: int = 1
+    eye_spots: int = 2
+    eye_size: float = 1.0
+    abdomen: float = 1.0
+    segments: int = 7
+    antennae: float = 1.0
+
+
+@dataclass(frozen=True)
 class RibStudy:
     recipe: ModuleRecipe = ModuleRecipe()
     placements: tuple[ModulePlacement, ...] = (ModulePlacement(),)
@@ -147,6 +176,27 @@ STYLE_PARAMETERS = {
     "layered-creature": CreatureMask,
     "radial-weave": RadialWeave,
     "rib-study": RibStudy,
+    "mandala": Mandala,
+    "moth": Moth,
+}
+# Styles made of single plates on tube clamps; they share one assembly pipeline.
+PLATE_STYLES = ("laminar", "mandala", "moth")
+
+# (low, high) for floats and integers, or the allowed values. Shared by validation,
+# the desktop editor's hints and the documentation test.
+FIGURE_LIMITS = {
+    "mandala": {
+        "petals": (6, 9, 12), "tiers": range(2, 5), "petal_width": (0.75, 1.1),
+        "pointedness": (0.0, 1.0), "twist": (-0.6, 0.6), "counter_twist": (False, True),
+        "openwork": range(0, 4), "rosette": (0.8, 1.25), "rotation_deg": (-30.0, 30.0),
+        "profile": ("dome", "bowl"),
+    },
+    "moth": {
+        "wing_lift": (-0.5, 1.0), "tail": (0.0, 1.0), "scallop": (0.0, 1.0),
+        "lattice": (False, True), "veins": range(3, 9), "cross_veins": range(0, 3),
+        "eye_spots": range(0, 3), "eye_size": (0.8, 1.5), "abdomen": (0.6, 1.2),
+        "segments": range(3, 11), "antennae": (0.0, 1.1),
+    },
 }
 
 
@@ -187,7 +237,7 @@ class DesignConfig:
     schema_version: int = 2
     units: str = "mm"
     style: str = "laminar"
-    parameters: Organism | CreatureMask | RadialWeave | RibStudy = Organism()
+    parameters: Organism | CreatureMask | RadialWeave | RibStudy | Mandala | Moth = Organism()
     envelope: Envelope = Envelope()
     material: Material = Material()
     grid: Grid = Grid()
@@ -230,6 +280,10 @@ def _sculptural_modules(c):
             return p.focal_count * (1 + secondary)
         if c.style == "layered-creature":
             return 1 + p.limb_count
+        if c.style == "mandala":
+            return p.petals * p.tiers + 1
+        if c.style == "moth":
+            return 5 + 4 * p.lattice + 2 * p.eye_spots
         if c.style == "radial-weave":
             return 12
         return len(p.placements)
@@ -342,18 +396,27 @@ def validate_config(c):
             bad("parameters.arrangement", "use whorl or bilateral")
         if o.symmetry not in ("rotational", "bilateral", "none"):
             bad("parameters.symmetry", "use rotational, bilateral or none")
+    if c.style in FIGURE_LIMITS:
+        for key, limit in FIGURE_LIMITS[c.style].items():
+            value = getattr(c.parameters, key)
+            if isinstance(limit, tuple) and len(limit) == 2 and type(limit[0]) is float:
+                if numeric("parameters." + key, value, False) and not limit[0] <= value <= limit[1]:
+                    bad("parameters." + key, f"range {limit[0]:g}..{limit[1]:g} required")
+            elif type(value) is not type(limit[0]) or value not in limit:
+                bad("parameters." + key, "use " + ", ".join(str(v) for v in limit))
+    if c.style in PLATE_STYLES:
         for key in ("width_mm", "height_mm", "depth_mm"):
             numeric("envelope." + key, getattr(c.envelope, key))
         if issues:
             return ValidationReport(tuple(issues))
         if not (800 <= c.envelope.width_mm <= 1400 and 800 <= c.envelope.height_mm <= 1400):
-            bad("envelope", "organism width and height require 800..1400 mm")
+            bad("envelope", "width and height require 800..1400 mm")
         if not 0.7 <= c.envelope.width_mm / c.envelope.height_mm <= 1.4:
-            bad("envelope", "organism aspect ratio requires 0.7..1.4")
+            bad("envelope", "aspect ratio requires 0.7..1.4")
         if not 120 <= c.envelope.depth_mm <= 240:
-            bad("envelope.depth_mm", "organism relief requires 120..240 mm")
-    if c.style == "laminar" and c.parameters.symmetry == "rotational" and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.pitch_x_mm, c.grid.pitch_y_mm, c.grid.offset_mm, c.grid.origin_x_mm, c.grid.origin_y_mm)):
-        if c.parameters.arrangement != "whorl" or c.parameters.focal_count % 3:
+            bad("envelope.depth_mm", "relief requires 120..240 mm")
+    if (c.style == "mandala" or (c.style == "laminar" and c.parameters.symmetry == "rotational")) and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.pitch_x_mm, c.grid.pitch_y_mm, c.grid.offset_mm, c.grid.origin_x_mm, c.grid.origin_y_mm)):
+        if c.style == "laminar" and (c.parameters.arrangement != "whorl" or c.parameters.focal_count % 3):
             bad("parameters.symmetry", "exact C3 requires whorl and focal_count divisible by3")
         if (abs(c.grid.pitch_y_mm - c.grid.pitch_x_mm * math.sqrt(3) / 2) > 1e-8
                 or abs(c.grid.offset_mm - c.grid.pitch_x_mm / 2) > 1e-8
@@ -366,7 +429,7 @@ def validate_config(c):
             "even focal_count (4, 6 or 8)")
     if c.style == "layered-creature" and type(c.parameters.limb_count) is int and c.parameters.limb_count % 2:
         bad("parameters.limb_count", "mirrored creature requires paired limb counts2,4,6")
-    if c.style == "layered-creature" and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.origin_x_mm, c.grid.offset_mm, c.grid.pitch_x_mm)) and c.grid.pitch_x_mm > 0 and (abs(c.grid.origin_x_mm) > 1e-8 or min(abs(c.grid.offset_mm % c.grid.pitch_x_mm), abs(c.grid.offset_mm % c.grid.pitch_x_mm - c.grid.pitch_x_mm / 2)) > 1e-8):
+    if c.style in ("layered-creature", "moth") and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.origin_x_mm, c.grid.offset_mm, c.grid.pitch_x_mm)) and c.grid.pitch_x_mm > 0 and (abs(c.grid.origin_x_mm) > 1e-8 or min(abs(c.grid.offset_mm % c.grid.pitch_x_mm), abs(c.grid.offset_mm % c.grid.pitch_x_mm - c.grid.pitch_x_mm / 2)) > 1e-8):
         bad("grid", "mirrored mounts require originX0 and offset0 or pitchX/2")
     if c.style == "layered-creature":
         creature = c.parameters
