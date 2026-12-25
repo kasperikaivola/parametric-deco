@@ -7,8 +7,10 @@ from dataclasses import asdict, replace
 import math
 
 import numpy as np
+import shapely
 from shapely import affinity
 from shapely.geometry import Point, box
+from shapely.ops import unary_union
 
 from .config import LED_TIE_HEAD_MM, LED_TIE_THICKNESS_MM
 from .model import Inventory, PartDefinition, PartInstance, digest
@@ -205,8 +207,41 @@ def _modes(config):
                                                    (config.lighting.emission,))
 
 
+class _Crowd:
+    """Flat stock around a height, merged for quick rejection of hopeless clamp positions.
+
+    A plain rectangle that overlaps this stock by more than all its holes together must
+    collide, so the exact solids need not be built.
+    """
+    HOLES_MM2 = 60
+
+    def __init__(self, existing):
+        self.existing, self.layers = existing, {}
+
+    def layer(self, low, high, skip):
+        key = round(low, 6), round(high, 6), skip
+        seen, shape = self.layers.get(key, (0, None))
+        if seen < len(self.existing):
+            fresh = []
+            for inst, part in self.existing[seen:]:
+                if inst.instance_id == skip or abs(inst.transform[2][2]) < .999999:
+                    continue
+                bottom, top = instance_bounds(part, inst.transform)[:, 2]
+                if min(high, top) - max(low, bottom) > 1e-3:
+                    fresh.append(xy_footprint(part, inst.transform))
+            shape = unary_union([g for g in (shape, *fresh) if g is not None])
+            shapely.prepare(shape)
+            self.layers[key] = len(self.existing), shape
+        return shape
+
+    def hits(self, rectangle, pose, low, high, skip):
+        shape = self.layer(low, high, skip)
+        area = _polygon_world(rectangle, pose)
+        return shape.intersects(area) and shape.intersection(area).area > self.HOLES_MM2
+
+
 def _candidate(assembly, host, config, distance, index, input_anchor=False, leds=None,
-               emission=None):
+               emission=None, crowd=None):
     part = assembly.definition_for(host)
     polygon = part.polygon
     ring = polygon.exterior
@@ -255,6 +290,13 @@ def _candidate(assembly, host, config, distance, index, input_anchor=False, leds
     pads = [box(-half-8, -12, -half-1, depth), box(half+1, -12, half+8, depth)]
     if any(polygon.intersection(_polygon_world(pad, local_pose)).area < 25 for pad in pads):
         return None
+    if crowd is not None and not input_anchor:
+        z, top = pose[2][3], pose[2][3] + part.thickness_mm
+        if (crowd.hits(box(-half-8, -12, half+8, depth), pose, z-2*stock, z-stock, None)
+                or any(crowd.hits(pad, pose, z-stock, z, host.instance_id)
+                       or crowd.hits(pad, pose, top, top+stock, host.instance_id)
+                       for pad in pads)):
+            return None
     tray = box(-half-8, -12, half+8, depth)
     for hole in bolt_holes:
         tray = tray.difference(hole)
@@ -452,6 +494,7 @@ def _generate(config, assembly):
     light = config.lighting
     definitions, instances, segments = [], [], []
     existing = [(i, assembly.definition_for(i)) for i in assembly.instances]
+    crowd = _Crowd(existing)
     # One per module per pass prevents dense head stacks monopolising the budget.
     hosts = [i for i in assembly.instances if i.role in CLAMP_HOSTS
              and i.transform[2][2] > .999]
@@ -472,7 +515,7 @@ def _generate(config, assembly):
 
     def try_orbit(host, distance, leds, previous, emission):
         candidate = _candidate(assembly, host, config, distance, len(segments), leds=leds,
-                               emission=emission)
+                               emission=emission, crowd=crowd)
         if candidate is None:
             return None
         ds, ins, segment = candidate
@@ -497,7 +540,7 @@ def _generate(config, assembly):
                 continue
             candidate = _candidate(assembly, partner, config,
                 partner_ring.project(Point(local[:2])), len(segments)+len(orbit), leds=leds,
-                emission=emission)
+                emission=emission, crowd=crowd)
             if candidate is None:
                 return None
             orbit.append(candidate)

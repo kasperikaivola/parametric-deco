@@ -12,6 +12,7 @@ from shapely.geometry import Polygon
 from shapely import normalize
 
 SCHEMA_VERSION = 1
+ROW, UNIT = np.array((0.0, 0.0, 0.0, 1.0)), np.eye(3)
 IDENTITY = ((1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0))
 
 
@@ -213,12 +214,13 @@ class PartInstance:
         for identifier in (self.instance_id, self.definition_id, self.module_id):
             safe_id(identifier)
         a = np.asarray(self.transform, dtype=float)
+        # Same tolerances as numpy.allclose(atol=1e-9), without its overhead per part.
         if (
             a.shape != (4, 4)
             or not np.isfinite(a).all()
-            or not np.allclose(a[3], [0, 0, 0, 1], atol=1e-9)
-            or not np.allclose(a[:3, :3].T @ a[:3, :3], np.eye(3), atol=1e-9)
-            or not np.isclose(np.linalg.det(a[:3, :3]), 1, atol=1e-9)
+            or (np.abs(a[3] - ROW) > 1e-9 + 1e-5 * ROW).any()
+            or (np.abs(a[:3, :3].T @ a[:3, :3] - UNIT) > 1e-9 + 1e-5 * UNIT).any()
+            or abs(np.linalg.det(a[:3, :3]) - 1) > 1e-9 + 1e-5
         ):
             raise ValueError(f"{self.instance_id}: transform must be finite right-handed rigid 4x4")
         object.__setattr__(self, "transform", tuple(tuple(float(x) for x in r) for r in a))
