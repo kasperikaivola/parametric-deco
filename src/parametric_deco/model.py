@@ -1,6 +1,6 @@
 """Versioned immutable manufacturing and arrangement records (millimetres)."""
 
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from functools import cached_property
 from hashlib import sha256
 import json
@@ -22,6 +22,11 @@ def canonical(value):
 
 def digest(value):
     return sha256(canonical(value).encode()).hexdigest()
+
+
+def _plain(record, names):
+    """dataclasses.asdict for flat records: their tuples are immutable, so nothing is copied."""
+    return {name: getattr(record, name) for name in names}
 
 
 def safe_id(value):
@@ -179,7 +184,9 @@ class PartDefinition:
         )
 
     def to_dict(self):
-        return {"schema_version": 1, **asdict(self)}
+        return {"schema_version": 1, **_plain(self, PART),
+                "interfaces": tuple(asdict(s) for s in self.interfaces),
+                "surfaces": tuple(_plain(s, SURFACE) for s in self.surfaces)}
 
     @classmethod
     def from_dict(cls, data):
@@ -195,9 +202,13 @@ class PartDefinition:
         )
         if part.fingerprint != data["fingerprint"] or part.revision != data["revision"]:
             raise ValueError(f"{data['definition_id']}: stale geometry fingerprint/revision")
-        if canonical([asdict(s) for s in part.surfaces]) != canonical(data["surfaces"]):
+        if canonical([_plain(s, SURFACE) for s in part.surfaces]) != canonical(data["surfaces"]):
             raise ValueError(f"{data['definition_id']}: surface geometry mismatch")
         return part
+
+
+SURFACE = tuple(f.name for f in fields(Surface))
+PART = tuple(f.name for f in fields(PartDefinition))
 
 
 @dataclass(frozen=True)
@@ -271,7 +282,8 @@ class Assembly:
             "schema_version": 1,
             "units": "mm",
             "definitions": [d.to_dict() for d in self.definitions],
-            **{k: v for k, v in asdict(self).items() if k not in ("definitions", "lighting")},
+            **{k: v for k, v in asdict(replace(self, definitions=(), lighting=None)).items()
+               if k not in ("definitions", "lighting")},
             **({"lighting": self.lighting} if self.lighting else {}),
         }
 
@@ -337,7 +349,6 @@ class Inventory:
 class GeometryBundle:
     definitions: tuple[PartDefinition, ...]
     instances: tuple[PartInstance, ...] = ()
-    solids: dict = field(default_factory=dict, compare=False)
 
 
 @dataclass(frozen=True)

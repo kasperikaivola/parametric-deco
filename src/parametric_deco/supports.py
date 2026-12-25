@@ -7,6 +7,7 @@ All mounting axes use existing common-board grid bores; only deco contours are m
 from dataclasses import asdict, replace
 import copy
 import math
+import pickle
 
 import numpy as np
 from shapely.geometry import Point, Polygon, box, MultiPoint, LineString
@@ -1088,7 +1089,7 @@ def supported_build(c, inventory, assemble_source):
         physical = _machined_inventory(source, plan, c)
     else:
         inventory = Inventory.from_dict(inventory.to_dict())
-        layout = copy.deepcopy(inventory.layout)
+        layout = pickle.loads(pickle.dumps(inventory.layout))
         if not isinstance(layout, dict) or layout.get("support_revision") not in COMPATIBLE_REVISIONS:
             raise ValueError("inventory predates separated-end support machining; requires new cuts")
         fingerprint = layout.pop("fingerprint", None)

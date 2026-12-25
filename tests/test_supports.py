@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from shapely.geometry import Point, Polygon, box, LineString
+from shapely.geometry import MultiPoint, Point, Polygon, box, LineString
 
 from parametric_deco.config import load_config
 from parametric_deco.geometry.backplate import generate_backplate, mounting_holes
@@ -85,9 +85,8 @@ def test_same_physical_board_for_every_nominal_preset():
         key = (c.envelope.width_mm, c.envelope.height_mm)
         boards.setdefault(key, set()).add((b.definition_id, b.revision, b.fingerprint))
         assert len(b.holes) == len(mounting_holes(c))
-        for hole in mounting_holes(c):
-            assert any(Polygon(r).centroid.distance(Point(hole.x_mm, hole.y_mm)) < 1e-7
-                       for r in b.holes)
+        bores = MultiPoint([Polygon(r).centroid for r in b.holes])
+        assert all(bores.distance(Point(h.x_mm, h.y_mm)) < 1e-7 for h in mounting_holes(c))
     assert set(boards) == {(800, 800), (1000, 1000), (1400, 1400)}
     assert all(len(values) == 1 for values in boards.values())
 

@@ -438,10 +438,13 @@ def _moved(run, matrix):
     def point(x, y):
         return matrix[0][0] * x + matrix[0][1] * y, matrix[1][0] * x + matrix[1][1] * y
 
-    return Run(run.path @ np.asarray(matrix).T, run.leds, run.hood,
+    path, ends = run.path @ np.asarray(matrix).T, [(*point(x, y), lead) for x, y, lead in run.ends]
+    if np.linalg.det(matrix) < 0:
+        # Reversed, so that the rail stays on the left of its path.
+        path, ends = path[::-1], ends[::-1]
+    return Run(path, run.leds, run.hood,
                [(*point(x, y), through, affinity.affine_transform(ear, turn))
-                for x, y, through, ear in run.ears],
-               [(*point(x, y), lead) for x, y, lead in run.ends],
+                for x, y, through, ear in run.ears], ends,
                [affinity.affine_transform(p, turn) for p in run.plies], run.hidden_deg,
                master=(run, turn))
 
@@ -470,21 +473,30 @@ def select(site, light, stock, config, runs):
             continue
         halo = unary_union([_side(r.path, -HALO_MM - 30) for r in orbit]).buffer(0)
         orbits.append((orbit, unary_union(shapes), halo.intersection(visible)))
+    # Light per LED matters while the budget is tight, total light when it is not.
+    plans = [_greedy(orbits, light.max_leds, per_led) for per_led in (True, False)]
+    return max(plans, key=lambda plan: plan[1])[0]
+
+
+def _greedy(orbits, budget, per_led):
+    """Runs picked one orbit at a time, and the visible board area that they light."""
     chosen, taken, lit, bolts, wires = [], Polygon(), Polygon(), set(), {}
     leds = 0
+
+    def gain(row):
+        fresh, count = row[2].difference(lit).area, sum(r.leds for r in row[0]) + 3 * len(row[0])
+        if fresh < 40 * count:
+            return 0
+        return fresh / count if per_led else fresh
+
     while orbits:
-        def gain(row):
-            count = sum(r.leds for r in row[0])
-            return row[2].difference(lit).area / (count + 3 * len(row[0]))
         orbits = [row for row in orbits
-                  if leds + sum(r.leds for r in row[0]) <= light.max_leds
+                  if leds + sum(r.leds for r in row[0]) <= budget
                   and (taken.is_empty or row[1].distance(taken) >= GAP_MM + 0.8)]
-        if not orbits:
+        best = max(orbits, key=gain, default=None)
+        if best is None or not gain(best):
             break
-        best = max(orbits, key=gain)
         orbits = [row for row in orbits if row is not best]
-        if gain(best) < 40:
-            break
         new_bolts = {_key(e) for r in best[0] for e in r.ears}
         new_wires = [_key(e) for r in best[0] for e in r.ends]
         crowd = dict(wires)
@@ -499,7 +511,7 @@ def select(site, light, stock, config, runs):
         taken, lit = taken.union(best[1]), lit.union(best[2])
         bolts |= new_bolts
         wires, leds = crowd, leds + sum(r.leds for r in best[0])
-    return chosen
+    return chosen, lit.area
 
 
 def _key(spot):
@@ -522,7 +534,12 @@ def _patch(frame, x0, y0, x1, y1):
 
 
 def tie_stations(run, light):
-    """Distances along the strip where a cable tie fits between two LED units."""
+    """Distances along the path where a cable tie fits between two LED units."""
+    if run.master:
+        source, turn = run.master
+        marks = tie_stations(source, light)
+        reversed_path = turn[0] * turn[3] - turn[1] * turn[2] < 0
+        return sorted(source.line.length - m for m in marks) if reversed_path else marks
     pitch, line = light.led_pitch_mm, run.line
     every = max(1, round(100 / pitch))
     marks = sorted({1, *range(1, run.leds, every), run.leds - 1})
@@ -869,7 +886,9 @@ def generate(config, assembly):
                               'out': [round(v, 3) for v in ends[1][:2]]},
             'front_leads_mm': {'in': math.ceil(ends[0][2]), 'out': math.ceil(ends[1][2])},
             'bolts': fixings, 'bolt_envelopes': envelopes, 'hood': run.hood,
-            'tie_positions_mm': [round(v, 3) for v in tie_stations(run, light)] if run.tied else [],
+            'tie_positions_mm': sorted(
+                round(run.line.length - v if flip else v, 3)
+                for v in tie_stations(run, light)) if run.tied else [],
             'retention': None,
             'concealment': {'emitter_facing': 'sideways, away from the hidden rail',
                             'direct_emitter_view_from_front': False,

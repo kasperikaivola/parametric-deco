@@ -33,7 +33,7 @@ def lit(request):
     if request.param == 'creature-mask':
         return load_config(Path('examples/layered-creature-led.json'))
     c = load_config(Path('examples') / (request.param + '.json'))
-    return config_from_dict({**c.to_dict(), 'lighting': {'enabled': True}})
+    return config_from_dict({**c.to_dict(), 'lighting': {'enabled': True, 'layout': 'clamps'}})
 
 
 @pytest.fixture(scope='module')

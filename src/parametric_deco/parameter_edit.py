@@ -149,6 +149,18 @@ def _field_limit(data, path):
         return _enum('rest', 'raised_crown')
     if path == ('lighting', 'emission'):
         return _enum('auto', 'backwash', 'underside')
+    if path == ('lighting', 'layout'):
+        return _enum('auto', 'rails', 'clamps')
+    if path == ('lighting', 'max_segments'):
+        return _closed(2, 64, integer=True)
+    if path == ('lighting', 'max_leds'):
+        return _closed(10, 1000, integer=True)
+    if path == ('lighting', 'min_run_leds'):
+        return _closed(3, min(60, int(_num(data, ('lighting', 'max_run_leds'), 60))), integer=True)
+    if path == ('lighting', 'max_run_leds'):
+        return _closed(max(3, int(_num(data, ('lighting', 'min_run_leds'), 5))), 300, integer=True)
+    if path == ('lighting', 'min_hidden_deg'):
+        return _closed(0, 80)
     if path == ('lighting', 'min_segment_leds'):
         hi = int(_num(data, ('lighting', 'segment_leds'), 1))
         return Limit('null or ' + _closed(1, hi, integer=True).phrase, 'int', 1, hi,

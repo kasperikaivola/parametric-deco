@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .config import PLATE_STYLES, validate_config
+from .config import PLATE_STYLES, STYLE_PARAMETERS, validate_config
 from .geometry.backplate import generate_backplate
 from .geometry.module import generate_module
 from .geometry.joints import rib_slot_centres
@@ -28,6 +28,11 @@ def assemble(config, inventory=None):
     from dataclasses import replace
     from .wall_mount import plan_wall_mount, wall_mount_warnings
 
+    template = ((inventory.layout or {}).get("source_template") if inventory is not None
+                and isinstance(inventory.layout or {}, dict) else None)
+    if isinstance(template, dict) and config.style in STYLE_PARAMETERS:
+        # Say so before the long check of every saved part.
+        _require_family(config, template.get("layout"))
     base_inventory, saved = prepare_inventory(config, inventory)
     build = supported_build(config, base_inventory, _assemble)
     build = add_lighting(config, build, inventory, saved)
@@ -39,22 +44,25 @@ def assemble(config, inventory=None):
                    warnings=(*build.warnings, *wall_mount_warnings(plan)))
 
 
+def _require_family(config, layout):
+    expected = {
+        "laminar": "laminar-organism-v2",
+        "layered-creature": "creature-organism-v3",
+        "radial-weave": "radial-weave-v1",
+        "rib-study": None,
+        "mandala": "lotus-mandala-v1",
+        "moth": "layered-moth-v1",
+    }[config.style]
+    if (layout.get("family") if isinstance(layout, dict) else None) != expected:
+        raise ValueError("inventory style/family differs from request; generate new cuts")
+
+
 def _assemble(config, inventory=None):
     report = validate_config(config)
     if not report.digital_valid:
         raise ValueError("; ".join(i.message for i in report.issues))
     if inventory is not None:
-        expected_family = {
-            "laminar": "laminar-organism-v2",
-            "layered-creature": "creature-organism-v3",
-            "radial-weave": "radial-weave-v1",
-            "rib-study": None,
-            "mandala": "lotus-mandala-v1",
-            "moth": "layered-moth-v1",
-        }[config.style]
-        family = inventory.layout.get("family") if isinstance(inventory.layout, dict) else None
-        if family != expected_family:
-            raise ValueError("inventory style/family differs from request; generate new cuts")
+        _require_family(config, inventory.layout)
     if config.style in PLATE_STYLES:
         from .organism_assembly import assemble_organism
 

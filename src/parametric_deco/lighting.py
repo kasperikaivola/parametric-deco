@@ -650,14 +650,22 @@ def _generate(config, assembly):
             raise ValueError('lighting: completed carrier placement blocks an emitter corridor')
     if not _retention_clear(assembly, anchor, existing):
         raise ValueError('lighting: bottom input tie/head/cable clearance blocked')
-    # Stable nearest-neighbour serial route from the single input.
-    pending = list(segments)
+    # Shortest serial route from the single input; a strip may run in either direction.
+    from .lighting_rails import route_order
+
+    def spot(point):
+        return point[0], point[1], 0.0, point[2]
+
+    order, flips, _ = route_order(
+        spot(anchor['emitter_position_mm']),
+        [(spot(s['strip_start_mm']), spot(s['strip_end_mm'])) for s in segments],
+        lambda a, b: math.dist((a[0], a[1], a[3]), (b[0], b[1], b[3])))
     ordered, jumpers = [], []
-    previous = anchor['emitter_position_mm']
-    source = 'input'
-    while pending:
-        s = min(pending, key=lambda s: (math.dist(previous, s['strip_start_mm']), s['segment_id']))
-        pending.remove(s)
+    previous, source = anchor['emitter_position_mm'], 'input'
+    for index, flip in zip(order, flips):
+        s = segments[index]
+        if flip:
+            s['strip_start_mm'], s['strip_end_mm'] = s['strip_end_mm'], s['strip_start_mm']
         jumpers.append({'from': source, 'to': s['segment_id'],
                         'signals': ['V+', 'DATA', 'GND'],
                         'data_from_pin': 'DATA' if source == 'input' else 'DOUT',
@@ -668,6 +676,7 @@ def _generate(config, assembly):
                         'routing_status': 'manual_dress_around_structure_required'})
         previous, source = s['strip_end_mm'], s['segment_id']
         ordered.append(s)
+
     def feed_route(name):
         destination = next(s for s in ordered if s['segment_id'] == name)['strip_start_mm']
         return (math.ceil(math.dist(anchor['emitter_position_mm'], destination)

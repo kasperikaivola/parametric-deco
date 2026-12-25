@@ -1,4 +1,59 @@
-# Optional concealed addressable strip mounting
+# Hidden addressable LED strips
+
+`lighting.layout` chooses how strips are held:
+
+| Layout | Holds strips | Used for |
+| --- | --- | --- |
+| `rails` | On edge, on curved plywood rails bolted to the board | Laminar, moth and other designs with room behind the lowest plates |
+| `clamps` | Flat, in small trays clamped to plate edges | Low or crowded artwork: creature, radial weave, mandala, rib study |
+| `auto` (default) | Rails if they carry at least as many LEDs as the clamps are asked for, else clamps | |
+
+## Rails
+
+Each rail follows a stretch of the artwork's outline 15 to 34 mm inside it. It is a stack of glued plies: a base
+with arms to the bolt holes, one or more plies up to the strip width, and where needed a top ply that reaches over
+the strip. The strip stands on the outer edge, 1 mm above the board, and shines outward. The board
+lights up around the outline while the LEDs stay out of sight.
+
+| Rails from the front | Wiring from behind |
+| --- | --- |
+| ![](images/led-rails/plan.webp) | ![](images/led-rails/wiring.webp) |
+| Cross-section | Glow (sketch) |
+| ![](images/led-rails/section.webp) | ![](images/led-rails/glow.webp) |
+
+```sh
+parametric-deco build examples/moth-led.json --out build/moth-led
+```
+
+| Setting | Default | Meaning |
+| --- | ---: | --- |
+| layout | auto | `auto`, `rails` or `clamps` |
+| max_leds | 180 | Upper limit for the whole design |
+| min_run_leds, max_run_leds | 5, 60 | Shortest and longest strip run |
+| min_hidden_deg | 45 | LEDs must stay hidden up to this angle from straight ahead |
+
+Strip size, pitch, voltage, current, `injection_limit_a`, wire slack and voltage-drop settings work as below.
+`max_segments`, `segment_leds`, `min_segment_leds`, `emission` and `min_throw_mm` concern clamps only.
+
+**Placement.** Runs are the longest ones that bend at 20 mm radius or more, clear every plate, tube and bolt, and
+reach at least two free board holes with their arms. Among these the generator picks the set that lights the most
+visible board. Mirrored and rotated designs get exact copies on every side.
+
+**Fixing.** M5 bolts go in from the front, with nut and washer behind the board, clear of the wall.
+Cable ties sit between two LEDs. No artwork part is cut or drilled.
+
+**Wiring.** Wires pass the board through a free hole at each strip end. Behind the board they take the shortest path
+around bolt heads, nuts and wall standoffs. The data order and the direction of each strip are chosen
+for the least wire. Ties through pairs of neighbouring holes hold the bundle.
+
+**Files.** Besides the files described below: `lighting-pixels.json` and `.csv` (position and direction of
+each LED in data order), `lighting-wiring.svg` (rear view at 1:1), and `lighting-plan.png`, `lighting-wiring.png`,
+`lighting-section.png` and `lighting-glow.png` in `views/`. `lighting-instructions.md` ends with the cut list of the
+design.
+
+Saved parts keep the layout they were made with, so `auto` reopens older clamp designs unchanged.
+
+## Clamps
 
 Lighting runs after the latest universal-grid `supported_build`; it checks the
 actual machined contours and modeled end-support hardware, then attaches its
@@ -25,8 +80,8 @@ PYTHONPATH=src python -m parametric_deco.cli build examples/rib-study-led.json -
 | strip_thickness_mm | 2 | Total backing/component height |
 | led_pitch_mm | 16.666667 | Length per addressable cut unit |
 | clearance_mm | 0.5 | Minimum footprint shielding margin and vertical gap |
-| segment_leds | 1 | Addressable cut units per carrier, integer 1–20 |
-| max_segments | 12 | Requested density ceiling, integer 2–64; must cover all modules |
+| segment_leds | 1 | Addressable cut units per carrier, integer 1–20; with `auto` a carrier takes up to 6 where they fit |
+| max_segments | 12 | Requested density ceiling, integer 2–64; with `clamps` it must cover all modules |
 | voltage_v | 5 | Purchased strip voltage: 5, 12 or 24 |
 | current_per_led_ma | 60 | User supplied worst-case current per cut unit |
 | injection_limit_a | 2 | Estimated maximum per internal power group |
@@ -136,9 +191,9 @@ Two ties wrap an incoming <=5 mm diameter cable along Y; heads sit behind tray.
 The full cable/tie/head paths clear the board without adding rear spacers, so
 the default 10 mm rear clearance remains supported. A dedicated input section
 shows this stack. Two ties provide strain relief for one external V+/DATA/GND cable and purchased inline
-connector. Internal power feeds all originate from that same input. Deterministic
-nearest-neighbour ordering links controller DATA to first DIN, then each DOUT to
-next DIN. This data input is not a firmware programming port. Separate fused
+connector. Internal power feeds all originate from that same input. The
+shortest route links controller DATA to first DIN, then each DOUT to
+next DIN; a strip may run in either direction. This data input is not a firmware programming port. Separate fused
 power groups have explicit feed routes; V+ is omitted across group boundaries.
 
 `lighting-routing.json` exports ordered segments, data pin semantics, jumpers,
@@ -186,22 +241,19 @@ No emitter radiation, ray-bounce, voltage-drop, firmware or thermal simulation i
 provided. All electrical components are externally purchased; no electronics are
 claimed to be manufactured by the generator.
 
-The enabled examples use **one addressable unit per segment**. Short strips clear radial fins and can be distributed at useful density by
-increasing `max_segments`. The common default requests up to twelve carriers.
-The denser enabled examples request 18/16/24/8 respectively. This is accent
-lighting, not a measured even-lighting design. Longer requested segments also
-work where geometry permits. Candidates maintain at least 30 mm XY spacing
-(or strip width plus twice clearance, whichever is greater).
+Clamp carriers are accent lighting, not an even wash. Candidates maintain at least 30 mm XY spacing
+(or strip width plus twice clearance, whichever is greater). The examples request 18/16/24/8 carriers.
 
-| Example style | Segments / addressable units | Backwash / underside (auto) | Spatial coverage |
-| --- | ---: | ---: | --- |
-| laminar | 18 / 18 | 18 / 0 | Three carriers per each of six lobe plates |
-| layered-creature | 16 / 16 | 6 / 10 | Head six, crown limbs three each, jaw limbs two each; stacked armour leaves no throw under most limb edges |
-| radial-weave | 24 / 24 | 12 / 12 | Two short strips per each of twelve modules on both strands |
-| rib-study | 5 / 5 (requested ceiling 8) | 5 / 0 | Five separated carriers on available broad closure material; capacity limited |
+| Example | Layout | Runs / LEDs | Coverage |
+| --- | --- | ---: | --- |
+| moth-led | rails | 8 / 156 | Every wing outline |
+| laminar-led | rails | 3 / 21 | One outline stretch per rotated group |
+| layered-creature-led | clamps | 16 / 24 | 6 backwash, 10 underside; stacked armour leaves no throw under most limb edges |
+| radial-weave-led | clamps | 24 / 24 | 12 backwash, 12 underside, two per module |
+| rib-study-led | clamps | 4 / 6 | Broad closure plates only; capacity limited |
 
-The committed images and `concealed-led-evidence.json` below predate the emission
-setting and show the underside layout; set `"emission": "underside"` to reproduce them.
+The committed images and `concealed-led-evidence.json` below predate rails and the emission setting. Set
+`"layout": "clamps"`, `"emission": "underside"` to reproduce them.
 
 Actual positions and XYZ spans are recorded in `concealed-led-evidence.json`.
 Coverage refers to mechanical placement, not measured light spread. Individual
