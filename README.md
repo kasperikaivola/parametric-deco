@@ -1,7 +1,8 @@
 # Parametric Deco
 
 Generate varied plywood relief sculptures from one configuration workflow.
-Choose **laminar**, **layered-creature**, **radial-weave** or **rib-study**, then
+Choose **laminar**, **layered-creature**, **radial-weave**, **rib-study**,
+**mandala** or **moth**, then
 adjust that style's parameters. Each style keeps its useful geometry and joinery;
 all share immutable manufactured inventory, laser cuts, preview and projection
 assets. Nominal plywood is 6 mm. Width, height and depth are independent requests;
@@ -19,6 +20,7 @@ parametric-deco init --style laminar --out my-design.json
 parametric-deco build my-design.json --out build/my-design
 parametric-deco preview build/my-design
 parametric-deco visuals build/my-design --out build/my-visuals --visible-only
+parametric-deco render build/my-design --out build/my-show.mp4 --seconds 16
 ```
 
 On Windows, activate with `.venv\Scripts\activate`. Open the localhost URL printed
@@ -45,10 +47,11 @@ input, reusable retention ties, and routing/BOM exports. By default strips face
 away from the viewer onto the board or lower artwork (backwash halo), falling back
 to the host underside where layers are stacked too tightly; WS2812B-style strips,
 variable segment lengths and voltage-drop estimates are covered in the guide. Set `lighting.enabled`
-to `true` in JSON or the desktop tree; `examples/*-led.json` cover all four styles.
+to `true` in JSON or the desktop tree; `examples/*-led.json` show it on four styles. Mandala and moth need
+`lighting.max_segments` of at least one carrier per plate (default moth 13, mandala 19).
 Geometry views do not simulate illumination.
 
-There are **four implemented generators** and **15 example configurations**, including geometry presets and supported inventory poses. The [complete matched gallery](docs/implementation/gallery.md) shows every example, its actual mounting hardware, and exact end-support evidence. All nominal-size designs use the **same physical backplate and hole grid**; 800/1400 mm presets require different board stock sizes.
+There are **six implemented generators** and **19 example configurations**, including geometry presets and supported inventory poses. The [complete matched gallery](docs/implementation/gallery.md) shows every example, its actual mounting hardware, and exact end-support evidence. All nominal-size designs use the **same physical backplate and hole grid**; 800/1400 mm presets require different board stock sizes.
 
 The same orthographic cameras, materials and framing apply below. Front looks onto XY from +Z; three-quarter shows relief. Blue-grey end-clamp hardware is real modeled geometry; [mounting details](docs/implementation/mounting.md) explain the load paths.
 
@@ -56,6 +59,16 @@ The same orthographic cameras, materials and framing apply below. Front looks on
 | --- | --- | --- | --- | --- |
 | Front | ![](docs/implementation/images/gallery/laminar/front.png) | ![](docs/implementation/images/gallery/layered-creature/front.png) | ![](docs/implementation/images/gallery/radial-weave/front.png) | ![](docs/implementation/images/gallery/rib-study/front.png) |
 | Three-quarter | ![](docs/implementation/images/gallery/laminar/three-quarter.png) | ![](docs/implementation/images/gallery/layered-creature/three-quarter.png) | ![](docs/implementation/images/gallery/radial-weave/three-quarter.png) | ![](docs/implementation/images/gallery/rib-study/three-quarter.png) |
+
+| View | Mandala · `mandala-lotus` | Moth · `moth-emperor` |
+| --- | --- | --- |
+| Front | ![](docs/implementation/images/gallery/mandala/front.png) | ![](docs/implementation/images/gallery/moth/front.png) |
+| Three-quarter | ![](docs/implementation/images/gallery/mandala/three-quarter.png) | ![](docs/implementation/images/gallery/moth/three-quarter.png) |
+| Projected show (simulated) | ![](docs/implementation/images/projection/lotus-bloom.webp) | ![](docs/implementation/images/projection/moth-flight.webp) |
+
+Projection content is built from up to six layers with nine effects, twelve coordinates,
+colour ramps, tempo and part selection. Pick one of the named looks or compose your own:
+see [projection content](docs/implementation/projection-content.md).
 
 Creature anatomy is centered on equivalent grid rows; radial defaults to a vertical
 90° orientation with grid-matched cuts. Both views share the same exported assembly;
@@ -75,7 +88,8 @@ The project exports ISF/PNG resources and [manual host setup](docs/implementatio
 
 Technical references: [architecture](docs/software-architecture.md),
 [fabrication](docs/implementation/fabrication.md), [joint mechanics](docs/implementation/joint-mechanism.md),
-[visual data](docs/implementation/visual-data.md), [validation](docs/implementation/validation-status.md).
+[visual data](docs/implementation/visual-data.md),
+[projection content](docs/implementation/projection-content.md), [validation](docs/implementation/validation-status.md).
 
 ```sh
 python -m pytest -q -rs

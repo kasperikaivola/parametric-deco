@@ -5,7 +5,8 @@ import pytest
 from parametric_deco.config import config_from_dict
 
 
-@pytest.mark.parametrize('style', ['laminar', 'layered-creature', 'radial-weave', 'rib-study'])
+@pytest.mark.parametrize('style', ['laminar', 'layered-creature', 'radial-weave', 'rib-study',
+                                   'mandala', 'moth'])
 def test_style_roundtrip(style):
     config = config_from_dict({'schema_version': 2, 'style': style, 'parameters': {}})
     public = config.to_dict()
@@ -37,7 +38,8 @@ def test_cli_styles_and_init(tmp_path, capsys):
     from parametric_deco.cli import main
     assert main(['styles']) == 0
     styles = json.loads(capsys.readouterr().out)
-    assert {s['style'] for s in styles} == {'laminar', 'layered-creature', 'radial-weave', 'rib-study'}
+    assert {s['style'] for s in styles} == {
+        'laminar', 'layered-creature', 'radial-weave', 'rib-study', 'mandala', 'moth'}
     for style in styles:
         path = tmp_path / (style['style'] + '.json')
         assert main(['init', '--style', style['style'], '--out', str(path)]) == 0

@@ -1,15 +1,18 @@
 """Explicit per-face content atlas; calibration belongs to the projector host."""
 
 from dataclasses import asdict
+from fnmatch import fnmatchcase
+from hashlib import sha256
 import math
 
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely import contains_xy, points, distance, boundary, line_locate_point
+from shapely import contains_xy, points, distance, line_locate_point
+from shapely.geometry import LineString
 
-from ..model import AtlasResult
+from ..model import AtlasResult, Surface
 from ..validation import instance_bounds
-from .settings import EDGE_RANGE_MM
+from .settings import EDGE_RANGE_MM, content_layers
 
 
 def _pack_faces(records, width, height, gutter):
@@ -54,7 +57,8 @@ def _pack_faces(records, width, height, gutter):
     return best, low
 
 
-def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=None):
+def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=None,
+                   parts=(), include_board=False):
     if (
         type(width) is not int
         or type(height) is not int
@@ -75,6 +79,12 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
     if selected is not None and not selected <= keys:
         raise ValueError("unknown surface IDs: " + ", ".join(sorted(selected - keys)))
     records = []
+    if include_board and selected is None:
+        # The board carries no stored faces: it is only a target when asked for.
+        for inst in assembly.instances:
+            if inst.role == "backplate":
+                records.append((inst, assembly.definition_for(inst),
+                                _board_front(assembly.definition_for(inst))))
     for inst, definition, face in available:
         include = (
             inst.instance_id + "--" + face.surface_id in selected
@@ -93,7 +103,7 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
     packed, density = _pack_faces(records, width, height, gutter)
     arrays = {
         name: np.zeros((height, width, 4), dtype=np.uint8)
-        for name in ("localData", "worldData", "worldFineData", "idData", "edgeData")
+        for name in ("localData", "worldData", "worldFineData", "idData", "edgeData", "partData")
     }
     instance_ids = {
         i.instance_id: index + 1
@@ -114,7 +124,9 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
     ]
     minimum, maximum = _world_box(assembly, bounds)
     span = np.maximum(maximum - minimum, 1e-9)
-    curves = _path_curves(assembly)
+    curves = {k: line.simplify(0.05) for k, line in _path_curves(assembly).items()}
+    round_modules = set((assembly.composition or {}).get("radial_modules", ()))
+    module_order = _module_order(assembly)
     paths = {p[0]: p[1:3] for p in assembly.effect_paths}
     tiles, mapping, placements = [], {}, {}
     calibration = Image.new("RGBA", (width, height), (0, 0, 0, 0))
@@ -137,10 +149,19 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         start, end = paths.get(inst.instance_id, (0.0, 1.0))
         dmin, _, dmax, _ = definition.polygon.bounds
         curve = curves.get(inst.instance_id)
-        if curve is None:
+        if inst.role == "backplate":
+            away = np.hypot(world[..., 0], world[..., 1])
+            along = away / max(away.max(), 1e-9)
+        elif inst.module_id in round_modules and curve is not None:
+            middle = curve.interpolate(0.5, normalized=True)
+            away = np.hypot(world[..., 0] - middle.x, world[..., 1] - middle.y)
+            along = np.clip(away / max(away[valid].max(), 1e-9), 0, 1) if valid.any() else away
+        elif curve is None:
             along = np.clip((local3d[:, :, 0] - dmin) / (dmax - dmin), 0, 1)
         else:
-            along = line_locate_point(curve, points(world[..., 0], world[..., 1]), normalized=True)
+            along = np.zeros(valid.shape)
+            along[valid] = line_locate_point(
+                curve, points(world[valid, 0], world[valid, 1]), normalized=True)
         phase = start + (end - start) * along
         local = np.stack((uu, vv, phase, valid), axis=-1)
         coords = np.concatenate(
@@ -150,9 +171,17 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         ids = np.zeros((th, tw, 4), dtype=np.uint8)
         ids[:, :, :3] = ((identity >> 16) & 255, (identity >> 8) & 255, identity & 255)
         ids[:, :, 3] = valid * 255
-        edge = np.clip(distance(points(u, v), boundary(polygon)) / EDGE_RANGE_MM, 0, 1)
-        edges = np.stack((edge, phase, np.zeros_like(edge), valid), axis=-1)
-        for name, data in (("localData", local), ("worldData", coords), ("edgeData", edges)):
+        edge, outline = _contour(polygon, u, v, valid, inst.role == "backplate")
+        coarse = np.rint(np.clip(phase, 0, 1) * 255)
+        edges = np.stack((edge, np.clip(phase, 0, 1) * 255 - coarse + 0.5, outline, valid), axis=-1)
+        number = sum(1 << bit for bit, patterns in enumerate(parts)
+                     if patterns and selects(patterns, inst)) + 128
+        part = np.zeros((th, tw, 4))
+        part[:] = (module_order.get(inst.module_id, 0.0),
+                   sha256(inst.instance_id.encode()).digest()[0] / 255, number / 255, 1)
+        part[..., 3] = valid
+        for name, data in (("localData", local), ("worldData", coords), ("edgeData", edges),
+                           ("partData", part)):
             encoded = np.rint(np.clip(data, 0, 1) * 255).astype(np.uint8)
             encoded[~valid] = 0
             arrays[name][y : y + th, x : x + tw] = encoded
@@ -231,7 +260,11 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
             "worldFineData": "RGBA8 residual of worldData, validity; with both sampled 0..1, "
                              "normalized xyz = (255*world + fine - 0.5)/255",
             "idData": "RGBA8 big-endian instance ID RGB24,validity; zero is background",
-            "edgeData": f"RGBA8 distance to actual face boundary / {EDGE_RANGE_MM:g} mm,phase,0,validity",
+            "edgeData": f"RGBA8 distance to actual face boundary / {EDGE_RANGE_MM:g} mm, residual "
+                        "of the path phase, position along the nearest contour, validity; "
+                        "phase = (255*local.b + edge.g - 0.5)/255",
+            "partData": "RGBA8 module order 0..1, random value per part, layer selection bits "
+                        "(bit n: layer n selects this part by pattern; bit 7 always set), validity",
         },
         "inputs": {
             "localData": "local.png",
@@ -239,6 +272,7 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
             "worldFineData": "world-fine.png",
             "idData": "ids.png",
             "edgeData": "edges.png",
+            "partData": "parts.png",
             "calibrationImage": "calibration.png",
         },
         "paths": sorted(assembly.effect_paths, key=lambda p: p[1]),
@@ -249,6 +283,72 @@ def generate_atlas(assembly, width, height, *, surfaces="broad", surface_ids=Non
         "host_validation": "not_run",
     }
     return AtlasResult(manifest, textures, mapping)
+
+
+def atlas_for(assembly, settings, *, width=None, height=None, surfaces=None, surface_ids=None):
+    """Data images for these projection settings; arguments replace single choices."""
+    choices = {
+        "width": settings.atlas_width if width is None else width,
+        "height": settings.atlas_height if height is None else height,
+        "surfaces": surfaces or settings.surfaces, "surface_ids": surface_ids,
+        "parts": [layer.parts for layer in content_layers(settings)],
+        "include_board": settings.include_board}
+    # An export needs the same images for the viewer and for the projector view.
+    if _latest and _latest[0] is assembly and _latest[1] == choices:
+        return _latest[2]
+    result = generate_atlas(assembly, **choices)
+    _latest[:] = [assembly, choices, result]
+    return result
+
+
+_latest = []
+
+
+def selects(patterns, instance):
+    """Whether a layer's ``parts`` patterns name this part."""
+    names = (instance.instance_id, instance.module_id, "role:" + instance.role)
+    return any(fnmatchcase(name, pattern) for pattern in patterns for name in names)
+
+
+def _board_front(definition):
+    polygon = definition.polygon
+    return Surface("front", (0.0, 0.0, float(definition.thickness_mm)), (1.0, 0.0, 0.0),
+                   (0.0, 1.0, 0.0), tuple(polygon.exterior.coords[:-1]),
+                   tuple(tuple(r.coords[:-1]) for r in polygon.interiors))
+
+
+def _module_order(assembly):
+    """Modules in content order, 0..1. Partners sharing a path interval share their place."""
+    start = {}
+    paths = {p[0]: p[1] for p in assembly.effect_paths}
+    for i in assembly.instances:
+        if i.instance_id in paths:
+            value = paths[i.instance_id]
+            start[i.module_id] = min(value, start.get(i.module_id, value))
+    ranks = sorted(set(start.values()))
+    return {name: ranks.index(value) / max(len(ranks) - 1, 1) for name, value in start.items()}
+
+
+def _contour(polygon, u, v, valid, outer_only):
+    """Distance to the nearest contour and the position along that contour, both 0..1."""
+    away = np.zeros(u.shape)
+    along = np.zeros(u.shape)
+    rings = [polygon.exterior] if outer_only else [polygon.exterior, *polygon.interiors]
+    spots = points(u[valid], v[valid])
+    if not len(spots):
+        return away, along
+    # 0.05 mm is far below one 8-bit step of either channel and halves the work.
+    lines = [LineString(ring.coords).simplify(0.05) for ring in rings]
+    reach = np.stack([distance(spots, line) for line in lines])
+    nearest = reach.argmin(axis=0)
+    position = np.zeros(len(spots))
+    for k, line in enumerate(lines):
+        chosen = nearest == k
+        if chosen.any():
+            position[chosen] = line_locate_point(line, spots[chosen], normalized=True)
+    away[valid] = np.clip(reach.min(axis=0) / EDGE_RANGE_MM, 0, 1)
+    along[valid] = position
+    return away, along
 
 
 def _world_box(assembly, bounds):

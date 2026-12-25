@@ -51,6 +51,20 @@ def main(argv=None):
     p.add_argument('--projection-config', type=Path,
                    help='schema-v2 config whose projection settings configure ISF output')
     p.add_argument("--force", action="store_true")
+    commands.add_parser("looks", help="list named projection looks for projection.preset")
+    p = commands.add_parser("render", help="render the projection as a seamless loop, ready to "
+                            "play on one slice")
+    p.add_argument("directory", type=Path, help="exported build")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--look", help="use a named look instead of the build's own content")
+    p.add_argument("--seconds", type=float, default=8.0,
+                   help="loop length; speeds are rounded to whole cycles")
+    p.add_argument("--fps", type=int, default=30)
+    p.add_argument("--size", type=int, help="longer side in pixels, at most projector_pixels")
+    p.add_argument("--codec", choices=("h264", "prores", "hap", "png"), default="h264")
+    p.add_argument("--on-artwork", action="store_true",
+                   help="show the light on the plywood for a preview instead of projector content")
+    p.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "gui":
@@ -65,6 +79,29 @@ def main(argv=None):
             with args.out.open("x") as stream:
                 stream.write(json.dumps(config.to_dict(), indent=2) + "\n")
             print(str(args.out))
+            return 0
+        if args.command == "looks":
+            from .visuals.presets import PRESETS, names_parts
+            for name, data in PRESETS.items():
+                layers = [data, *data.get("layers", ())]
+                print(f"{name}: " + " + ".join(layer.get("effect", "pulse") for layer in layers)
+                      + (" (names parts of its own design)" if names_parts(name) else ""))
+            return 0
+        if args.command == "render":
+            from .visuals.software import render_loop
+
+            settings = None
+            if args.look:
+                from .visuals.presets import names_parts, preset_settings
+                from .visuals.settings import projection_from_dict
+                if names_parts(args.look):
+                    raise ValueError(f"--look: {args.look} needs its own data images; set "
+                                     "projection.preset in the config and build again")
+                settings = projection_from_dict(preset_settings(args.look))
+            print(json.dumps(render_loop(
+                args.directory, args.out, seconds=args.seconds, fps=args.fps, longest=args.size,
+                codec=args.codec, settings=settings, on_artwork=args.on_artwork,
+                force=args.force), indent=2))
             return 0
         if args.command == "preview":
             directory = args.directory.resolve()
@@ -81,7 +118,7 @@ def main(argv=None):
                 server.server_close()
             return 0
         if args.command == "visuals":
-            from .visuals.atlas import generate_atlas
+            from .visuals.atlas import atlas_for
             from .visuals.isf import export_isf_resources, export_projector_map
 
             assembly = Assembly.from_dict(
@@ -89,8 +126,8 @@ def main(argv=None):
             )
             settings = load_config(args.projection_config).projection if args.projection_config else None
             if settings is None and (args.directory / 'projection/projection.json').exists():
-                from .visuals.settings import Projection
-                settings = Projection(**json.loads(
+                from .visuals.settings import projection_from_dict
+                settings = projection_from_dict(json.loads(
                     (args.directory / 'projection/projection.json').read_text()))
             if settings is None:
                 from .visuals.settings import Projection
@@ -103,13 +140,8 @@ def main(argv=None):
 
                 selected = projection_visibility(
                     assembly, settings.projector_mm)["recommended_surface_ids"]
-            atlas = generate_atlas(
-                assembly,
-                args.width if args.width is not None else settings.atlas_width,
-                args.height if args.height is not None else settings.atlas_height,
-                surfaces=args.surfaces or settings.surfaces,
-                surface_ids=selected,
-            )
+            atlas = atlas_for(assembly, settings, width=args.width, height=args.height,
+                              surfaces=args.surfaces, surface_ids=selected)
             result = export_isf_resources(atlas, args.out, force=args.force, projection=settings)
             export_projector_map(assembly, atlas, settings, args.out)
             print(json.dumps({"files": len(result.paths), "out": str(args.out)}))

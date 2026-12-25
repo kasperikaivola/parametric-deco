@@ -3,10 +3,27 @@
 'use strict';
 window.decoCreateProjection = function (gl, content, center, requestDraw) {
   let settings = {...content.settings}, ready = false, paused = false;
-  let time = 0, last = null, frames = 0;
+  let time = 0, last = null, frames = 0, vectors = null, layerCount = 1;
   const textures = [], ranges = [], loc = {};
-  const effects = ['pulse', 'rings', 'checker', 'solid'];
-  const coordinates = ['path', 'local_u', 'local_v', 'world_x', 'world_y', 'world_z', 'radial'];
+  const enums = content.enums, STRIDE = enums.vectors;
+  // Same order as layer_vectors() in visuals/settings.py and DecoLayer in the shader.
+  function layerVectors(c, index) {
+    const none = [0, 0, 0, 0], more = c.palette || [];
+    return [
+      [enums.effect.indexOf(c.effect), enums.coordinate.indexOf(c.coordinate),
+        enums.wave.indexOf(c.wave), enums.blend.indexOf(c.blend || 'normal')],
+      [c.speed, c.phase, c.repeats, c.width],
+      [c.softness, c.brightness, c.opacity === undefined ? 1 : c.opacity,
+        c.parts && c.parts.length ? index : 7],
+      [c.mirror ? 1 : 0, c.warp, c.warp_scale, c.twist],
+      [c.stagger, c.scatter, c.center[0], c.center[1]],
+      [c.edge_only ? 1 + enums.edge_style.indexOf(c.edge_style) : 0, c.edge_width,
+        c.z_range[0], c.z_range[1]],
+      [1 + more.length, enums.color_by.indexOf(c.color_by), c.color_span, c.color_speed],
+      c.color, c.background, more[0] || none, more[1] || none, more[2] || none];
+  }
+  const moves = c => c.speed !== 0 && c.effect !== 'solid' ||
+    (c.palette || []).length > 0 && c.color_speed !== 0;
   function compile(type, source) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source); gl.compileShader(shader);
@@ -46,17 +63,12 @@ window.decoCreateProjection = function (gl, content, center, requestDraw) {
   const fs = compile(gl.FRAGMENT_SHADER, `
     precision highp float;
     varying vec2 vUV;
-    uniform sampler2D localData, worldData, worldFineData, edgeData;
-    uniform int effect, coordinate;
-    uniform float speed, phase, repeats, width, softness, edgeWidth, brightness, seconds;
-    uniform bool edgeOnly;
-    uniform vec4 color, background;
+    uniform sampler2D localData, worldData, worldFineData, edgeData, partData;
+    uniform float seconds;
     ${content.shader}
     void main() {
-      vec4 local = texture2D(localData, vUV);
-      vec4 world = texture2D(worldData, vUV);
-      world.rgb = (255.0 * world.rgb + texture2D(worldFineData, vUV).rgb - 0.5) / 255.0;
-      vec4 result = decoEffect(local, world, texture2D(edgeData, vUV), seconds);
+      vec4 result = decoEffect(decoPoint(texture2D(localData, vUV), texture2D(worldData, vUV),
+        texture2D(worldFineData, vUV), texture2D(edgeData, vUV), texture2D(partData, vUV)), seconds);
       if (result.a < 0.001) discard;
       gl_FragColor = result;
     }`);
@@ -65,8 +77,7 @@ window.decoCreateProjection = function (gl, content, center, requestDraw) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS))
     throw new Error(gl.getProgramInfoLog(program) || 'projection shader link failed');
   for (const name of ['uYaw', 'uPitch', 'uScaleX', 'uScaleY', 'uDepth', 'uExplode',
-    'effect', 'coordinate', 'speed', 'phase', 'repeats', 'width', 'softness',
-    'edgeWidth', 'brightness', 'seconds', 'edgeOnly', 'color', 'background'])
+    'uLayers', 'uLayerCount', 'uGrade', 'uRhythm', 'seconds'])
     loc[name] = gl.getUniformLocation(program, name);
   const attributes = ['aPosition', 'aUV', 'aShift'].map(name => gl.getAttribLocation(program, name));
   Promise.all(Object.entries(content.textures).map(([name, url], index) => new Promise((resolve, reject) => {
@@ -89,9 +100,12 @@ window.decoCreateProjection = function (gl, content, center, requestDraw) {
     document.getElementById('projectionStatus').textContent = error.message;
   });
   return {
-    set(value) { settings = {...settings, ...value}; requestDraw(); },
+    set(value) { settings = {...settings, ...value}; vectors = null; requestDraw(); },
     pause(value) { paused = value; last = null; requestDraw(); },
-    active() { return ready && settings.enabled && !paused && settings.speed !== 0 && settings.effect !== 'solid'; },
+    active() {
+      return ready && settings.enabled && !paused && ([settings, ...settings.layers].some(moves) ||
+        settings.bpm > 0 && settings.beat_flash > 0);
+    },
     state() { return {settings, paused, frames, time, ready, renderer: 'webgl', bufferUploads: 1}; },
     draw(camera, hidden, now) {
       if (!ready || !settings.enabled) { last = null; return; }
@@ -103,18 +117,23 @@ window.decoCreateProjection = function (gl, content, center, requestDraw) {
         gl.vertexAttribPointer(attribute, [3, 2, 3][index], gl.FLOAT, false, 32, [0, 12, 20][index]);
       });
       for (const [name, value] of Object.entries(camera)) gl.uniform1f(loc[name], value);
-      for (const name of ['speed', 'phase', 'repeats', 'width', 'softness', 'brightness'])
-        gl.uniform1f(loc[name], settings[name]);
-      gl.uniform1f(loc.seconds, time); gl.uniform1f(loc.edgeWidth, settings.edge_width);
-      gl.uniform1i(loc.edgeOnly, settings.edge_only ? 1 : 0);
-      gl.uniform1i(loc.effect, effects.indexOf(settings.effect));
-      gl.uniform1i(loc.coordinate, coordinates.indexOf(settings.coordinate));
-      gl.uniform4fv(loc.color, settings.color); gl.uniform4fv(loc.background, settings.background);
+      if (!vectors) {
+        const layers = [settings, ...settings.layers];
+        layerCount = layers.length;
+        vectors = new Float32Array(layerCount * STRIDE * 4);
+        vectors.set(layers.flatMap((c, n) => layerVectors(c, n)).flat());
+      }
+      gl.uniform4fv(loc.uLayers, vectors);
+      gl.uniform1f(loc.uLayerCount, layerCount);
+      gl.uniform4f(loc.uGrade, settings.master, settings.gamma, settings.saturation, settings.hue_shift);
+      gl.uniform4f(loc.uRhythm, settings.bpm, settings.beat_flash, 0, 0);
+      gl.uniform1f(loc.seconds, time);
       for (const {name, index, texture} of textures) {
         gl.activeTexture(gl.TEXTURE0 + index); gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.uniform1i(gl.getUniformLocation(program, name), index);
       }
-      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      // Projected light adds to whatever the room already shows; it never paints black.
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
       for (const range of ranges) if (!hidden.has(range.id))
         gl.drawArrays(gl.TRIANGLES, range.first, range.count);
       gl.depthMask(true); gl.disable(gl.BLEND);

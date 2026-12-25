@@ -5,7 +5,7 @@ import json
 import math
 import re
 
-from .config import STYLE_PARAMETERS, ModuleRecipe, config_from_dict
+from .config import FIGURE_LIMITS, PLATE_STYLES, STYLE_PARAMETERS, ModuleRecipe, config_from_dict
 
 
 _OPEN = 0.01
@@ -113,16 +113,16 @@ def limit_for(data, path):
     return _field_limit(data, path)
 
 
+def _threefold(style, params):
+    return style == 'mandala' or (style == 'laminar' and params.get('symmetry') == 'rotational')
+
+
 def _field_limit(data, path):
     name = path[-1] if path else ''
     if path[:1] == ('projection',):
-        from .visuals.settings import EFFECTS, COORDINATES, INTEGERS, RANGES
-        if name == 'effect':
-            return _enum(*EFFECTS)
-        if name == 'coordinate':
-            return _enum(*COORDINATES)
-        if name == 'surfaces':
-            return _enum('broad', 'exterior', 'all')
+        from .visuals.settings import INTEGERS, OPTIONS, RANGES
+        if name in OPTIONS:
+            return _enum(*OPTIONS[name])
         if name in RANGES:
             return _closed(*RANGES[name], integer=name in INTEGERS)
     if path == ('lighting', 'voltage_v'):
@@ -216,8 +216,16 @@ def _numeric_limit(data, path, name, style, params):
         return _opening_limit(params)
     if style == 'radial-weave' and name == 'rotation_deg':
         return Limit('multiple of 30', 'float')
-    if name in ('x_mm', 'y_mm', 'angle_deg', 'rotation_deg', 'origin_x_mm', 'origin_y_mm'):
+    if (name in ('x_mm', 'y_mm', 'angle_deg', 'rotation_deg', 'origin_x_mm', 'origin_y_mm')
+            and not (style in FIGURE_LIMITS and path[:1] == ('parameters',))):
         return _free_number(data, path, name, style)
+    if style in FIGURE_LIMITS and path[:1] == ('parameters',) and name in FIGURE_LIMITS[style]:
+        limit = FIGURE_LIMITS[style][name]
+        if isinstance(limit, range):
+            return _closed(limit[0], limit[-1], integer=True)
+        if type(limit[0]) is float:
+            return _closed(*limit)
+        return _int_choices(*limit) if type(limit[0]) is int else _enum(*limit)
     if path[:1] == ('envelope',):
         return _envelope_limit(data, name, style)
     if path[:1] == ('material',):
@@ -280,7 +288,7 @@ def _list_phrase(path):
 
 
 def _envelope_limit(data, name, style):
-    if name in ('width_mm', 'height_mm') and style == 'laminar':
+    if name in ('width_mm', 'height_mm') and style in PLATE_STYLES:
         width = _num(data, ('envelope', 'width_mm'), 1000)
         height = _num(data, ('envelope', 'height_mm'), 1000)
         if name == 'width_mm':
@@ -291,7 +299,7 @@ def _envelope_limit(data, name, style):
             hi = min(1400, width / 0.7)
         return _closed(lo, hi)
     if name == 'depth_mm':
-        if style == 'laminar':
+        if style in PLATE_STYLES:
             return _closed(120, 240)
         if style == 'layered-creature':
             return _closed(_creature_depth(data), None, positive=True)
@@ -327,15 +335,15 @@ def _grid_limit(data, name, style):
     pitch = _num(data, ('grid', 'pitch_x_mm'), 50)
     washer = _num(data, ('mounting', 'washer_radius_mm'), 9)
     nearest = _nearest_pitch(data)
-    if name == 'pitch_x_mm' and style == 'laminar' and params.get('symmetry') == 'rotational':
+    if name == 'pitch_x_mm' and _threefold(style, params):
         lo = max(_OPEN, (hole + 2 * edge) * 2 / math.sqrt(3))
         return _closed(lo, None, positive=True)
-    if name == 'pitch_y_mm' and style == 'laminar' and params.get('symmetry') == 'rotational':
+    if name == 'pitch_y_mm' and _threefold(style, params):
         exact = pitch * math.sqrt(3) / 2
         return _closed(exact, exact)
-    if name == 'offset_mm' and style == 'laminar' and params.get('symmetry') == 'rotational':
+    if name == 'offset_mm' and _threefold(style, params):
         return _closed(pitch / 2, pitch / 2)
-    if name == 'offset_mm' and style == 'layered-creature':
+    if name == 'offset_mm' and style in ('layered-creature', 'moth'):
         return Limit(f'multiple of {_fmt(pitch / 2)}', 'float')
     if name in ('pitch_x_mm', 'pitch_y_mm', 'hole_diameter_mm') and name != 'hole_diameter_mm':
         return _closed(None, None, positive=True)
@@ -443,11 +451,11 @@ def _shell_layers(data):
 
 
 def _free_number(data, path, name, style):
-    if name == 'origin_x_mm' and style == 'layered-creature':
+    if name == 'origin_x_mm' and style in ('layered-creature', 'moth'):
         return _closed(0, 0)
-    if style == 'laminar' and name in ('origin_x_mm', 'origin_y_mm'):
+    if style in PLATE_STYLES and name in ('origin_x_mm', 'origin_y_mm'):
         params = data.get('parameters') if isinstance(data.get('parameters'), dict) else {}
-        if params.get('symmetry') == 'rotational':
+        if _threefold(style, params):
             return _closed(0, 0)
     return Limit('any finite number', 'float')
 
@@ -783,8 +791,9 @@ def _repair(data, path):
     if style == 'laminar' and path == ('parameters', 'symmetry'):
         if params.get('symmetry') == 'rotational':
             params['arrangement'] = 'whorl'
-    if style == 'laminar' and params.get('symmetry') == 'rotational':
-        if _covers(path, ('parameters', 'focal_count')) or _covers(path, ('parameters', 'symmetry')):
+    if _threefold(style, params):
+        if style == 'laminar' and (_covers(path, ('parameters', 'focal_count'))
+                                   or _covers(path, ('parameters', 'symmetry'))):
             current = params.get('focal_count', 6)
             params['focal_count'] = _nearest_option(current, (3, 6, 9), _as_previous(current))
         if _covers(path, ('grid',)) or path == ('parameters', 'symmetry'):
@@ -796,7 +805,7 @@ def _repair(data, path):
         current = params.get('focal_count', 6)
         if isinstance(current, int) and not isinstance(current, bool) and current % 2:
             params['focal_count'] = min(8, current + 1)
-    if style == 'layered-creature' and _covers(path, ('grid',)):
+    if style in ('layered-creature', 'moth') and _covers(path, ('grid',)):
         _repair_creature_grid(data)
     if style == 'layered-creature' and path[:1] == ('parameters',) and path[-1] != 'ribs_per_limb':
         _repair_creature_ribs(data)

@@ -1,20 +1,20 @@
 """Map the content atlas onto triangulated physical faces for the GPU preview."""
 from dataclasses import asdict
-from importlib import resources
 import json
 
 import numpy as np
 import trimesh
 from shapely.geometry import Polygon
 
-from .atlas import generate_atlas
+from .atlas import atlas_for
 from .isf import export_isf_resources
+from .presets import viewer_presets
+from .shader import DATA_IMAGES, viewer_enums, webgl_source
 
 
 def write_projection(assembly, out_dir, settings):
     try:
-        atlas = generate_atlas(assembly, settings.atlas_width, settings.atlas_height,
-                               surfaces=settings.surfaces)
+        atlas = atlas_for(assembly, settings)
     except ValueError as error:
         # Content packing is optional: keep validated CAD and cutting exports usable.
         projection_dir = out_dir / 'projection'
@@ -43,7 +43,6 @@ def write_projection(assembly, out_dir, settings):
         faces.append({'instance_id': instance.instance_id, 'role': instance.role,
                       'positions': np.round(world, 5).tolist(), 'uv': uv.tolist()})
     return {'settings': asdict(settings), 'faces': faces,
-            'shader': resources.files('parametric_deco.resources').joinpath(
-                'projection.glsl').read_text(),
+            'shader': webgl_source(), 'enums': viewer_enums(), 'presets': viewer_presets(),
             'textures': {key: '../projection/' + atlas.manifest['inputs'][key]
-                         for key in ('localData', 'worldData', 'worldFineData', 'edgeData')}}
+                         for key in DATA_IMAGES}}

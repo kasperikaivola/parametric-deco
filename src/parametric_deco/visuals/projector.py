@@ -15,7 +15,7 @@ from shapely.geometry import Polygon
 from ..cad import mesh_for
 from ..validation import instance_bounds
 
-DATA = ("localData", "worldData", "worldFineData", "idData", "edgeData")
+DATA = ("localData", "worldData", "worldFineData", "idData", "edgeData", "partData")
 
 
 def projector_plane(assembly):
@@ -30,7 +30,7 @@ def projector_plane(assembly):
 
 def generate_projector_map(assembly, atlas, projector_mm, max_pixels):
     """Images keyed like the atlas inputs, plus the mapping record for the operator."""
-    from ..export.views import rasterize
+    from ..export.views import COLORS, rasterize
 
     source = np.asarray(projector_mm, dtype=float)
     plane, low, high = projector_plane(assembly)
@@ -60,7 +60,8 @@ def generate_projector_map(assembly, atlas, projector_mm, max_pixels):
         # 1/distance is linear on screen, so it orders rays and corrects perspective.
         return np.column_stack((pixels[:, 0], height - pixels[:, 1])), reach
 
-    faces, depth, uv, tiles = [], [], [], []
+    faces, depth, uv, tiles, tones, places = [], [], [], [], [], []
+    front_tone = {}
     tile_of = {(t["instance_id"], t["surface_id"]): t for t in atlas.manifest["tiles"]}
     for i in assembly.instances:
         part = assembly.definition_for(i)
@@ -72,7 +73,13 @@ def generate_projector_map(assembly, atlas, projector_mm, max_pixels):
         faces.append(xy.reshape(-1, 3, 2))
         depth.append(reach.reshape(-1, 3) - 1e-7)
         uv.append(np.zeros((len(mesh.faces), 3, 2)))
+        places.append(world.reshape(-1, 3, 3))
         tiles.append(np.full(len(mesh.faces), -1))
+        front = np.abs(mesh.face_normals @ pose[:3, 2]) > 0.9
+        cue = 0.72 + 0.28 * (world.reshape(-1, 3, 3)[..., 2].mean(axis=1) - plane) / (top - plane)
+        shade = np.clip(cue, 0.6, 1) * np.where(front, 1.0, 0.6)
+        tones.append(np.outer(shade, COLORS.get(i.role, COLORS["rib"])))
+        front_tone[i.instance_id] = tones[-1][front].max(axis=0) if front.any() else tones[-1][0]
     records = list(tile_of.values())
     lookup = {i.instance_id: np.asarray(i.transform) for i in assembly.instances}
     for number, tile in enumerate(records):
@@ -93,6 +100,8 @@ def generate_projector_map(assembly, atlas, projector_mm, max_pixels):
         depth.append(reach.reshape(-1, 3))
         uv.append(((local2 - (a, b)) / (c - a, d - b)).reshape(-1, 3, 2))
         tiles.append(np.full(len(triangles), number))
+        places.append(world.reshape(-1, 3, 3))
+        tones.append(np.tile(front_tone[tile["instance_id"]], (len(triangles), 1)))
     faces, depth = np.concatenate(faces), np.concatenate(depth)
     uv, tiles = np.concatenate(uv), np.concatenate(tiles)
     nearest, _ = rasterize((width, height), faces, depth)
@@ -112,11 +121,32 @@ def generate_projector_map(assembly, atlas, projector_mm, max_pixels):
     rects = np.array([t["pixel_rect"] for t in records])[tiles[hit]]
     x = rects[:, 0] + np.minimum((unit[:, 0] * rects[:, 2]).astype(int), rects[:, 2] - 1)
     y = rects[:, 1] + np.minimum(((1 - unit[:, 1]) * rects[:, 3]).astype(int), rects[:, 3] - 1)
+    # Contour pixels can fall on a texel just outside the face; take its nearest inner one.
+    valid = np.asarray(atlas.textures["localData"])[..., 3] > 0
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1),
+                   (2, 0), (-2, 0), (0, 2), (0, -2)):
+        lost = np.flatnonzero(~valid[y, x])
+        nx = np.clip(x[lost] + dx, rects[lost, 0], rects[lost, 0] + rects[lost, 2] - 1)
+        ny = np.clip(y[lost] + dy, rects[lost, 1], rects[lost, 1] + rects[lost, 3] - 1)
+        found = valid[ny, nx]
+        x[lost[found]], y[lost[found]] = nx[found], ny[found]
+    # Positions come from the geometry, not from atlas texels, so patterns stay crisp.
+    low_mm, high_mm = np.asarray(atlas.manifest["world_bounds_mm"])
+    position = (np.concatenate(places)[hit] * weights[..., None]).sum(axis=1)
+    code = np.clip((position - low_mm) / np.maximum(high_mm - low_mm, 1e-9), 0, 1) * 255
+    exact = {"worldData": np.rint(code), "worldFineData": np.rint((code - np.rint(code) + 0.5) * 255)}
     images = {}
     for name in DATA:
         data = np.zeros((height, width, 4), dtype=np.uint8)
         data[rows, columns] = np.asarray(atlas.textures[name])[y, x]
+        if name in exact:
+            shown = valid[y, x]
+            data[rows[shown], columns[shown], :3] = exact[name][shown]
         images[name] = Image.fromarray(data)
+    tones = np.concatenate(tones)
+    wood = np.zeros((height, width, 3))
+    wood[nearest >= 0] = tones[nearest[nearest >= 0]]
+    images["artworkImage"] = _artwork(wood, images["idData"])
     images["calibrationImage"] = _alignment(images["idData"], nearest >= 0)
     record = {
         "schema_version": 1,
@@ -150,6 +180,17 @@ def _largest_shift(assembly, source, plane):
         radius = math.hypot(*np.maximum(np.abs(low[:2] - source[:2]), np.abs(high[:2] - source[:2])))
         worst = max(worst, radius * (high[2] - plane) / (source[2] - high[2]))
     return worst
+
+
+def _artwork(wood, ids):
+    """The unlit plywood from the lens, for mock-ups of the content on the real parts."""
+    data = np.asarray(ids).astype(np.int64)
+    key = data[..., 0] * 65536 + data[..., 1] * 256 + data[..., 2]
+    line = np.zeros(key.shape, dtype=bool)
+    line[1:] |= key[1:] != key[:-1]
+    line[:, 1:] |= key[:, 1:] != key[:, :-1]
+    wood = np.where(line[..., None], wood * 0.45, wood)
+    return Image.fromarray(np.clip(wood, 0, 255).astype(np.uint8))
 
 
 def _alignment(ids, solid):

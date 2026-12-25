@@ -106,10 +106,37 @@
     catch (error) { $('projectionStatus').textContent = error.message; }
   }
   let projectionSettings = {...(scene.projection ? scene.projection.settings : {enabled: false})};
+  // Viewer-only changes: muted layers, light level and a look to try. The design keeps its own.
+  const muted = new Set();
+  let look = null;
+  function shownProjection() {
+    const s = {...projectionSettings, ...(look || {}), enabled: projectionSettings.enabled};
+    const level = +$('projectionLevel').value;
+    return {...s, master: s.master * (Number.isFinite(level) ? level / 100 : 1),
+      brightness: muted.has(0) ? 0 : s.brightness,
+      layers: (s.layers || []).map((l, n) => muted.has(n + 1) ? {...l, opacity: 0} : l)};
+  }
+  function listProjectionLayers() {
+    if (!projection) return;
+    const s = {...projectionSettings, ...(look || {})};
+    $('projectionLayers').textContent = '';
+    [s, ...(s.layers || [])].forEach((layer, n) => {
+      const label = document.createElement('label'), check = document.createElement('input');
+      check.type = 'checkbox'; check.checked = !muted.has(n);
+      check.onchange = () => {
+        check.checked ? muted.delete(n) : muted.add(n);
+        projection.set(shownProjection());
+      };
+      label.append(check, document.createTextNode(` ${n + 1} · ${layer.effect} / ${layer.coordinate}`));
+      $('projectionLayers').append(label);
+    });
+  }
   window.decoSetProjection = settings => {
     projectionSettings = {...projectionSettings, ...settings};
+    if (settings.layers || settings.effect) { look = null; $('projectionLook').value = 'Design settings'; }
     $('projection').checked = projectionSettings.enabled;
-    if (projection) projection.set(projectionSettings);
+    $('projectionTools').hidden = !projection || !projectionSettings.enabled;
+    if (projection) { projection.set(shownProjection()); listProjectionLayers(); }
     else if (projectionSettings.enabled) $('projectionStatus').textContent =
       scene.projection?.error || 'Animated projections require WebGL and generated projection assets.';
     requestDraw();
@@ -122,6 +149,25 @@
   };
   if (scene.projection?.error) $('projectionStatus').textContent = scene.projection.error;
   $('projection').checked = projectionSettings.enabled;
+  if (projection) {
+    const names = ['Design settings', ...Object.keys(scene.projection.presets || {})];
+    for (const name of names) {
+      const option = document.createElement('option');
+      option.textContent = name;
+      $('projectionLook').append(option);
+    }
+    $('projectionLook').onchange = () => {
+      look = (scene.projection.presets || {})[$('projectionLook').value] || null;
+      muted.clear();
+      projection.set(shownProjection());
+      listProjectionLayers();
+    };
+    $('projectionLevel').oninput = () => projection.set(shownProjection());
+    $('room').oninput = () => requestDraw();
+    $('projectionTools').hidden = !projectionSettings.enabled;
+    listProjectionLayers();
+  }
+  const roomLight = () => projection && projectionSettings.enabled ? +$('room').value / 100 : 1;
   $('projection').onchange = () => window.decoSetProjection({enabled: $('projection').checked});
   $('playProjection').onclick = () => {
     if (projection) window.decoPauseProjection(!projection.state().paused);
@@ -166,7 +212,7 @@
       precision highp float;
       varying vec3 vColor;
       varying float vId;
-      uniform float uPick;
+      uniform float uPick, uRoom;
       void main() {
         if (uPick > 0.5) {
           float id = vId;
@@ -175,7 +221,7 @@
           float b = floor(id / 65536.0);
           gl_FragColor = vec4(r / 255.0, g / 255.0, b / 255.0, 1.0);
         } else {
-          gl_FragColor = vec4(vColor, 1.0);
+          gl_FragColor = vec4(vColor * uRoom, 1.0);
         }
       }`);
     program = gl.createProgram();
@@ -184,7 +230,7 @@
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS))
       throw new Error(gl.getProgramInfoLog(program) || 'shader link failed');
-    for (const name of ['uYaw', 'uPitch', 'uScaleX', 'uScaleY', 'uDepth', 'uExplode', 'uPick'])
+    for (const name of ['uYaw', 'uPitch', 'uScaleX', 'uScaleY', 'uDepth', 'uExplode', 'uPick', 'uRoom'])
       loc[name] = gl.getUniformLocation(program, name);
     loc.pos = gl.getAttribLocation(program, 'aPos');
     loc.color = gl.getAttribLocation(program, 'aColor');
@@ -316,6 +362,7 @@
     gl.uniform1f(loc.uDepth, .9 / (span * .9 + 360));
     gl.uniform1f(loc.uExplode, +$('explode').value || 0);
     gl.uniform1f(loc.uPick, pick ? 1 : 0);
+    gl.uniform1f(loc.uRoom, roomLight());
   }
   function ensurePickTarget() {
     const w = canvas.width, h = canvas.height;
@@ -357,7 +404,8 @@
     bindVisible();
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(18 / 255, 21 / 255, 27 / 255, 1);
+    const room = Math.max(roomLight(), .35);
+    gl.clearColor(18 / 255 * room, 21 / 255 * room, 27 / 255 * room, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);
     bindMesh();

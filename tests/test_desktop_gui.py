@@ -155,6 +155,7 @@ def test_typed_controls_live_projection_and_atlas_failure_recovery(tmp_path,monk
         def pixels(color):
             window.set_projection_value('color',color)
             return javascript(app,window,"""(() => {
+                document.getElementById('room').value = 0;
                 window.decoSetView({yaw:-Math.PI/2,pitch:0,zoom:1});
                 const canvas=document.getElementById('view');
                 const gl=canvas.getContext('webgl2') || canvas.getContext('webgl');

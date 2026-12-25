@@ -1,0 +1,1773 @@
+{
+  "backplate": {
+    "backplate": {
+      "rotation_deg": 22.5,
+      "sides": 8
+    },
+    "definition_id": "backplate",
+    "fingerprint": "64a19588a6bd4cc032bcdc00426c8ff8a9c9537610e8a0a56d8c0c38f1e86958",
+    "grid": {
+      "edge_margin_mm": 15,
+      "hole_diameter_mm": 6.5,
+      "offset_mm": 25,
+      "origin_x_mm": 0,
+      "origin_y_mm": 0,
+      "pitch_x_mm": 50,
+      "pitch_y_mm": 43.30127018922193
+    },
+    "grid_hole_count": 361,
+    "size_mm": [
+      1000,
+      1000
+    ],
+    "standard": "universal-triangular-board-v3",
+    "stock_mm": 6
+  },
+  "end_supports": {
+    "all_parts_reach_backplate": true,
+    "revision": "triangular-symmetric-mounts-v3",
+    "spans": [
+      {
+        "part_id": "hindwing-left-plate",
+        "path_endpoints_mm": [
+          [
+            -43.400708007812504,
+            0.12926515355821255
+          ],
+          [
+            -194.3596923828125,
+            -252.7270336745668
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 364.4087240583852,
+        "placed_station_fractions": [
+          0.0503190808729827,
+          0.11766564619814006,
+          0.5049517959094468,
+          0.598048850727072,
+          0.8792531888297581
+        ],
+        "station_ids": [
+          "end-clamp-0",
+          "end-clamp-2",
+          "end-clamp-4",
+          "end-clamp-10",
+          "end-clamp-12"
+        ]
+      },
+      {
+        "part_id": "hindwing-right-plate",
+        "path_endpoints_mm": [
+          [
+            43.400708007812504,
+            0.12926515355821255
+          ],
+          [
+            194.3596923828125,
+            -252.7270336745668
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 364.4087240583852,
+        "placed_station_fractions": [
+          0.0503190808729827,
+          0.11766564619814006,
+          0.5049517959094468,
+          0.598048850727072,
+          0.8792531888297581
+        ],
+        "station_ids": [
+          "end-clamp-1",
+          "end-clamp-3",
+          "end-clamp-5",
+          "end-clamp-11",
+          "end-clamp-13"
+        ]
+      },
+      {
+        "part_id": "forewing-left-plate",
+        "path_endpoints_mm": [
+          [
+            -43.400708007812504,
+            37.869011247308215
+          ],
+          [
+            -420.7981689453125,
+            226.09599488988636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 423.4739531672375,
+        "placed_station_fractions": [
+          0.0732395948797028,
+          0.5856468199738777,
+          0.7918348583743197,
+          0.8970944986526803
+        ],
+        "station_ids": [
+          "end-clamp-4",
+          "end-clamp-6",
+          "end-clamp-14",
+          "end-clamp-16"
+        ]
+      },
+      {
+        "part_id": "forewing-right-plate",
+        "path_endpoints_mm": [
+          [
+            43.400708007812504,
+            37.869011247308215
+          ],
+          [
+            420.7981689453125,
+            226.09599488988636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 423.4739531672375,
+        "placed_station_fractions": [
+          0.0732395948797028,
+          0.5856468199738777,
+          0.7918348583743197,
+          0.8970944986526803
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-7",
+          "end-clamp-15",
+          "end-clamp-17"
+        ]
+      },
+      {
+        "part_id": "forelattice-left-plate",
+        "path_endpoints_mm": [
+          [
+            -43.400708007812504,
+            37.869011247308215
+          ],
+          [
+            -420.7981689453125,
+            226.09599488988636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 423.4739531672375,
+        "placed_station_fractions": [
+          0.0732395948797028,
+          0.5856468199738777,
+          0.7918348583743197,
+          0.8970944986526803
+        ],
+        "station_ids": [
+          "end-clamp-4",
+          "end-clamp-6",
+          "end-clamp-14",
+          "end-clamp-16"
+        ]
+      },
+      {
+        "part_id": "forelattice-right-plate",
+        "path_endpoints_mm": [
+          [
+            43.400708007812504,
+            37.869011247308215
+          ],
+          [
+            420.7981689453125,
+            226.09599488988636
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 423.4739531672375,
+        "placed_station_fractions": [
+          0.0732395948797028,
+          0.5856468199738777,
+          0.7918348583743197,
+          0.8970944986526803
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-7",
+          "end-clamp-15",
+          "end-clamp-17"
+        ]
+      },
+      {
+        "part_id": "hindlattice-left-plate",
+        "path_endpoints_mm": [
+          [
+            -43.400708007812504,
+            0.12926515355821255
+          ],
+          [
+            -194.3596923828125,
+            -252.7270336745668
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 364.4087240583852,
+        "placed_station_fractions": [
+          0.11766564619814006,
+          0.5049517959094468,
+          0.598048850727072,
+          0.8792531888297581
+        ],
+        "station_ids": [
+          "end-clamp-0",
+          "end-clamp-2",
+          "end-clamp-10",
+          "end-clamp-12"
+        ]
+      },
+      {
+        "part_id": "hindlattice-right-plate",
+        "path_endpoints_mm": [
+          [
+            43.400708007812504,
+            0.12926515355821255
+          ],
+          [
+            194.3596923828125,
+            -252.7270336745668
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 364.4087240583852,
+        "placed_station_fractions": [
+          0.11766564619814006,
+          0.5049517959094468,
+          0.598048850727072,
+          0.8792531888297581
+        ],
+        "station_ids": [
+          "end-clamp-1",
+          "end-clamp-3",
+          "end-clamp-11",
+          "end-clamp-13"
+        ]
+      },
+      {
+        "part_id": "foreeye-left-plate",
+        "path_endpoints_mm": [
+          [
+            -238.0,
+            173.20508075688772
+          ],
+          [
+            -362.0,
+            173.20508075688772
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 124.0,
+        "placed_station_fractions": [
+          0.0967741935483871,
+          0.9032258064516129
+        ],
+        "station_ids": [
+          "end-clamp-14",
+          "end-clamp-16"
+        ]
+      },
+      {
+        "part_id": "foreeye-right-plate",
+        "path_endpoints_mm": [
+          [
+            238.0,
+            173.20508075688772
+          ],
+          [
+            362.0,
+            173.20508075688772
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 124.0,
+        "placed_station_fractions": [
+          0.0967741935483871,
+          0.9032258064516129
+        ],
+        "station_ids": [
+          "end-clamp-15",
+          "end-clamp-17"
+        ]
+      },
+      {
+        "part_id": "hindeye-left-plate",
+        "path_endpoints_mm": [
+          [
+            -188.0,
+            -86.60254037844386
+          ],
+          [
+            -312.0,
+            -86.60254037844386
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 124.0,
+        "placed_station_fractions": [
+          0.0967741935483871,
+          0.9032258064516129
+        ],
+        "station_ids": [
+          "end-clamp-10",
+          "end-clamp-12"
+        ]
+      },
+      {
+        "part_id": "hindeye-right-plate",
+        "path_endpoints_mm": [
+          [
+            188.0,
+            -86.60254037844386
+          ],
+          [
+            312.0,
+            -86.60254037844386
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 124.0,
+        "placed_station_fractions": [
+          0.0967741935483871,
+          0.9032258064516129
+        ],
+        "station_ids": [
+          "end-clamp-11",
+          "end-clamp-13"
+        ]
+      },
+      {
+        "part_id": "body-0-plate",
+        "path_endpoints_mm": [
+          [
+            0.0,
+            103.23549073949572
+          ],
+          [
+            0.0,
+            -201.10030027612927
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 304.335791015625,
+        "placed_station_fractions": [
+          0.054653283813726326,
+          0.9083406541631202
+        ],
+        "station_ids": [
+          "end-clamp-8",
+          "end-clamp-9"
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 95.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-0-tube-0",
+          "end-clamp-0-tube-1",
+          "end-clamp-0-washer-front-2",
+          "end-clamp-0-washer-rear-3",
+          "end-clamp-0-shaft-4",
+          "end-clamp-0-head-5",
+          "end-clamp-0-locking-nut-6"
+        ],
+        "id": "end-clamp-0",
+        "module_id": "hindwing-left",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "hindlattice-left-plate",
+          "hindwing-left-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "hindwing-left-plate",
+        "reference_xy": [
+          -75.0,
+          -43.30127018922193
+        ],
+        "shared_modules": [
+          "hindlattice-left",
+          "hindwing-left"
+        ],
+        "top_mm": 92.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0
+        ],
+        "xy": [
+          -75,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 95.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-1-tube-0",
+          "end-clamp-1-tube-1",
+          "end-clamp-1-washer-front-2",
+          "end-clamp-1-washer-rear-3",
+          "end-clamp-1-shaft-4",
+          "end-clamp-1-head-5",
+          "end-clamp-1-locking-nut-6"
+        ],
+        "id": "end-clamp-1",
+        "module_id": "hindwing-right",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "hindlattice-right-plate",
+          "hindwing-right-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "hindwing-right-plate",
+        "reference_xy": [
+          75.0,
+          -43.30127018922193
+        ],
+        "shared_modules": [
+          "hindlattice-right",
+          "hindwing-right"
+        ],
+        "top_mm": 92.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0
+        ],
+        "xy": [
+          75,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 95.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-2-tube-0",
+          "end-clamp-2-tube-1",
+          "end-clamp-2-washer-front-2",
+          "end-clamp-2-washer-rear-3",
+          "end-clamp-2-shaft-4",
+          "end-clamp-2-head-5",
+          "end-clamp-2-locking-nut-6"
+        ],
+        "id": "end-clamp-2",
+        "module_id": "hindwing-left",
+        "orbit_id": "orbit-2",
+        "plate_ids": [
+          "hindlattice-left-plate",
+          "hindwing-left-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "hindwing-left-plate",
+        "reference_xy": [
+          -225.0,
+          -216.50635094610965
+        ],
+        "shared_modules": [
+          "hindlattice-left",
+          "hindwing-left"
+        ],
+        "top_mm": 92.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0
+        ],
+        "xy": [
+          -225,
+          -216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 95.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-3-tube-0",
+          "end-clamp-3-tube-1",
+          "end-clamp-3-washer-front-2",
+          "end-clamp-3-washer-rear-3",
+          "end-clamp-3-shaft-4",
+          "end-clamp-3-head-5",
+          "end-clamp-3-locking-nut-6"
+        ],
+        "id": "end-clamp-3",
+        "module_id": "hindwing-right",
+        "orbit_id": "orbit-2",
+        "plate_ids": [
+          "hindlattice-right-plate",
+          "hindwing-right-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "hindwing-right-plate",
+        "reference_xy": [
+          225.0,
+          -216.50635094610965
+        ],
+        "shared_modules": [
+          "hindlattice-right",
+          "hindwing-right"
+        ],
+        "top_mm": 92.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0
+        ],
+        "xy": [
+          225,
+          -216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 130,
+          "length_mm": 122.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-4-tube-0",
+          "end-clamp-4-tube-1",
+          "end-clamp-4-tube-2",
+          "end-clamp-4-washer-front-3",
+          "end-clamp-4-washer-rear-4",
+          "end-clamp-4-shaft-5",
+          "end-clamp-4-head-6",
+          "end-clamp-4-locking-nut-7"
+        ],
+        "id": "end-clamp-4",
+        "module_id": "forewing-left",
+        "orbit_id": "orbit-4",
+        "plate_ids": [
+          "forelattice-left-plate",
+          "forewing-left-plate",
+          "hindwing-left-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "forewing-left-plate",
+        "reference_xy": [
+          -75.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "forelattice-left",
+          "forewing-left",
+          "hindwing-left"
+        ],
+        "top_mm": 121.0,
+        "tube_lengths_mm": [
+          13.0,
+          23.0,
+          51.0
+        ],
+        "xy": [
+          -75,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 130,
+          "length_mm": 122.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-5-tube-0",
+          "end-clamp-5-tube-1",
+          "end-clamp-5-tube-2",
+          "end-clamp-5-washer-front-3",
+          "end-clamp-5-washer-rear-4",
+          "end-clamp-5-shaft-5",
+          "end-clamp-5-head-6",
+          "end-clamp-5-locking-nut-7"
+        ],
+        "id": "end-clamp-5",
+        "module_id": "forewing-right",
+        "orbit_id": "orbit-4",
+        "plate_ids": [
+          "forelattice-right-plate",
+          "forewing-right-plate",
+          "hindwing-right-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "forewing-right-plate",
+        "reference_xy": [
+          75.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "forelattice-right",
+          "forewing-right",
+          "hindwing-right"
+        ],
+        "top_mm": 121.0,
+        "tube_lengths_mm": [
+          13.0,
+          23.0,
+          51.0
+        ],
+        "xy": [
+          75,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 130,
+          "length_mm": 122.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-6-tube-0",
+          "end-clamp-6-tube-1",
+          "end-clamp-6-washer-front-2",
+          "end-clamp-6-washer-rear-3",
+          "end-clamp-6-shaft-4",
+          "end-clamp-6-head-5",
+          "end-clamp-6-locking-nut-6"
+        ],
+        "id": "end-clamp-6",
+        "module_id": "forewing-left",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "forelattice-left-plate",
+          "forewing-left-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "forewing-left-plate",
+        "reference_xy": [
+          -375.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "forelattice-left",
+          "forewing-left"
+        ],
+        "top_mm": 121.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0
+        ],
+        "xy": [
+          -375,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 130,
+          "length_mm": 122.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-7-tube-0",
+          "end-clamp-7-tube-1",
+          "end-clamp-7-washer-front-2",
+          "end-clamp-7-washer-rear-3",
+          "end-clamp-7-shaft-4",
+          "end-clamp-7-head-5",
+          "end-clamp-7-locking-nut-6"
+        ],
+        "id": "end-clamp-7",
+        "module_id": "forewing-right",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "forelattice-right-plate",
+          "forewing-right-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "forewing-right-plate",
+        "reference_xy": [
+          375.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "forelattice-right",
+          "forewing-right"
+        ],
+        "top_mm": 121.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0
+        ],
+        "xy": [
+          375,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-8-tube-0",
+          "end-clamp-8-washer-front-1",
+          "end-clamp-8-washer-rear-2",
+          "end-clamp-8-shaft-3",
+          "end-clamp-8-head-4",
+          "end-clamp-8-locking-nut-5"
+        ],
+        "id": "end-clamp-8",
+        "module_id": "body-0",
+        "orbit_id": "orbit-8",
+        "plate_ids": [
+          "body-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "body-0-plate",
+        "reference_xy": [
+          0.0,
+          86.60254037844386
+        ],
+        "shared_modules": [
+          "body-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          0,
+          86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-9-tube-0",
+          "end-clamp-9-washer-front-1",
+          "end-clamp-9-washer-rear-2",
+          "end-clamp-9-shaft-3",
+          "end-clamp-9-head-4",
+          "end-clamp-9-locking-nut-5"
+        ],
+        "id": "end-clamp-9",
+        "module_id": "body-0",
+        "orbit_id": "orbit-9",
+        "plate_ids": [
+          "body-0-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "body-0-plate",
+        "reference_xy": [
+          0.0,
+          -173.20508075688772
+        ],
+        "shared_modules": [
+          "body-0"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          0,
+          -173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-10-tube-0",
+          "end-clamp-10-tube-1",
+          "end-clamp-10-tube-2",
+          "end-clamp-10-washer-front-3",
+          "end-clamp-10-washer-rear-4",
+          "end-clamp-10-shaft-5",
+          "end-clamp-10-head-6",
+          "end-clamp-10-locking-nut-7"
+        ],
+        "id": "end-clamp-10",
+        "module_id": "hindeye-left",
+        "orbit_id": "orbit-10",
+        "plate_ids": [
+          "hindeye-left-plate",
+          "hindlattice-left-plate",
+          "hindwing-left-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "hindeye-left-plate",
+        "reference_xy": [
+          -200.0,
+          -86.60254037844386
+        ],
+        "shared_modules": [
+          "hindeye-left",
+          "hindlattice-left",
+          "hindwing-left"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0,
+          51.0
+        ],
+        "xy": [
+          -200,
+          -86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-11-tube-0",
+          "end-clamp-11-tube-1",
+          "end-clamp-11-tube-2",
+          "end-clamp-11-washer-front-3",
+          "end-clamp-11-washer-rear-4",
+          "end-clamp-11-shaft-5",
+          "end-clamp-11-head-6",
+          "end-clamp-11-locking-nut-7"
+        ],
+        "id": "end-clamp-11",
+        "module_id": "hindeye-right",
+        "orbit_id": "orbit-10",
+        "plate_ids": [
+          "hindeye-right-plate",
+          "hindlattice-right-plate",
+          "hindwing-right-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "hindeye-right-plate",
+        "reference_xy": [
+          200.0,
+          -86.60254037844386
+        ],
+        "shared_modules": [
+          "hindeye-right",
+          "hindlattice-right",
+          "hindwing-right"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0,
+          51.0
+        ],
+        "xy": [
+          200,
+          -86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-12-tube-0",
+          "end-clamp-12-tube-1",
+          "end-clamp-12-tube-2",
+          "end-clamp-12-washer-front-3",
+          "end-clamp-12-washer-rear-4",
+          "end-clamp-12-shaft-5",
+          "end-clamp-12-head-6",
+          "end-clamp-12-locking-nut-7"
+        ],
+        "id": "end-clamp-12",
+        "module_id": "hindeye-left",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "hindeye-left-plate",
+          "hindlattice-left-plate",
+          "hindwing-left-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "hindeye-left-plate",
+        "reference_xy": [
+          -300.0,
+          -86.60254037844386
+        ],
+        "shared_modules": [
+          "hindeye-left",
+          "hindlattice-left",
+          "hindwing-left"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0,
+          51.0
+        ],
+        "xy": [
+          -300,
+          -86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-13-tube-0",
+          "end-clamp-13-tube-1",
+          "end-clamp-13-tube-2",
+          "end-clamp-13-washer-front-3",
+          "end-clamp-13-washer-rear-4",
+          "end-clamp-13-shaft-5",
+          "end-clamp-13-head-6",
+          "end-clamp-13-locking-nut-7"
+        ],
+        "id": "end-clamp-13",
+        "module_id": "hindeye-right",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "hindeye-right-plate",
+          "hindlattice-right-plate",
+          "hindwing-right-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "hindeye-right-plate",
+        "reference_xy": [
+          300.0,
+          -86.60254037844386
+        ],
+        "shared_modules": [
+          "hindeye-right",
+          "hindlattice-right",
+          "hindwing-right"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          13.0,
+          51.0,
+          51.0
+        ],
+        "xy": [
+          300,
+          -86.60254037844386
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-14-tube-0",
+          "end-clamp-14-tube-1",
+          "end-clamp-14-tube-2",
+          "end-clamp-14-washer-front-3",
+          "end-clamp-14-washer-rear-4",
+          "end-clamp-14-shaft-5",
+          "end-clamp-14-head-6",
+          "end-clamp-14-locking-nut-7"
+        ],
+        "id": "end-clamp-14",
+        "module_id": "foreeye-left",
+        "orbit_id": "orbit-14",
+        "plate_ids": [
+          "foreeye-left-plate",
+          "forelattice-left-plate",
+          "forewing-left-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "foreeye-left-plate",
+        "reference_xy": [
+          -250.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "foreeye-left",
+          "forelattice-left",
+          "forewing-left"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0,
+          22.0
+        ],
+        "xy": [
+          -250,
+          173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-15-tube-0",
+          "end-clamp-15-tube-1",
+          "end-clamp-15-tube-2",
+          "end-clamp-15-washer-front-3",
+          "end-clamp-15-washer-rear-4",
+          "end-clamp-15-shaft-5",
+          "end-clamp-15-head-6",
+          "end-clamp-15-locking-nut-7"
+        ],
+        "id": "end-clamp-15",
+        "module_id": "foreeye-right",
+        "orbit_id": "orbit-14",
+        "plate_ids": [
+          "foreeye-right-plate",
+          "forelattice-right-plate",
+          "forewing-right-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "foreeye-right-plate",
+        "reference_xy": [
+          250.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "foreeye-right",
+          "forelattice-right",
+          "forewing-right"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0,
+          22.0
+        ],
+        "xy": [
+          250,
+          173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-16-tube-0",
+          "end-clamp-16-tube-1",
+          "end-clamp-16-tube-2",
+          "end-clamp-16-washer-front-3",
+          "end-clamp-16-washer-rear-4",
+          "end-clamp-16-shaft-5",
+          "end-clamp-16-head-6",
+          "end-clamp-16-locking-nut-7"
+        ],
+        "id": "end-clamp-16",
+        "module_id": "foreeye-left",
+        "orbit_id": "orbit-16",
+        "plate_ids": [
+          "foreeye-left-plate",
+          "forelattice-left-plate",
+          "forewing-left-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "foreeye-left-plate",
+        "reference_xy": [
+          -350.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "foreeye-left",
+          "forelattice-left",
+          "forewing-left"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0,
+          22.0
+        ],
+        "xy": [
+          -350,
+          173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 150.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-17-tube-0",
+          "end-clamp-17-tube-1",
+          "end-clamp-17-tube-2",
+          "end-clamp-17-washer-front-3",
+          "end-clamp-17-washer-rear-4",
+          "end-clamp-17-shaft-5",
+          "end-clamp-17-head-6",
+          "end-clamp-17-locking-nut-7"
+        ],
+        "id": "end-clamp-17",
+        "module_id": "foreeye-right",
+        "orbit_id": "orbit-16",
+        "plate_ids": [
+          "foreeye-right-plate",
+          "forelattice-right-plate",
+          "forewing-right-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "foreeye-right-plate",
+        "reference_xy": [
+          350.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "foreeye-right",
+          "forelattice-right",
+          "forewing-right"
+        ],
+        "top_mm": 149.0,
+        "tube_lengths_mm": [
+          42.0,
+          51.0,
+          22.0
+        ],
+        "xy": [
+          350,
+          173.20508075688772
+        ]
+      }
+    ],
+    "symmetry": "mirror-X"
+  },
+  "manufactured_support_spans": [
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-2"
+      ],
+      "distal_unbraced_path_mm": 44.00119139266662,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindwing-left-plate",
+      "path_length_mm": 364.4087240583852,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -43.400708007812504,
+        0.12926515355821255
+      ],
+      "root_support_ids": [
+        "end-clamp-0",
+        "end-clamp-4"
+      ],
+      "root_unbraced_path_mm": 18.336712056714322,
+      "station_fractions": [
+        [
+          "end-clamp-4",
+          0.0503190808729827
+        ],
+        [
+          "end-clamp-0",
+          0.11766564619814006
+        ],
+        [
+          "end-clamp-10",
+          0.5049517959094468
+        ],
+        [
+          "end-clamp-12",
+          0.598048850727072
+        ],
+        [
+          "end-clamp-2",
+          0.8792531888297581
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-0": 32.489176719263085,
+        "end-clamp-10": 6.72034247108845,
+        "end-clamp-12": 81.30515595891663,
+        "end-clamp-2": 18.18579259041611,
+        "end-clamp-4": 50.607088636121404
+      },
+      "tip_mm": [
+        -194.3596923828125,
+        -252.7270336745668
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-3"
+      ],
+      "distal_unbraced_path_mm": 44.00119139266662,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindwing-right-plate",
+      "path_length_mm": 364.4087240583852,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        43.400708007812504,
+        0.12926515355821255
+      ],
+      "root_support_ids": [
+        "end-clamp-1",
+        "end-clamp-5"
+      ],
+      "root_unbraced_path_mm": 18.336712056714322,
+      "station_fractions": [
+        [
+          "end-clamp-5",
+          0.0503190808729827
+        ],
+        [
+          "end-clamp-1",
+          0.11766564619814006
+        ],
+        [
+          "end-clamp-11",
+          0.5049517959094468
+        ],
+        [
+          "end-clamp-13",
+          0.598048850727072
+        ],
+        [
+          "end-clamp-3",
+          0.8792531888297581
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-1": 32.489176719263085,
+        "end-clamp-11": 6.72034247108845,
+        "end-clamp-13": 81.30515595891663,
+        "end-clamp-3": 18.18579259041611,
+        "end-clamp-5": 50.607088636121404
+      },
+      "tip_mm": [
+        194.3596923828125,
+        -252.7270336745668
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-6",
+        "end-clamp-16"
+      ],
+      "distal_unbraced_path_mm": 43.57779945820595,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "forewing-left-plate",
+      "path_length_mm": 423.4739531672375,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -43.400708007812504,
+        37.869011247308215
+      ],
+      "root_support_ids": [
+        "end-clamp-4"
+      ],
+      "root_unbraced_path_mm": 31.015060772074712,
+      "station_fractions": [
+        [
+          "end-clamp-4",
+          0.0732395948797028
+        ],
+        [
+          "end-clamp-14",
+          0.5856468199738777
+        ],
+        [
+          "end-clamp-16",
+          0.7918348583743197
+        ],
+        [
+          "end-clamp-6",
+          0.8970944986526803
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-14": 46.15667805595169,
+        "end-clamp-16": 5.819121803118912,
+        "end-clamp-4": 8.095766585891079,
+        "end-clamp-6": 16.880528727375086
+      },
+      "tip_mm": [
+        -420.7981689453125,
+        226.09599488988636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-7",
+        "end-clamp-17"
+      ],
+      "distal_unbraced_path_mm": 43.57779945820595,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "forewing-right-plate",
+      "path_length_mm": 423.4739531672375,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        43.400708007812504,
+        37.869011247308215
+      ],
+      "root_support_ids": [
+        "end-clamp-5"
+      ],
+      "root_unbraced_path_mm": 31.015060772074712,
+      "station_fractions": [
+        [
+          "end-clamp-5",
+          0.0732395948797028
+        ],
+        [
+          "end-clamp-15",
+          0.5856468199738777
+        ],
+        [
+          "end-clamp-17",
+          0.7918348583743197
+        ],
+        [
+          "end-clamp-7",
+          0.8970944986526803
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 46.15667805595169,
+        "end-clamp-17": 5.819121803118912,
+        "end-clamp-5": 8.095766585891079,
+        "end-clamp-7": 16.880528727375086
+      },
+      "tip_mm": [
+        420.7981689453125,
+        226.09599488988636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-6",
+        "end-clamp-16"
+      ],
+      "distal_unbraced_path_mm": 43.57779945820595,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "forelattice-left-plate",
+      "path_length_mm": 423.4739531672375,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -43.400708007812504,
+        37.869011247308215
+      ],
+      "root_support_ids": [
+        "end-clamp-4"
+      ],
+      "root_unbraced_path_mm": 31.015060772074712,
+      "station_fractions": [
+        [
+          "end-clamp-4",
+          0.0732395948797028
+        ],
+        [
+          "end-clamp-14",
+          0.5856468199738777
+        ],
+        [
+          "end-clamp-16",
+          0.7918348583743197
+        ],
+        [
+          "end-clamp-6",
+          0.8970944986526803
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-14": 46.15667805595169,
+        "end-clamp-16": 5.819121803118912,
+        "end-clamp-4": 8.095766585891079,
+        "end-clamp-6": 16.880528727375086
+      },
+      "tip_mm": [
+        -420.7981689453125,
+        226.09599488988636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-7",
+        "end-clamp-17"
+      ],
+      "distal_unbraced_path_mm": 43.57779945820595,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "forelattice-right-plate",
+      "path_length_mm": 423.4739531672375,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        43.400708007812504,
+        37.869011247308215
+      ],
+      "root_support_ids": [
+        "end-clamp-5"
+      ],
+      "root_unbraced_path_mm": 31.015060772074712,
+      "station_fractions": [
+        [
+          "end-clamp-5",
+          0.0732395948797028
+        ],
+        [
+          "end-clamp-15",
+          0.5856468199738777
+        ],
+        [
+          "end-clamp-17",
+          0.7918348583743197
+        ],
+        [
+          "end-clamp-7",
+          0.8970944986526803
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 46.15667805595169,
+        "end-clamp-17": 5.819121803118912,
+        "end-clamp-5": 8.095766585891079,
+        "end-clamp-7": 16.880528727375086
+      },
+      "tip_mm": [
+        420.7981689453125,
+        226.09599488988636
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-2"
+      ],
+      "distal_unbraced_path_mm": 44.00119139266662,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindlattice-left-plate",
+      "path_length_mm": 364.4087240583852,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -43.400708007812504,
+        0.12926515355821255
+      ],
+      "root_support_ids": [
+        "end-clamp-0"
+      ],
+      "root_unbraced_path_mm": 42.8783879965696,
+      "station_fractions": [
+        [
+          "end-clamp-0",
+          0.11766564619814006
+        ],
+        [
+          "end-clamp-10",
+          0.5049517959094468
+        ],
+        [
+          "end-clamp-12",
+          0.598048850727072
+        ],
+        [
+          "end-clamp-2",
+          0.8792531888297581
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-0": 32.489176719263085,
+        "end-clamp-10": 6.72034247108845,
+        "end-clamp-12": 81.30515595891663,
+        "end-clamp-2": 18.18579259041611
+      },
+      "tip_mm": [
+        -194.3596923828125,
+        -252.7270336745668
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-3"
+      ],
+      "distal_unbraced_path_mm": 44.00119139266662,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindlattice-right-plate",
+      "path_length_mm": 364.4087240583852,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        43.400708007812504,
+        0.12926515355821255
+      ],
+      "root_support_ids": [
+        "end-clamp-1"
+      ],
+      "root_unbraced_path_mm": 42.8783879965696,
+      "station_fractions": [
+        [
+          "end-clamp-1",
+          0.11766564619814006
+        ],
+        [
+          "end-clamp-11",
+          0.5049517959094468
+        ],
+        [
+          "end-clamp-13",
+          0.598048850727072
+        ],
+        [
+          "end-clamp-3",
+          0.8792531888297581
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-1": 32.489176719263085,
+        "end-clamp-11": 6.72034247108845,
+        "end-clamp-13": 81.30515595891663,
+        "end-clamp-3": 18.18579259041611
+      },
+      "tip_mm": [
+        194.3596923828125,
+        -252.7270336745668
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-16"
+      ],
+      "distal_unbraced_path_mm": 12.000000000000004,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "foreeye-left-plate",
+      "path_length_mm": 124.0,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -238.0,
+        173.20508075688772
+      ],
+      "root_support_ids": [
+        "end-clamp-14"
+      ],
+      "root_unbraced_path_mm": 12.0,
+      "station_fractions": [
+        [
+          "end-clamp-14",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-16",
+          0.9032258064516129
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-14": 0.0,
+        "end-clamp-16": 0.0
+      },
+      "tip_mm": [
+        -362.0,
+        173.20508075688772
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-17"
+      ],
+      "distal_unbraced_path_mm": 12.000000000000004,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "foreeye-right-plate",
+      "path_length_mm": 124.0,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        238.0,
+        173.20508075688772
+      ],
+      "root_support_ids": [
+        "end-clamp-15"
+      ],
+      "root_unbraced_path_mm": 12.0,
+      "station_fractions": [
+        [
+          "end-clamp-15",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-17",
+          0.9032258064516129
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-15": 0.0,
+        "end-clamp-17": 0.0
+      },
+      "tip_mm": [
+        362.0,
+        173.20508075688772
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-12"
+      ],
+      "distal_unbraced_path_mm": 12.000000000000004,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindeye-left-plate",
+      "path_length_mm": 124.0,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -188.0,
+        -86.60254037844386
+      ],
+      "root_support_ids": [
+        "end-clamp-10"
+      ],
+      "root_unbraced_path_mm": 12.0,
+      "station_fractions": [
+        [
+          "end-clamp-10",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-12",
+          0.9032258064516129
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-10": 0.0,
+        "end-clamp-12": 0.0
+      },
+      "tip_mm": [
+        -312.0,
+        -86.60254037844386
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-13"
+      ],
+      "distal_unbraced_path_mm": 12.000000000000004,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "hindeye-right-plate",
+      "path_length_mm": 124.0,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        188.0,
+        -86.60254037844386
+      ],
+      "root_support_ids": [
+        "end-clamp-11"
+      ],
+      "root_unbraced_path_mm": 12.0,
+      "station_fractions": [
+        [
+          "end-clamp-11",
+          0.0967741935483871
+        ],
+        [
+          "end-clamp-13",
+          0.9032258064516129
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-11": 0.0,
+        "end-clamp-13": 0.0
+      },
+      "tip_mm": [
+        312.0,
+        -86.60254037844386
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-9"
+      ],
+      "distal_unbraced_path_mm": 27.89521951924156,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "body-0-plate",
+      "path_length_mm": 304.335791015625,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        0.0,
+        103.23549073949572
+      ],
+      "root_support_ids": [
+        "end-clamp-8"
+      ],
+      "root_unbraced_path_mm": 16.632950361051854,
+      "station_fractions": [
+        [
+          "end-clamp-8",
+          0.054653283813726326
+        ],
+        [
+          "end-clamp-9",
+          0.9083406541631202
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-8": 0.0,
+        "end-clamp-9": 0.0
+      },
+      "tip_mm": [
+        0.0,
+        -201.10030027612927
+      ]
+    }
+  ],
+  "symmetry": {
+    "actual_extruded_material_hardware_and_layer_orbits": "PASS",
+    "group": "mirror-X"
+  },
+  "upright_joinery": []
+}

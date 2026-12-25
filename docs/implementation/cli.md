@@ -18,6 +18,22 @@ parametric-deco reconfigure examples/reconfigured.json --inventory build/intertw
 parametric-deco visuals build/reconfigured --out build/reconfigured-visuals
 ```
 
+Projection content without the desktop editor:
+
+```sh
+parametric-deco looks
+parametric-deco build examples/moth-emperor.json --out build/moth
+parametric-deco render build/moth --out build/moth-show.mp4 --seconds 16 --fps 60
+parametric-deco render build/moth --out build/moth-show.mov --codec hap --look aurora
+parametric-deco render build/moth --out build/preview.mp4 --on-artwork --size 720
+```
+
+`render` writes one seamless loop of the projector view, to be played on one corner-pinned
+slice. Speeds are rounded to whole cycles of the loop. `--codec` is `h264`, `prores`, `hap`
+(all through an installed ffmpeg) or `png` for numbered images. `--on-artwork` simulates the
+light on the plywood for sharing; it is not projector content.
+See [projection content](projection-content.md).
+
 The preview binds only to 127.0.0.1:8765. Open the printed URL; Ctrl+C stops
 it. Drag or use Front/Side/Three-quarter, explode, toggle backing/hardware or
 individual parts, and click a part for its instance and definition revision.

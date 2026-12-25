@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "style": "moth",
+  "parameters": {
+    "wing_lift": 0.9,
+    "tail": 1.0,
+    "scallop": 0.2,
+    "veins": 5,
+    "cross_veins": 0,
+    "eye_spots": 1,
+    "eye_size": 1.2,
+    "antennae": 0.8
+  },
+  "projection": {
+    "preset": "aurora"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

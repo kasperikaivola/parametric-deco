@@ -10,6 +10,7 @@ import time
 from .config import STYLE_PARAMETERS, config_from_dict
 from .desktop_state import PreviewState, editable_config, fingerprint, cad_fingerprint, cad_config
 from .parameter_edit import allowed_text, apply_parameter_edit, choices_for
+from .visuals.settings import packed_settings
 
 
 # Same dark surfaces as the offline assembly viewer in resources/index.html.
@@ -63,6 +64,8 @@ _STYLE_ESTIMATE_S = {
     'layered-creature': 15.0,
     'radial-weave': 25.0,
     'rib-study': 5.0,
+    'mandala': 10.0,
+    'moth': 10.0,
 }
 
 
@@ -154,8 +157,7 @@ def create_window():
     from PySide6.QtCore import QProcess, QTimer, Qt, QUrl
     from PySide6.QtGui import QAction, QColor
     from PySide6.QtWidgets import (
-        QAbstractItemView, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
-        QHBoxLayout, QInputDialog, QLabel,
+        QAbstractItemView, QComboBox, QFileDialog, QHBoxLayout, QInputDialog, QLabel,
         QLineEdit, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar, QPushButton,
         QSplitter, QStyledItemDelegate, QTabWidget, QTreeWidget, QTreeWidgetItem,
         QVBoxLayout, QWidget,
@@ -275,37 +277,10 @@ def create_window():
             self.tabs = QTabWidget()
             self.tabs.addTab(self.tree, 'Parameters')
             self.tabs.addTab(self.editor, 'Advanced JSON')
-            projection_panel = QWidget()
-            projection_layout = QFormLayout(projection_panel)
-            self.projection_controls = {}
-            from dataclasses import asdict
-            from .visuals.settings import Projection, EFFECTS, COORDINATES, INTEGERS, RANGES
-            for name, value in asdict(Projection()).items():
-                options = {'effect': EFFECTS, 'coordinate': COORDINATES,
-                           'surfaces': ('broad', 'exterior', 'all')}.get(name)
-                if type(value) is bool:
-                    control = QCheckBox()
-                    control.toggled.connect(lambda v, key=name: self.set_projection_value(key, v))
-                elif options:
-                    control = QComboBox()
-                    control.addItems(options)
-                    control.currentTextChanged.connect(
-                        lambda v, key=name: self.set_projection_value(key, v))
-                elif name in RANGES:
-                    control = QDoubleSpinBox()
-                    control.setDecimals(0 if name in INTEGERS else 3)
-                    control.setRange(*RANGES[name])
-                    control.setSingleStep(128 if name in INTEGERS else 0.01)
-                    control.setKeyboardTracking(False)
-                    control.valueChanged.connect(lambda v, key=name: self.set_projection_value(
-                        key, int(v) if key in INTEGERS else v))
-                else:
-                    control = QLineEdit()
-                    control.editingFinished.connect(lambda key=name, widget=control:
-                        self.set_projection_text(key, widget.text()))
-                self.projection_controls[name] = control
-                projection_layout.addRow(name.replace('_', ' ').capitalize(), control)
-            self.tabs.addTab(projection_panel, 'Projection')
+            from .desktop_projection import ProjectionPanel
+            self.projection_panel = ProjectionPanel(self.set_projection, lambda message:
+                                                    self.show_status('VALUE UNCHANGED · ' + message))
+            self.tabs.addTab(self.projection_panel, 'Projection')
             self.tabs.currentChanged.connect(self.refresh_tree)
             tip = QLabel('Edit a value in the table. Numbers round or clamp to the allowed range '
                          'beside them. Text can be typed with or without quotes. Use null for '
@@ -390,7 +365,7 @@ def create_window():
             if same_cad and reusable:
                 old = previous['projection']
                 new = self.state.config['projection']
-                if any(old[k] != new[k] for k in ('atlas_width', 'atlas_height', 'surfaces')):
+                if packed_settings(old) != packed_settings(new):
                     self.stop_preview_process()
                     self.timer.start()
                 else:
@@ -416,37 +391,27 @@ def create_window():
             self.show_status('STALE · waiting for edits to settle; CAD has not been validated yet.')
             self.timer.start()
 
-        def set_projection_text(self, key, text):
+        def set_projection_value(self, key, value):
+            """One setting of the layer selected in the Projection tab."""
+            self.projection_panel.set_value(key, value)
+
+        def set_projection(self, projection):
+            if self.updating or self.state.config is None:
+                return
+            from .visuals.settings import projection_errors, projection_from_dict
             try:
-                value = json.loads(text)
-            except ValueError:
-                self.show_status('VALUE UNCHANGED · color requires an RGBA array in 0..1')
+                errors = list(projection_errors(projection_from_dict(projection)))
+            except (TypeError, ValueError) as error:
+                errors = [str(error)]
+            if errors:
+                self.show_status('VALUE UNCHANGED · ' + errors[0])
                 self.sync_projection_controls()
                 return
-            self.set_projection_value(key, value)
-
-        def set_projection_value(self, key, value):
-            if self.updating:
-                return
-            self._apply_tree_edit(('projection', key), json.dumps(value))
+            self.set_config({**json.loads(self.editor.toPlainText()), 'projection': projection})
 
         def sync_projection_controls(self):
-            if self.state.config is None:
-                return
-            self.updating = True
-            for key, value in self.state.config['projection'].items():
-                control = self.projection_controls[key]
-                control.blockSignals(True)
-                if isinstance(control, QCheckBox):
-                    control.setChecked(value)
-                elif isinstance(control, QComboBox):
-                    control.setCurrentText(value)
-                elif isinstance(control, QDoubleSpinBox):
-                    control.setValue(value)
-                else:
-                    control.setText(json.dumps(value))
-                control.blockSignals(False)
-            self.updating = False
+            if self.state.config is not None:
+                self.projection_panel.show_projection(self.state.config['projection'])
 
         def sync_projection_preview(self):
             if self.state.config is None:
@@ -700,8 +665,7 @@ def create_window():
             settings = self.preview_projection_settings
             if settings is None:
                 return False
-            return all(settings[k] == self.state.config['projection'][k]
-                       for k in ('atlas_width', 'atlas_height', 'surfaces'))
+            return packed_settings(settings) == packed_settings(self.state.config['projection'])
 
         def start_preview(self):
             if self.closed or self.state.config is None:

@@ -5,7 +5,8 @@ black gutters, identity, local face basis/contour and mapping in atlas.json.
 Reverse faces are excluded, and so are purchased clamp hardware, lighting
 carriers/strips and concealed joinery (spacers, register webs, retainers) unless
 named explicitly with --surface. `--visible-only` samples every remaining part in
-all four styles from `projection.projector_mm`. The board itself has no content tiles.
+every style from `projection.projector_mm`. The board has a content tile only with
+`projection.include_board`.
 
 When lighting is enabled, `lighting_targets` lists each LED segment with its host
 tile and the atlas UV / normalized world position of the lit edge, so projected
@@ -26,7 +27,13 @@ Local RG are normalized face coordinates, B is global path phase, A valid.
 World RGB are normalized assembly XYZ with bounds in the manifest. X and Y share one
 scale centred on the board, so radial content is round on every envelope. Edges R
 is distance to the **actual polygon boundary** including holes, divided by 100 mm;
-`edge_width` 0.04 is therefore 4 mm on every part. A is validity.
+`edge_width` 0.04 is therefore 4 mm on every part. G is the residual of the path phase:
+`phase = (255*local.b + edge.g - 0.5)/255`. B runs from 0 to 1 along the nearest contour, so
+light can travel around every outline and window. A is validity.
+
+`parts.png` (`partData`) describes whole parts: R is the module's place in the content order,
+G a fixed random value per part, and bit n of B says that layer n selects this part through
+its `parts` patterns. Bit 7 is always set. A is validity.
 
 Path phase follows the real medial curve of a lamina, limb or radial arc from root to
 tip. All layers and ribs of one module share its interval, and mirrored creature limbs
@@ -64,7 +71,8 @@ pixel is looked up along the light ray from `projection.projector_mm` (X, Y from
 board centre, Z from the wall, in mm) through the board plane, including shadows cast
 by higher layers and bolts. `projector.json` records the board rectangle in pixels and
 how far a flat mapping would miss the outermost raised edge, typically 20–40 mm.
-Load these images with the same `projection.fs` and map **one** slice: corner-pin it
+`artwork.png` shows the unlit plywood from the lens. Load the data images with the same
+`projection.fs`, or [render a loop](projection-content.md#play-it), and map **one** slice: corner-pin it
 until the white contours of `calibration.png` sit on the board outline. Measure the
 lens position first; moving the projector needs a new export. `projector_pixels` sets
 the longer image side. The per-face atlas remains available for manual slices.

@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .config import validate_config
+from .config import PLATE_STYLES, validate_config
 from .geometry.backplate import generate_backplate
 from .geometry.module import generate_module
 from .geometry.joints import rib_slot_centres
@@ -49,11 +49,13 @@ def _assemble(config, inventory=None):
             "layered-creature": "creature-organism-v3",
             "radial-weave": "radial-weave-v1",
             "rib-study": None,
+            "mandala": "lotus-mandala-v1",
+            "moth": "layered-moth-v1",
         }[config.style]
         family = inventory.layout.get("family") if isinstance(inventory.layout, dict) else None
         if family != expected_family:
             raise ValueError("inventory style/family differs from request; generate new cuts")
-    if config.style == "laminar":
+    if config.style in PLATE_STYLES:
         from .organism_assembly import assemble_organism
 
         return assemble_organism(config, inventory)

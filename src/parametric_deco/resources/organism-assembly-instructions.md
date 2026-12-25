@@ -1,6 +1,6 @@
-# Laminar assembly
+# Plate assembly (laminar, mandala and moth)
 
-Each anatomical plate is supported near both ends by direct through bolts on the
+Each plate is supported near both ends by direct through bolts on the
 universal backplate grid. Straight rigid metal tubes fill the complete distance
 from the common board to each plate. There are no unique board seats, trestles,
 offset adapters or custom board drilling in this manufactured revision.

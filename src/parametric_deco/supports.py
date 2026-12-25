@@ -13,9 +13,10 @@ from shapely.geometry import Point, Polygon, box, MultiPoint, LineString
 from shapely.ops import nearest_points, unary_union
 from shapely import affinity, prepare
 from .geometry.creature_hollow import hollow_plate
-from .geometry.symmetry import kind as symmetry_kind, matrices as symmetry_matrices, canonical_id, mapped_id
+from .geometry.symmetry import (kind as symmetry_kind, matrices as symmetry_matrices, canonical_id,
+                                mapped_id, orbit_count, self_mapped)
 
-from .config import mounting_settings
+from .config import FIGURE_LIMITS, PLATE_STYLES, mounting_settings
 from .hardware import (FRONT_HARDWARE_MM, HEAD_MM, NUT_MM, SHAFT_MM, TUBE_OD_MM, WASHER_MM,
                        bolt_segments, select_bolt)
 from .model import Connection, Inventory, Issue, PartDefinition, PartInstance, digest
@@ -95,9 +96,9 @@ def physical_paths(a, c):
     """
     targets = [i for i in a.instances if _horizontal(i) and i.role in ("armour", "cap", "spine", "closure")]
     local = {}
-    if c.style == "laminar":
-        from .geometry.organism import anatomy
-        lobes = {lobe.name + "-plate": lobe for lobe in anatomy(c)}
+    if c.style in PLATE_STYLES:
+        from .organism_assembly import plates
+        lobes = {lobe.name + "-plate": lobe for lobe in plates(c)}
         local = {i.instance_id: (lobes[canonical_id(i.instance_id, c) if symmetry_kind(c) == "C3" else i.instance_id].path, "laminar-medial") for i in targets}
     elif c.style == "layered-creature":
         from .geometry.creature_profiles import limb_recipe, smooth
@@ -171,6 +172,8 @@ def _hint(c):
         return ("adjust spread, phase_deg or focal_count" + (", or set secondary_lobes to 0" if inner else ""))
     return {"radial-weave": "adjust radius/amplitude or rotation",
             "layered-creature": "adjust limb_reach, limb_width or cavity_count",
+            "mandala": "adjust rotation_deg, twist, petal_width or tiers",
+            "moth": "adjust wing_lift, tail, eye_size or the envelope size",
             }.get(c.style, "move or rotate the module placement")
 
 
@@ -185,7 +188,7 @@ def _plan(a, c):
         spread = _select_stations(a, c)
         return _select_stations(a, c, spread["stations"], physical_paths(a, c))
     except ValueError:
-        if c.style != "laminar":
+        if c.style not in PLATE_STYLES:
             raise
         # The rectangle-first search can use up the only bores a crowded free layout
         # leaves for a real path end. The path search needs no symmetry to work.
@@ -209,6 +212,10 @@ def _orbit_plan(a, c):
     matrices = symmetry_matrices(c)
     edge = max(c.mounting.washer_radius_mm + 2, c.grid.hole_diameter_mm / 2 + 7)
     selected = []
+    preferred = {}
+    if c.style in PLATE_STYLES and c.style != 'laminar':
+        from .geometry.figures import preferred_bores
+        preferred = preferred_bores(c)
     orbit_name = {'C3': 'threefold ', 'mirror-X': 'mirrored '}.get(symmetry_kind(c), '')
     def occupied(point):
         return next((s for s in selected if Point(s['xy']).distance(point) < 1e-6), None)
@@ -221,7 +228,7 @@ def _orbit_plan(a, c):
                if abs(h.area - math.pi * (c.grid.hole_diameter_mm / 2) ** 2) >= 1):
             return None
         top = max(bounds[i.instance_id][1, 2] for i in targets
-                  if c.style == 'laminar' or i.module_id == target.module_id)
+                  if c.style in PLATE_STYLES or i.module_id == target.module_id)
         plates = []
         for other in a.instances:
             oid = other.instance_id
@@ -232,7 +239,7 @@ def _orbit_plan(a, c):
                            and shape.distance(point) <= 60)
             if other != target and not shape.intersects(disk.buffer(.2)) and not share_stack:
                 continue
-            if other in targets and (other.module_id == target.module_id or c.style == 'laminar'):
+            if other in targets and (other.module_id == target.module_id or c.style in PLATE_STYLES):
                 if shape.distance(point) > 60 or any(disk.intersects(h) for h in holes[oid]
                     if abs(h.area - math.pi * (c.grid.hole_diameter_mm / 2) ** 2) >= 1):
                     return None
@@ -263,7 +270,7 @@ def _orbit_plan(a, c):
             point = Point(p)
             if not meets(point):
                 continue
-            if symmetry_kind(c) == 'mirror-X' and target.module_id == 'head' and p[0] > 1e-7:
+            if symmetry_kind(c) == 'mirror-X' and self_mapped(target.instance_id, c) and p[0] > 1e-7:
                 continue
             members = {}
             valid = True
@@ -293,7 +300,10 @@ def _orbit_plan(a, c):
             fraction_error = abs(path_fraction(path, pkind, point) - goal)
             offset = c.mounting.bolt_edge_offset_mm
             if offset is None:
-                cost = (fraction_error, shapes[target.instance_id].distance(point), p)
+                # Figure plates are drawn around chosen bores; others only extend a plate.
+                drawn = preferred.get(target.module_id)
+                rank = drawn is not None and not any(math.dist(p, q) < 1e-6 for q in drawn)
+                cost = (rank, fraction_error, shapes[target.instance_id].distance(point), p)
             else:
                 edge_error = abs(signed_edge_distance(shapes[target.instance_id], point) - offset)
                 cost = (edge_error, fraction_error, p)
@@ -421,7 +431,7 @@ def _select_stations(a, c, retained=None, paths=None):
         prepare(cover)
         reach_cover[part.instance_id] = cover
     points = [(bore.centroid.x, bore.centroid.y, 0) for bore in bores]
-    shared_modules = c.style == "radial-weave" or (c.style == "laminar" and paths is not None)
+    shared_modules = c.style == "radial-weave" or (c.style in PLATE_STYLES and paths is not None)
     selected = copy.deepcopy(retained) if retained else []
     spans = []
     order = sorted(targets, key=lambda i: ((i.role != "spine") if c.style == "radial-weave" else False, -shapes[i.instance_id].area))
@@ -632,12 +642,25 @@ def _machined_inventory(source, plan, c, *, record=True):
                 cuts.append(_disk(*local[:2], radius))
         shape = d.polygon
         obstacles = sections[i.instance_id] if cuts else Polygon()
+        beside = Polygon()
+        if cuts and c.style in FIGURE_LIMITS:
+            # Neighbours on the same level keep a gap; a pad may not grow into them.
+            inverse = np.linalg.inv(np.array(i.transform))
+            beside = unary_union([
+                affinity.affine_transform(xy_footprint(a.definition_for(o), o.transform),
+                                          [inverse[0, 0], inverse[0, 1], inverse[1, 0], inverse[1, 1],
+                                           inverse[0, 3], inverse[1, 3]])
+                for o in cut_parts if o is not i and o.transform[2][3] == i.transform[2][3]]).buffer(1.5)
+        # A plate that turns onto itself gets one third of its pads, then two turned copies.
+        turned = symmetry_kind(c) == 'C3' and _horizontal(i) and i.role != 'backplate' and self_mapped(i.instance_id, c)
         for s in plan["stations"]:
             if i.instance_id in s["plate_ids"]:
+                if turned and round(math.degrees(math.atan2(s["xy"][1], s["xy"][0])) % 360, 6) % 360 >= 120:
+                    continue
                 local = np.linalg.inv(np.array(i.transform)) @ np.array((*s["xy"], 0, 1))
                 point = Point(*local[:2])
                 safe = shape.difference(obstacles.buffer(max(c.mounting.washer_radius_mm + 2, radius + 7) + .2))
-                if c.style == 'layered-creature' and i.module_id == 'head':
+                if symmetry_kind(c) == 'mirror-X' and self_mapped(i.instance_id, c):
                     safe = safe.intersection(box(-10000, -10000, 0, 10000))
                 if safe.is_empty:
                     raise ValueError(i.instance_id + ": no material route for end-clamp pad")
@@ -645,13 +668,16 @@ def _machined_inventory(source, plan, c, *, record=True):
                 from shapely.geometry import LineString
                 pad = LineString([point.coords[0], anchor.coords[0]]).buffer(
                     max(c.mounting.washer_radius_mm + 2, radius + 7), quad_segs=16)
-                shape = shape.union(pad.difference(obstacles.buffer(.1))).difference(unary_union([Polygon(h) for h in d.holes]))
+                pad = pad.difference(obstacles.buffer(.1)).difference(beside)
+                if turned:
+                    pad = unary_union([affinity.rotate(pad, 120 * k, origin=(0, 0)) for k in range(3)])
+                shape = shape.union(pad).difference(unary_union([Polygon(h) for h in d.holes]))
         shape = shape.difference(unary_union(cuts)) if cuts else shape
         if cuts and c.style == "radial-weave":
             shape = shape.difference(Point(0, 0).buffer(c.parameters.opening_radius_mm + 2, quad_segs=96))
         if i.instance_id in above:
             shape = hollow_plate(shape, a.definition_for(by_id[above[i.instance_id]]).polygon)
-        if c.style == 'layered-creature' and i.module_id == 'head' and _horizontal(i):
+        if symmetry_kind(c) == 'mirror-X' and _horizontal(i) and i.role != 'backplate' and self_mapped(i.instance_id, c):
             half = shape.intersection(box(-10000, -10000, 0, 10000))
             shape = half.union(affinity.scale(half, xfact=-1, yfact=1, origin=(0, 0)))
         # Per-instance revisions are required where identical source profiles get
@@ -986,9 +1012,9 @@ def _prepare_source(source, c):
             instances[index] = replace(i, definition_id=part.definition_id, revision=part.revision)
         used = {(i.definition_id, i.revision) for i in instances}
         definitions = [d for d in definitions if (d.definition_id, d.revision) in used]
-    if c.style == "laminar":
-        from .geometry.organism import anatomy
-        lobes = {lobe.name + "-plate": lobe for lobe in anatomy(c)}
+    if c.style in PLATE_STYLES:
+        from .organism_assembly import plates
+        lobes = {lobe.name + "-plate": lobe for lobe in plates(c)}
         definitions = [board]
         instances = [i for i in instances if i.role != "register"]
         for index, i in enumerate(instances):
@@ -1000,8 +1026,8 @@ def _prepare_source(source, c):
             if d not in definitions:
                 definitions.append(d)
             pose = np.array(i.transform)
-            if symmetry_kind(c) == 'C3':
-                sector = int(i.module_id.rsplit('-', 1)[1]) // (c.parameters.focal_count // 3)
+            if symmetry_kind(c) == 'C3' and not self_mapped(i.instance_id, c):
+                sector = int(i.module_id.rsplit('-', 1)[1]) // (orbit_count(c) // 3)
                 pose[:2, :2] = symmetry_matrices(c)[sector]
             instances[index] = replace(i, definition_id=d.definition_id, revision=d.revision, transform=pose)
         connections, hardware, mounts = [], (), ()
