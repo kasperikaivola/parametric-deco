@@ -230,6 +230,16 @@ class Lighting:
     # Per-conductor copper resistance (22 AWG ~ 53 mOhm/m); drops count V+ and GND.
     wire_mohm_per_m: float = 53
     max_voltage_drop_pct: float = 8
+    # "rails": long strips on curved rails bolted to the board, wires behind it.
+    # "clamps": short separate strips clamped to the edges of the artwork.
+    # "auto": rails where the design hides enough of them, else clamps.
+    layout: str = "auto"
+    # Rails only: LEDs in total, and shortest and longest single strip.
+    max_leds: int = 180
+    min_run_leds: int = 5
+    max_run_leds: int = 60
+    # Rails only: up to this angle from straight ahead no LED can be seen.
+    min_hidden_deg: float = 45
 
 
 @dataclass(frozen=True)
@@ -333,6 +343,18 @@ def validate_config(c):
             type(light.min_segment_leds) is not int or type(light.segment_leds) is not int
             or not 1 <= light.min_segment_leds <= light.segment_leds):
         bad("lighting.min_segment_leds", "null or integer 1..segment_leds required")
+    if light.layout not in ("auto", "rails", "clamps"):
+        bad("lighting.layout", "use auto, rails or clamps")
+    for name, lo, hi in (("max_leds", 10, 1000), ("min_run_leds", 3, 60), ("max_run_leds", 3, 300)):
+        value = getattr(light, name)
+        if type(value) is not int or not lo <= value <= hi:
+            bad("lighting." + name, f"integer {lo}..{hi} required")
+    if type(light.min_run_leds) is type(light.max_run_leds) is int and (
+            light.min_run_leds > light.max_run_leds):
+        bad("lighting.min_run_leds", "must not exceed max_run_leds")
+    if numeric("lighting.min_hidden_deg", light.min_hidden_deg, False) and not (
+            0 <= light.min_hidden_deg <= 80):
+        bad("lighting.min_hidden_deg", "0..80 degrees required")
     if light.emission not in ("auto", "backwash", "underside"):
         bad("lighting.emission", "use auto, backwash or underside")
     if type(light.voltage_v) not in (int, float) or light.voltage_v not in (5, 12, 24):
@@ -360,7 +382,8 @@ def validate_config(c):
             bad("lighting.strip_thickness_mm", "neither backwash tie heads nor underside "
                 "strip + tie fit this stock thickness")
         modules = _sculptural_modules(c)
-        if modules is not None and type(light.max_segments) is int and light.max_segments < modules:
+        if (light.layout == "clamps" and modules is not None and type(light.max_segments) is int
+                and light.max_segments < modules):
             bad("lighting.max_segments", f"must be >= {modules}: every sculptural module "
                 "receives at least one carrier")
         per_segment = light.segment_leds * light.current_per_led_ma / 1000

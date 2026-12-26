@@ -1,6 +1,7 @@
 """Versioned immutable manufacturing and arrangement records (millimetres)."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields, replace
+from functools import cached_property
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ from shapely.geometry import Polygon
 from shapely import normalize
 
 SCHEMA_VERSION = 1
+ROW, UNIT = np.array((0.0, 0.0, 0.0, 1.0)), np.eye(3)
 IDENTITY = ((1.0, 0.0, 0.0, 0.0), (0.0, 1.0, 0.0, 0.0), (0.0, 0.0, 1.0, 0.0), (0.0, 0.0, 0.0, 1.0))
 
 
@@ -20,6 +22,11 @@ def canonical(value):
 
 def digest(value):
     return sha256(canonical(value).encode()).hexdigest()
+
+
+def _plain(record, names):
+    """dataclasses.asdict for flat records: their tuples are immutable, so nothing is copied."""
+    return {name: getattr(record, name) for name in names}
 
 
 def safe_id(value):
@@ -86,9 +93,27 @@ class PartDefinition:
     fingerprint: str
     kind: str = "part"
 
-    @property
+    @cached_property
     def polygon(self):
+        """Contour as one shared immutable geometry; parts never change after creation."""
         return Polygon(self.outer, self.holes)
+
+    @cached_property
+    def placements(self):
+        """Bounds and footprints of this part by pose, filled by ``validation``."""
+        return {}
+
+    def __hash__(self):
+        # The fingerprint already covers the contour; hashing thousands of points again
+        # on every cache lookup was slower than the cached work.
+        return hash((self.definition_id, self.fingerprint))
+
+    def __getstate__(self):
+        # Derived geometry is rebuilt on demand, so pickles hold the record alone.
+        return {f.name: getattr(self, f.name) for f in fields(self)}
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
 
     @classmethod
     def from_polygon(cls, definition_id, polygon, thickness_mm, interfaces=(), kind="part",
@@ -159,7 +184,9 @@ class PartDefinition:
         )
 
     def to_dict(self):
-        return {"schema_version": 1, **asdict(self)}
+        return {"schema_version": 1, **_plain(self, PART),
+                "interfaces": tuple(asdict(s) for s in self.interfaces),
+                "surfaces": tuple(_plain(s, SURFACE) for s in self.surfaces)}
 
     @classmethod
     def from_dict(cls, data):
@@ -175,9 +202,13 @@ class PartDefinition:
         )
         if part.fingerprint != data["fingerprint"] or part.revision != data["revision"]:
             raise ValueError(f"{data['definition_id']}: stale geometry fingerprint/revision")
-        if canonical([asdict(s) for s in part.surfaces]) != canonical(data["surfaces"]):
+        if canonical([_plain(s, SURFACE) for s in part.surfaces]) != canonical(data["surfaces"]):
             raise ValueError(f"{data['definition_id']}: surface geometry mismatch")
         return part
+
+
+SURFACE = tuple(f.name for f in fields(Surface))
+PART = tuple(f.name for f in fields(PartDefinition))
 
 
 @dataclass(frozen=True)
@@ -194,12 +225,13 @@ class PartInstance:
         for identifier in (self.instance_id, self.definition_id, self.module_id):
             safe_id(identifier)
         a = np.asarray(self.transform, dtype=float)
+        # Same tolerances as numpy.allclose(atol=1e-9), without its overhead per part.
         if (
             a.shape != (4, 4)
             or not np.isfinite(a).all()
-            or not np.allclose(a[3], [0, 0, 0, 1], atol=1e-9)
-            or not np.allclose(a[:3, :3].T @ a[:3, :3], np.eye(3), atol=1e-9)
-            or not np.isclose(np.linalg.det(a[:3, :3]), 1, atol=1e-9)
+            or (np.abs(a[3] - ROW) > 1e-9 + 1e-5 * ROW).any()
+            or (np.abs(a[:3, :3].T @ a[:3, :3] - UNIT) > 1e-9 + 1e-5 * UNIT).any()
+            or abs(np.linalg.det(a[:3, :3]) - 1) > 1e-9 + 1e-5
         ):
             raise ValueError(f"{self.instance_id}: transform must be finite right-handed rigid 4x4")
         object.__setattr__(self, "transform", tuple(tuple(float(x) for x in r) for r in a))
@@ -250,7 +282,8 @@ class Assembly:
             "schema_version": 1,
             "units": "mm",
             "definitions": [d.to_dict() for d in self.definitions],
-            **{k: v for k, v in asdict(self).items() if k not in ("definitions", "lighting")},
+            **{k: v for k, v in asdict(replace(self, definitions=(), lighting=None)).items()
+               if k not in ("definitions", "lighting")},
             **({"lighting": self.lighting} if self.lighting else {}),
         }
 
@@ -316,7 +349,6 @@ class Inventory:
 class GeometryBundle:
     definitions: tuple[PartDefinition, ...]
     instances: tuple[PartInstance, ...] = ()
-    solids: dict = field(default_factory=dict, compare=False)
 
 
 @dataclass(frozen=True)

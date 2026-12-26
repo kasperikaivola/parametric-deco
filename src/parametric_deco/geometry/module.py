@@ -6,7 +6,6 @@ import math
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-from ..cad import solid_for
 from ..model import GeometryBundle, InterfaceStation, PartDefinition, PartInstance
 from .joints import slot_width
 
@@ -135,6 +134,4 @@ def generate_module(config):
         )
     )
     definitions = (spine, *ribs, closure)
-    return GeometryBundle(
-        definitions, tuple(instances), {d.definition_id: solid_for(d) for d in definitions}
-    )
+    return GeometryBundle(definitions, tuple(instances))

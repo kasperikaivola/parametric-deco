@@ -85,3 +85,29 @@ def test_upright_rib_overlap_matches_solid_kernel():
         exact = _radial_rib_overlap(rib, rib_pose, plate, plate_pose)
         assert exact == pytest.approx(kernel, abs=1e-6)
         assert overlap_volume(rib, rib_pose, plate, plate_pose) == pytest.approx(kernel, abs=1e-6)
+
+
+def test_fast_overlap_formulas_match_the_solid_kernel():
+    """Slotted ribs against rails, shifted into each other, without and with the kernel."""
+    import itertools
+    from pathlib import Path
+    import parametric_deco.cad as cad
+    from parametric_deco.assembly import assemble
+    from parametric_deco.config import load_config
+    from parametric_deco.validation import boxes_overlap, instance_bounds
+
+    a = assemble(load_config(Path("examples/single-module.json"))).assembly
+    parts = [(a.definition_for(i), i.transform) for i in a.instances
+             if i.role not in ("backplate", "mounting-hardware")]
+    checked = 0
+    for (p, tp), (q, tq) in itertools.combinations(parts, 2):
+        if abs(tp[2][2]) > 0.9 and abs(tq[2][2]) > 0.9:
+            continue
+        moved = tuple(tuple(v + 3.3 * (c == 3 and r < 3) for c, v in enumerate(row))
+                      for r, row in enumerate(tq))
+        for pose in (tq, moved):
+            if boxes_overlap(instance_bounds(p, tp), instance_bounds(q, pose)):
+                exact = cad._kernel_overlap(p, tp, q, pose)
+                assert abs(cad.overlap_volume(p, tp, q, pose) - exact) < 1e-6
+                checked += 1
+    assert checked >= 6

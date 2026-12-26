@@ -1,11 +1,70 @@
 """Exercise documented CLI workflows and the localhost preview HTTP boundary."""
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
+
+
+def build(name, *visuals, folder=None, projection=True):
+    """Build one example, then its projection files."""
+    folder = folder or name
+    chain = [["build", f"examples/{name}.json", "--out", f"build/{folder}"]]
+    return chain + ([["visuals", f"build/{folder}", "--out", f"build/{folder}-visuals", *visuals]]
+                    if projection else [])
+
+
+def replay(name, source, *visuals):
+    """Rearrange the saved parts of an earlier build."""
+    return [["reconfigure", f"examples/{name}.json", "--inventory", f"build/{source}/inventory.json",
+             "--out", f"build/{name}"],
+            ["visuals", f"build/{name}", "--out", f"build/{name}-visuals", *visuals]]
+
+
+def chains():
+    """Independent command chains, longest first; commands in a chain need the ones before."""
+    seen = "--visible-only"
+    return [
+        build("creature-mask", seen) + replay("creature-mask-raised", "creature-mask", seen),
+        build("radial-weave") + replay("radial-weave-reconfigured", "radial-weave"),
+        build("creature-alien-six", seen),
+        build("radial-weave-led", projection=False),
+        build("layered-creature-led", projection=False),
+        build("moth-led", projection=False),
+        build("creature-alien-two", seen),
+        build("organism-large", projection=False),
+        build("intertwined", projection=False) + replay("reconfigured", "intertwined"),
+        [["styles"], ["init", "--out", "default.json"],
+         ["build", "default.json", "--out", "build/default"],
+         ["reconfigure", "default.json", "--inventory", "build/default/inventory.json",
+          "--out", "build/default-replay"],
+         ["visuals", "build/default", "--out", "build/default-visuals", seen]],
+        [["validate", "examples/single-module.json"],
+         *build("single-module", folder="single"),
+         ["visuals", "build/single", "--out", "build/fronts", "--surfaces", "broad"],
+         ["visuals", "build/single", "--out", "build/edges", "--surfaces", "exterior"],
+         ["visuals", "build/single", "--out", "build/selected", "--surface", "m1-rib-0--front"]],
+        build("laminar-led", projection=False), build("rib-study-led", projection=False),
+        *(build("organism-" + n, projection=False) for n in ("medium", "high", "bilateral", "small")),
+    ]
+
+
+def run_chain(chain, root):
+    lines = []
+    for args in chain:
+        started = time.monotonic()
+        result = subprocess.run([sys.executable, "-m", "parametric_deco.cli", *args],
+                                cwd=root, capture_output=True, text=True)
+        lines.append(f"{'FAIL' if result.returncode else 'PASS'} {time.monotonic() - started:5.1f} s: "
+                     "parametric-deco " + " ".join(args))
+        if result.returncode:
+            return "\n".join([*lines, result.stdout, result.stderr]), result.returncode
+    return "\n".join(lines), 0
 
 
 def main():
@@ -13,108 +72,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="deco-examples-") as directory:
         root = Path(directory)
         (root / "examples").symlink_to(repo / "examples", target_is_directory=True)
-        commands = [
-            ["styles"],
-            ["init", "--out", "default.json"],
-            ["build", "default.json", "--out", "build/default"],
-            ["reconfigure", "default.json", "--inventory", "build/default/inventory.json",
-             "--out", "build/default-replay"],
-            ["visuals", "build/default", "--out", "build/default-visuals", "--visible-only"],
-            ["validate", "examples/single-module.json"],
-            ["build", "examples/single-module.json", "--out", "build/single"],
-            ["visuals", "build/single", "--out", "build/single-visuals"],
-            ["visuals", "build/single", "--out", "build/fronts", "--surfaces", "broad"],
-            ["visuals", "build/single", "--out", "build/edges", "--surfaces", "exterior"],
-            ["visuals", "build/single", "--out", "build/selected", "--surface", "m1-rib-0--front"],
-            ["build", "examples/intertwined.json", "--out", "build/intertwined"],
-            [
-                "reconfigure",
-                "examples/reconfigured.json",
-                "--inventory",
-                "build/intertwined/inventory.json",
-                "--out",
-                "build/reconfigured",
-            ],
-            ["visuals", "build/reconfigured", "--out", "build/reconfigured-visuals"],
-        ]
-        commands.extend(
-            [
-                ["build", "examples/radial-weave.json", "--out", "build/radial-weave"],
-                [
-                    "reconfigure",
-                    "examples/radial-weave-reconfigured.json",
-                    "--inventory",
-                    "build/radial-weave/inventory.json",
-                    "--out",
-                    "build/radial-weave-reconfigured",
-                ],
-                ["visuals", "build/radial-weave", "--out", "build/radial-weave-visuals"],
-                [
-                    "visuals",
-                    "build/radial-weave-reconfigured",
-                    "--out",
-                    "build/radial-weave-reconfigured-visuals",
-                ],
-            ]
-        )
-        commands.extend(
-            [
-                ["build", "examples/creature-mask.json", "--out", "build/creature-mask"],
-                [
-                    "reconfigure",
-                    "examples/creature-mask-raised.json",
-                    "--inventory",
-                    "build/creature-mask/inventory.json",
-                    "--out",
-                    "build/creature-mask-raised",
-                ],
-                [
-                    "visuals",
-                    "build/creature-mask",
-                    "--out",
-                    "build/creature-mask-visuals",
-                    "--visible-only",
-                ],
-                [
-                    "visuals",
-                    "build/creature-mask-raised",
-                    "--out",
-                    "build/creature-mask-raised-visuals",
-                    "--visible-only",
-                ],
-            ]
-        )
-        for style in ("laminar", "layered-creature", "radial-weave", "rib-study"):
-            commands.append(["build", "examples/" + style + "-led.json",
-                             "--out", "build/" + style + "-led"])
-        for name in ("creature-alien-two", "creature-alien-six"):
-            commands.extend(
-                [
-                    ["build", "examples/" + name + ".json", "--out", "build/" + name],
-                    [
-                        "visuals",
-                        "build/" + name,
-                        "--out",
-                        "build/" + name + "-visuals",
-                        "--visible-only",
-                    ],
-                ]
-            )
-        for name in ("medium", "high", "bilateral", "small", "large"):
-            commands.append(["build", "examples/organism-" + name + ".json",
-                             "--out", "build/organism-" + name])
-        for args in commands:
-            print("RUN: parametric-deco " + " ".join(args), flush=True)
-            result = subprocess.run(
-                [sys.executable, "-m", "parametric_deco.cli", *args],
-                cwd=root,
-                capture_output=True,
-                text=True,
-            )
-            if result.returncode:
-                print(result.stdout + result.stderr)
-                return result.returncode
-            print("PASS", flush=True)
+        with ThreadPoolExecutor(os.cpu_count() or 1) as pool:
+            jobs = [pool.submit(run_chain, chain, root) for chain in chains()]
+            for job in as_completed(jobs):
+                log, code = job.result()
+                print(log, flush=True)
+                if code:
+                    pool.shutdown(cancel_futures=True)
+                    return code
         server = subprocess.Popen(
             [sys.executable, "-m", "parametric_deco.cli", "preview", "build/single", "--port", "0"],
             cwd=root,

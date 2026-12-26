@@ -10,13 +10,35 @@ from .cad import overlap_volume
 from .model import Issue, ValidationReport
 
 
+def _placed(definition, transform, kind, compute):
+    """Result for this part in this pose, computed once. Poses are nested tuples."""
+    if type(transform) is not tuple:
+        return compute(definition, transform)
+    key = kind, transform
+    found = definition.placements.get(key)
+    if found is None:
+        found = definition.placements[key] = compute(definition, transform)
+    return found
+
+
 def instance_bounds(definition, transform):
-    coordinates = [(*p, z, 1) for z in (0, definition.thickness_mm) for p in definition.outer]
-    vertices = (np.asarray(transform) @ np.asarray(coordinates).T).T[:, :3]
-    return np.array((vertices.min(axis=0), vertices.max(axis=0)))
+    """Lowest and highest corner, 2 x 3. The array is shared and read-only."""
+    return _placed(definition, transform, "bounds", _bounds)
 
 
 def xy_footprint(definition, transform):
+    return _placed(definition, transform, "footprint", _footprint)
+
+
+def _bounds(definition, transform):
+    coordinates = [(*p, z, 1) for z in (0, definition.thickness_mm) for p in definition.outer]
+    vertices = (np.asarray(transform) @ np.asarray(coordinates).T).T[:, :3]
+    result = np.array((vertices.min(axis=0), vertices.max(axis=0)))
+    result.flags.writeable = False
+    return result
+
+
+def _footprint(definition, transform):
     t = np.asarray(transform)
     if abs(t[2, 2]) > 1 - 1e-9:
         return affinity.affine_transform(
@@ -29,7 +51,8 @@ def xy_footprint(definition, transform):
 
 
 def boxes_overlap(a, b, tolerance=1e-7):
-    return bool(np.all(np.minimum(a[1], b[1]) - np.maximum(a[0], b[0]) > tolerance))
+    a, b = (v.tolist() if isinstance(v, np.ndarray) else v for v in (a, b))
+    return all(min(a[1][n], b[1][n]) - max(a[0][n], b[0][n]) > tolerance for n in range(3))
 
 
 def validate_assembly(assembly):

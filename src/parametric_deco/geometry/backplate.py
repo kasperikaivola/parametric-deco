@@ -5,7 +5,6 @@ import math
 
 from shapely.geometry import Point, Polygon
 
-from ..cad import solid_for
 from ..model import GeometryBundle, MountPoint, PartDefinition
 
 
@@ -125,4 +124,4 @@ def generate_backplate(config):
         config.material.measured_mm,
         kind="backplate",
     )
-    return GeometryBundle((part,), solids={part.definition_id: solid_for(part)})
+    return GeometryBundle((part,))

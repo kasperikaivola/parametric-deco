@@ -41,15 +41,16 @@ installs this package with `--no-deps`, and installs the pinned PySide6 extra.
 argument is a schema-v2 configuration, for example
 `.\scripts\run-gui.ps1 examples\organism-low.json`.
 
-Optional [concealed addressable lighting](docs/implementation/concealed-led.md)
-adds removable bolted strip carriers behind sculptural pieces, a bottom cable
-input, reusable retention ties, and routing/BOM exports. By default strips face
-away from the viewer onto the board or lower artwork (backwash halo), falling back
-to the host underside where layers are stacked too tightly; WS2812B-style strips,
-variable segment lengths and voltage-drop estimates are covered in the guide. Set `lighting.enabled`
-to `true` in JSON or the desktop tree; `examples/*-led.json` show it on four styles. Mandala and moth need
-`lighting.max_segments` of at least one carrier per plate (default moth 13, mandala 19).
-Geometry views do not simulate illumination.
+Optional [hidden addressable lighting](docs/implementation/concealed-led.md) follows the outline of the
+artwork: WS2812B-style strips stand on curved plywood rails behind it and throw a halo onto the board. Rails
+bolt into free board holes, and all wires run behind the board on planned routes. The export has a front plan,
+a wiring drawing seen from behind, cut lists and an LED position map for the controller. Where the artwork sits
+too low for rails, small clamps carry the strips instead. Set `lighting.enabled` to `true` in JSON or the desktop
+tree; `examples/*-led.json` show it on five styles.
+
+| Rails from the front | Wiring from behind | Glow (sketch) |
+| --- | --- | --- |
+| ![](docs/implementation/images/led-rails/plan.webp) | ![](docs/implementation/images/led-rails/wiring.webp) | ![](docs/implementation/images/led-rails/glow.webp) |
 
 There are **six implemented generators** and **19 example configurations**, including geometry presets and supported inventory poses. The [complete matched gallery](docs/implementation/gallery.md) shows every example, its actual mounting hardware, and exact end-support evidence. All nominal-size designs use the **same physical backplate and hole grid**; 800/1400 mm presets require different board stock sizes.
 

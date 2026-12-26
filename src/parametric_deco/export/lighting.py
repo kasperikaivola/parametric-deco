@@ -9,8 +9,14 @@ def export_lighting(assembly, out):
     light = assembly.lighting
     for filename, data in [('lighting-routing.json', light), ('lighting-bom.json', light['bom'])]:
         (out / filename).write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
+    rails = light.get('layout') == 'rails'
+    guide = 'lighting-rails-instructions.md' if rails else 'lighting-instructions.md'
     (out / 'lighting-instructions.md').write_text(
-        resources.files('parametric_deco.resources').joinpath('lighting-instructions.md').read_text())
+        resources.files('parametric_deco.resources').joinpath(guide).read_text())
+    if rails:
+        from .lighting_rails import export_rails
+        export_rails(assembly, out)
+        return
     render_section(assembly, out / 'views' / 'lighting-section.png')
     render_input_section(assembly, out / 'views' / 'lighting-input-section.png')
 
