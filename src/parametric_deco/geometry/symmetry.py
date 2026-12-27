@@ -3,14 +3,19 @@ import math
 import re
 import numpy as np
 
+from ..config import THREEFOLD_STYLES
+
 
 # Styles whose plate names carry left/right.
 PAIRED = ('layered-creature', 'moth')
+# Centre plates that a turn of 120 degrees maps onto themselves.
+CENTRAL = ('rosette', 'hub')
 
 
 def orbit_count(config):
     """Plates numbered around the centre in one ring."""
-    return config.parameters.petals if config.style == 'mandala' else config.parameters.focal_count
+    return getattr(config.parameters, {'mandala': 'petals', 'vortex': 'arms'}.get(
+        config.style, 'focal_count'))
 
 
 def self_mapped(identifier, config):
@@ -24,7 +29,7 @@ def kind(config):
             return 'C3'
         if config.parameters.symmetry == 'bilateral':
             return 'mirror-X'
-    if config.style == 'mandala':
+    if config.style in THREEFOLD_STYLES:
         return 'C3'
     if config.style in PAIRED:
         return 'mirror-X'
@@ -46,7 +51,7 @@ def mapped_id(identifier, config, index):
         return identifier
     if config.style in PAIRED:
         return identifier.replace('left', 'TEMP').replace('right', 'left').replace('TEMP', 'right')
-    if config.style in ('laminar', 'mandala') and not identifier.startswith('rosette'):
+    if config.style in ('laminar', *THREEFOLD_STYLES) and not identifier.startswith(CENTRAL):
         match = re.match(r'^(.*-)(\d+)(-plate)?$', identifier)
         if not match:
             return identifier
@@ -60,8 +65,8 @@ def mapped_id(identifier, config, index):
 def canonical_id(identifier, config):
     if config.style in PAIRED:
         return identifier.replace('right', 'left')
-    if (config.style in ('laminar', 'mandala') and kind(config) != 'none'
-            and not identifier.startswith('rosette')):
+    if (config.style in ('laminar', *THREEFOLD_STYLES) and kind(config) != 'none'
+            and not identifier.startswith(CENTRAL)):
         match = re.match(r'^(.*-)(\d+)(-plate)?$', identifier)
         if match:
             start, number, suffix = match.groups()

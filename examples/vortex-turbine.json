@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "style": "vortex",
+  "parameters": {
+    "arms": 6,
+    "layers": 3,
+    "sweep_deg": 130.0,
+    "blade_width": 1.0,
+    "slits": 4
+  },
+  "projection": {
+    "preset": "kaleidoscope"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

@@ -36,6 +36,8 @@ def chains():
         build("radial-weave-led", projection=False),
         build("layered-creature-led", projection=False),
         build("moth-led", projection=False),
+        build("vortex-led", projection=False), build("moire-swirl", seen),
+        build("strata-basin", seen), build("shards-burst", seen),
         build("creature-alien-two", seen),
         build("organism-large", projection=False),
         build("intertwined", projection=False) + replay("reconfigured", "intertwined"),

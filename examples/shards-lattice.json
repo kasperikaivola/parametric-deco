@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "style": "shards",
+  "parameters": {
+    "seed": 11,
+    "shards": 10,
+    "gap_mm": 20.0,
+    "relief": "crater",
+    "facets": 1.0,
+    "facet_ribs": 2,
+    "cores": 0.0
+  },
+  "projection": {
+    "preset": "facets"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

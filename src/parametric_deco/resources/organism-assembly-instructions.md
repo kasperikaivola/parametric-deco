@@ -1,8 +1,8 @@
-# Plate assembly (laminar, mandala and moth)
+# Plate assembly (laminar, mandala, moth and the abstract styles)
 
 Each plate is supported near both ends by direct through bolts on the
-universal backplate grid. Straight rigid metal tubes fill the complete distance
-from the common board to each plate. There are no unique board seats, trestles,
+universal backplate grid; large abstract plates carry further bolts in between.
+Straight rigid metal tubes fill the complete distance from the common board to each plate. There are no unique board seats, trestles,
 offset adapters or custom board drilling in this manufactured revision.
 
 Use `mounting-evidence.json` for panel IDs, grid axes and span fractions, and

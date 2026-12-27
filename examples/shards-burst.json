@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "style": "shards",
+  "parameters": {
+    "seed": 4
+  },
+  "projection": {
+    "preset": "fracture"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

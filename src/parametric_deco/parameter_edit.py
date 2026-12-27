@@ -5,7 +5,8 @@ import json
 import math
 import re
 
-from .config import FIGURE_LIMITS, PLATE_STYLES, STYLE_PARAMETERS, ModuleRecipe, config_from_dict
+from .config import (FIGURE_LIMITS, PLATE_STYLES, STYLE_PARAMETERS, THREEFOLD_STYLES, ModuleRecipe,
+                     config_from_dict)
 
 
 _OPEN = 0.01
@@ -114,7 +115,7 @@ def limit_for(data, path):
 
 
 def _threefold(style, params):
-    return style == 'mandala' or (style == 'laminar' and params.get('symmetry') == 'rotational')
+    return style in THREEFOLD_STYLES or (style == 'laminar' and params.get('symmetry') == 'rotational')
 
 
 def _field_limit(data, path):

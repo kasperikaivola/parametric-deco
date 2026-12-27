@@ -5,7 +5,7 @@
 | Layout | Holds strips | Used for |
 | --- | --- | --- |
 | `rails` | On edge, on curved plywood rails bolted to the board | Laminar, moth and other designs with room behind the lowest plates |
-| `clamps` | Flat, in small trays clamped to plate edges | Low or crowded artwork: creature, radial weave, mandala, rib study |
+| `clamps` | Flat, in small trays clamped to plate edges | Low, crowded or very open artwork: creature, radial weave, mandala, rib study, moire |
 | `auto` (default) | Rails if they carry at least as many LEDs as the clamps are asked for, else clamps | |
 
 ## Rails

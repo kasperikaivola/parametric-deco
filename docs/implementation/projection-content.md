@@ -23,10 +23,13 @@ manufactured parts. Content is a base layer plus up to five overlays:
 `"projection": {"preset": "aurora"}` starts from a named look. Any other field next to
 `preset` replaces that field of the look. `parametric-deco looks` lists them.
 
-![All looks on the moth and the mandala](images/projection/looks.jpg)
+![Looks on the moth and the mandala](images/projection/looks.jpg)
 
 `lotus-bloom` and `moth-flight` are made for the mandala and the moth: they name the parts of
-those designs and also light the board. All other looks suit every style.
+those designs and also light the board. All other looks suit every style. `contour-tide`,
+`fracture`, `whirl` and `interference` were tuned on strata, shards, vortex and moire:
+
+![Four looks on the abstract styles](images/projection/abstract-looks.webp)
 
 ## Layer settings
 
@@ -54,8 +57,9 @@ those designs and also light the board. All other looks suit every style.
 | `blend`, `opacity` | `normal`, `add`, `screen`, `multiply`, `lighten`, `difference`; 0–1 | Overlays only |
 
 Coordinates: `path` follows the real centre line of each part from root to tip, and continues
-across modules. In the mandala it runs from the rosette outward; inside eyes and the rosette
-it runs from their own centre. `local_u`, `local_v` span one face; `world_x`, `world_y`,
+across modules. In the mandala it runs from the rosette outward, in strata, vortex and moire
+from the board to the front, and in shards from one shard to the next. Inside eyes, the rosette,
+hubs and moire discs it runs from their own centre. `local_u`, `local_v` span one face; `world_x`, `world_y`,
 `world_z` and `radial` span the artwork; `angle` turns around the centre; `outline` runs along
 each contour and window; `edge` counts 100 mm inward from the contour; `module` and `part`
 light whole parts one after another.

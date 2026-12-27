@@ -78,6 +78,45 @@ PRESETS = {
         'color_by': 'level',
         'layers': [{'effect': 'solid', 'edge_only': True, 'edge_style': 'glow', 'edge_width': 0.1,
                     'color': [0.6, 0.0, 0.1, 1.0], 'brightness': 0.6}]},
+    # Height bands that rise like a tide over stacked contours, with foam on every shore.
+    'contour-tide': {
+        'effect': 'pulse', 'coordinate': 'world_z', 'wave': 'sine', 'repeats': 2, 'speed': 0.125,
+        'width': 0.45, 'softness': 0.3, 'color': [0.02, 0.16, 0.42, 1.0],
+        'palette': [[0.05, 0.75, 0.70, 1.0], [1.0, 0.62, 0.25, 1.0]], 'color_by': 'height',
+        'background': [0.01, 0.03, 0.14, 1.0],
+        'layers': [{'effect': 'solid', 'edge_only': True, 'edge_style': 'glow', 'edge_width': 0.14,
+                    'color': [0.45, 0.95, 1.0, 1.0], 'brightness': 0.55},
+                   {'effect': 'noise', 'repeats': 4, 'speed': 0.125, 'width': 0.25, 'softness': 0.3,
+                    'warp': 0.7, 'warp_scale': 3, 'blend': 'screen', 'opacity': 0.4,
+                    'color': [0.85, 1.0, 0.9, 1.0]}]},
+    # Shards light up one by one while cracks glow between them.
+    'fracture': {
+        'effect': 'pulse', 'coordinate': 'part', 'wave': 'comet', 'repeats': 1, 'speed': 0.25,
+        'width': 1.0, 'scatter': 1, 'color': [0.45, 0.10, 1.0, 1.0],
+        'palette': [[0.05, 0.75, 1.0, 1.0], [1.0, 0.15, 0.45, 1.0]], 'color_by': 'part',
+        'background': [0.06, 0.03, 0.26, 1.0],
+        'layers': [{'effect': 'solid', 'edge_only': True, 'edge_width': 0.05,
+                    'color': [0.35, 0.85, 1.0, 1.0], 'brightness': 0.8},
+                   {'effect': 'triangles', 'repeats': 7, 'speed': 0.125, 'width': 0.35,
+                    'softness': 0.2, 'opacity': 0.5, 'color': [0.10, 0.12, 0.55, 1.0]}]},
+    # Two spirals of light that turn against each other.
+    'whirl': {
+        'effect': 'pulse', 'coordinate': 'angle', 'wave': 'comet', 'repeats': 3, 'twist': 5,
+        'speed': 0.25, 'width': 0.6, 'color': [1.0, 0.30, 0.05, 1.0],
+        'palette': [[1.0, 0.80, 0.25, 1.0], [0.85, 0.05, 0.40, 1.0]], 'color_by': 'radial',
+        'background': [0.10, 0.01, 0.06, 1.0],
+        'layers': [{'effect': 'pulse', 'coordinate': 'angle', 'wave': 'comet', 'repeats': 3,
+                    'twist': -5, 'speed': -0.25, 'width': 0.45, 'blend': 'screen',
+                    'color': [0.10, 0.55, 1.0, 1.0]},
+                   {'effect': 'pulse', 'coordinate': 'path', 'wave': 'sine', 'repeats': 2,
+                    'speed': 0.25, 'width': 0.12, 'edge_only': True, 'edge_width': 0.08,
+                    'color': [1.0, 0.95, 0.8, 1.0]}]},
+    # Rings from two shifted centres: the light draws its own interference pattern.
+    'interference': {
+        'effect': 'rings', 'wave': 'sine', 'repeats': 9, 'speed': 0.25, 'width': 0.4,
+        'center': [-0.28, 0.0], 'color': [0.0, 0.85, 1.0, 1.0],
+        'layers': [{'effect': 'rings', 'wave': 'sine', 'repeats': 9, 'speed': 0.25, 'width': 0.4,
+                    'center': [0.28, 0.0], 'blend': 'difference', 'color': [1.0, 0.1, 0.75, 1.0]}]},
     # A bloom that opens from the rosette through every ring of the mandala.
     'lotus-bloom': {
         'effect': 'pulse', 'coordinate': 'path', 'wave': 'sine', 'repeats': 2, 'speed': 0.125,

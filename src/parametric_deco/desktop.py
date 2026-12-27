@@ -66,6 +66,10 @@ _STYLE_ESTIMATE_S = {
     'rib-study': 5.0,
     'mandala': 10.0,
     'moth': 10.0,
+    'strata': 10.0,
+    'shards': 10.0,
+    'vortex': 10.0,
+    'moire': 10.0,
 }
 
 

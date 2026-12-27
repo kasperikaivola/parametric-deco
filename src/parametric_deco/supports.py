@@ -17,7 +17,7 @@ from .geometry.creature_hollow import hollow_plate
 from .geometry.symmetry import (kind as symmetry_kind, matrices as symmetry_matrices, canonical_id,
                                 mapped_id, orbit_count, self_mapped)
 
-from .config import FIGURE_LIMITS, PLATE_STYLES, mounting_settings
+from .config import ABSTRACT_STYLES, FIGURE_LIMITS, PLATE_STYLES, mounting_settings
 from .hardware import (FRONT_HARDWARE_MM, HEAD_MM, NUT_MM, SHAFT_MM, TUBE_OD_MM, WASHER_MM,
                        bolt_segments, select_bolt)
 from .model import Connection, Inventory, Issue, PartDefinition, PartInstance, digest
@@ -175,6 +175,10 @@ def _hint(c):
             "layered-creature": "adjust limb_reach, limb_width or cavity_count",
             "mandala": "adjust rotation_deg, twist, petal_width or tiers",
             "moth": "adjust wing_lift, tail, eye_size or the envelope size",
+            "strata": "change seed, or adjust layers, peaks or slope",
+            "shards": "change seed, or lower shards or irregularity",
+            "vortex": "adjust rotation_deg, sweep_deg or blade_width",
+            "moire": "adjust step or the envelope size",
             }.get(c.style, "move or rotate the module placement")
 
 
@@ -183,7 +187,7 @@ def _plan(a, c):
     # Keep useful spread/intermediate supports from the original planar layout;
     # then ADD true root/distal supports rather than exchanging one cantilever
     # for another. The final path audit is independent of that initial layout.
-    if symmetry_kind(c) != 'none':
+    if symmetry_kind(c) != 'none' or c.style in ABSTRACT_STYLES:
         return _orbit_plan(a, c)
     try:
         spread = _select_stations(a, c)
@@ -324,7 +328,11 @@ def _orbit_plan(a, c):
     for target in canonical:
         path, pkind = paths[target.instance_id]
         requirements = ('root', 'distal', 'bend') if c.style == 'layered-creature' and target.module_id != 'head' and path.length > 350 else ('root', 'distal')
+        if c.style in ABSTRACT_STYLES and c.mounting.bolt_edge_offset_mm is None:
+            # Large abstract plates are drawn with further bores against overhang.
+            requirements += tuple(preferred.get(target.module_id, ()))
         for requirement in requirements:
+            label = 'spread' if isinstance(requirement, tuple) else requirement
             # An intermediate bend support prefers the middle of the limb, but may
             # move outward when channels/cavities leave no mirrored bore there.
             windows = ((.38, .62), (.30, .70), (.24, .76)) if requirement == 'bend' else (None,)
@@ -332,6 +340,8 @@ def _orbit_plan(a, c):
             def meets(point):
                 f = path_fraction(path, pkind, point)
                 close = pkind not in ('laminar-medial', 'creature-limb') or path.distance(point) <= 60
+                if isinstance(requirement, tuple):
+                    return math.dist(requirement, point.coords[0]) < 1e-6
                 if requirement == 'bend':
                     return window[0] <= f <= window[1] and close
                 return end_covered(path, pkind, point, int(requirement == 'distal'))
@@ -343,7 +353,7 @@ def _orbit_plan(a, c):
                 if candidates:
                     break
             if not candidates:
-                raise ValueError(f'{target.instance_id}: no {orbit_name}board bore for its {requirement} clamp; {_hint(c)}')
+                raise ValueError(f'{target.instance_id}: no {orbit_name}board bore for its {label} clamp; {_hint(c)}')
             # Simulate ALL accepted cuts plus the complete candidate orbit. A
             # pair of individually safe pads/bores can otherwise sever a neck.
             def material_ok(members):
@@ -372,7 +382,7 @@ def _orbit_plan(a, c):
                 return True
             members = next((members for _, members in sorted(candidates, key=lambda item: item[0]) if material_ok(members)), None)
             if members is None:
-                raise ValueError(f'{target.instance_id}: every {orbit_name}{requirement} clamp would sever material; {_hint(c)}')
+                raise ValueError(f'{target.instance_id}: every {orbit_name}{label} clamp would sever material; {_hint(c)}')
             orbit_id = f'orbit-{len(selected)}'
             for member in members.values():
                 point = Point(member['xy'])
@@ -385,7 +395,8 @@ def _orbit_plan(a, c):
                 selected.append({'id': f'end-clamp-{len(selected)}', 'module_id': ref.module_id,
                     'reference_id': ref.instance_id, 'reference_xy': local[:2].tolist(),
                     'xy': list(member['xy']), 'plate_ids': sorted(member['plate_ids']),
-                    'board_top_mm': float(base), 'orbit_id': orbit_id, 'purpose': requirement})
+                    'board_top_mm': float(base), 'orbit_id': orbit_id,
+                    'purpose': label})
     # No saved claims are used by the validator; these rows are inspection data.
     spans = []
     for target in targets:
