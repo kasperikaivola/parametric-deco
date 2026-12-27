@@ -519,7 +519,8 @@ def _moth_body(p, place, height):
 
 @lru_cache(maxsize=16)
 def _figure(c):
-    lobes, preferred = {"mandala": mandala, "moth": moth}[c.style](c)
+    from .abstracts import GENERATORS
+    lobes, preferred = {"mandala": mandala, "moth": moth, **GENERATORS}[c.style](c)
     return tuple(lobes), preferred
 
 

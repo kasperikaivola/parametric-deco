@@ -7,7 +7,7 @@ import numpy as np
 from shapely import affinity, bounds as geometry_bounds, distance as geometry_distance
 from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
-from .config import mounting_settings, validate_config
+from .config import ABSTRACT_STYLES, mounting_settings, validate_config
 from .cad import overlap_volume
 from .geometry.backplate import envelope_stretch, outline_revision
 from .geometry.organism import anatomy, anatomy_adjustments
@@ -25,7 +25,9 @@ from .model import (
 from .validation import validate_assembly, instance_bounds, xy_footprint
 
 FAMILY = "laminar-organism-v2"
-FAMILIES = {"laminar": FAMILY, "mandala": "lotus-mandala-v1", "moth": "layered-moth-v1"}
+FAMILIES = {"laminar": FAMILY, "mandala": "lotus-mandala-v1", "moth": "layered-moth-v1",
+            "strata": "contour-strata-v1", "shards": "fractured-shards-v1",
+            "vortex": "blade-vortex-v1", "moire": "moire-discs-v1"}
 
 
 def plates(c):
@@ -41,7 +43,18 @@ def _content_intervals(c, modules):
     names = [m["module_id"] for m in modules]
     if c.style == "laminar":
         return {name: (n / len(names), (n + 1) / len(names)) for n, name in enumerate(names)}
-    if c.style == "mandala":
+    if c.style == "shards":
+        # One shard after another, outward from the impact as they are numbered; a core
+        # lights up together with the shard below it.
+        order = sorted({name.rsplit("-", 1)[1] for name in names}, key=int)
+        stem = {name: name.rsplit("-", 1)[1] for name in names}
+    elif c.style in ABSTRACT_STYLES:
+        # Layer by layer from the board to the front.
+        height = {m["module_id"].rsplit("-", 1)[0] if c.style != "moire" else m["module_id"]:
+                  m["z_mm"] for m in modules}
+        order = sorted(height, key=lambda key: (height[key], key))
+        stem = {name: name if name in height else name.rsplit("-", 1)[0] for name in names}
+    elif c.style == "mandala":
         # From the rosette outward through the rings.
         order = ["rosette", *(f"tier{n}" for n in range(c.parameters.tiers, 0, -1))]
         stem = {name: name.rsplit("-", 1)[0] for name in names}
@@ -206,7 +219,11 @@ def manufacture(c):
             cut_ligaments(lobe.shape, 7)
         except ValueError as error:
             hint = {"mandala": "raise petal_width or the envelope size, or lower openwork",
-                    "moth": "raise the envelope size, or lower veins or cross_veins"}.get(
+                    "moth": "raise the envelope size, or lower veins or cross_veins",
+                    "strata": "change seed, or lower ruggedness or peaks",
+                    "shards": "lower shards, facet_ribs or irregularity",
+                    "vortex": "raise blade_width or the envelope size, or lower slits or arms",
+                    "moire": "raise bar_mm or pitch_mm"}.get(
                         c.style, "raise swelling or the envelope size, or lower focal_count, "
                                  "channels or curvature")
             raise ValueError(f"{lobe.name}: {error}; {hint}") from None
@@ -379,7 +396,8 @@ def assemble_organism(c, inventory=None):
         # Round plates send path content outward in rings instead of across.
         "radial_modules": [m["module_id"] for m in layout["modules"]
                            if c.style != "laminar" and ("rosette" in m["module_id"]
-                                                        or "eye" in m["module_id"])],
+                                                        or "eye" in m["module_id"]
+                                                        or m["module_id"].startswith(("disc-", "hub-")))],
         **layout,
         "washer_radius_mm": c.mounting.washer_radius_mm,
         "hole_radius_mm": c.grid.hole_diameter_mm / 2,
@@ -438,8 +456,8 @@ def assemble_organism(c, inventory=None):
                f"{c.envelope.width_mm:g} x {c.envelope.height_mm:g} mm.",)
               if c.style == "laminar" and c.parameters.symmetry == "rotational"
               and envelope_stretch(c) != (1, 1) else ()),
-            *(("A mandala stays round and fills only the shorter side of the board.",)
-              if c.style == "mandala" and envelope_stretch(c) != (1, 1) else ()),
+            *((f"A {c.style} stays round and fills only the shorter side of the board.",)
+              if c.style in ("mandala", "vortex", "moire") and envelope_stretch(c) != (1, 1) else ()),
         ),
         {
             "generator": FAMILIES[c.style],

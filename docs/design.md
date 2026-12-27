@@ -1,8 +1,8 @@
 # Unified design workflow
 
 Choose a style, vary its parameters, then generate or place saved inventory.
-Laminar is the default artwork; layered creature, radial weave, rib study, mandala and
-moth have different geometry and joinery behind the same public workflow.
+Laminar is the default artwork; layered creature, radial weave, rib study, mandala,
+moth and the abstract strata, shards, vortex and moire have different geometry and joinery behind the same public workflow.
 
 ## Generate and explore
 
@@ -44,6 +44,10 @@ anatomy; changing only a complexity number is not the full design space.
 | `radial-weave` | Two annular strands, six alternating crossings and a central aperture. Radius/amplitude/opening vary the braid; topology is deliberately bounded | `radial-weave`; `radial-weave-reconfigured` reuses cuts |
 | `mandala` | Rings of pierced petals turned against each other around a rosette, as a dome or a bowl. Petal count, rings, twist, points and openwork change the flower | `mandala-lotus`, `mandala-sunflower` |
 | `moth` | Solid wings behind a stained-glass lattice, floating eye spots and a segmented body with antennae | `moth-emperor`, `moth-luna` |
+| `strata` | Contour plates of a seeded landscape: summits, valleys and open basins stacked like a relief map | `strata-basin`, `strata-summits` |
+| `shards` | A cracked field of sharp cells at different heights, some opened into facet frames, some carrying a smaller shard | `shards-burst`, `shards-lattice` |
+| `vortex` | Layers of spiral blades that turn against each other around a hub | `vortex-scythe`, `vortex-turbine` |
+| `moire` | Two or three pierced discs whose patterns interfere and move as you walk past | `moire-swirl`, `moire-rings` |
 | `rib-study` | Straight paired-spine modules with selectable rib profiles, station spacing and explicit placements. Useful mechanical study, with fewer integrated composition controls | `single-module`, `intertwined`; `reconfigured` reuses cuts |
 
 Examples are `.json` files under `examples/`. They are current supported requests,
@@ -160,6 +164,79 @@ fits the board and follow its proportions. With all layers it needs `envelope.de
 | `abdomen` | 1.0 | 0.6–1.2 | Body length |
 | `segments` | 7 | 3–10 | Waves along the abdomen |
 | `antennae` | 1.0 | 0–1.1 | Antenna length; 0 removes them |
+
+## Abstract styles
+
+Strata, shards, vortex and moire share the laminar envelope limits and its plate pipeline.
+Every generator picks its board bores before it cuts openings. A bore counts only where each
+layer either surrounds the bolt with wood or stays clear of it, so one bolt often holds a whole
+stack. Plates that would overhang more than about 230 mm get further clamps besides the two at
+their ends. Openings keep 11 mm of wood between them. Where depth allows, the lowest layer sits
+38 mm above the board, which leaves room for hidden LED rails; moire discs are too open to hide
+rails and take clamps instead. `seed` picks another composition of the same character and always
+gives the same cuts again.
+
+### Strata parameters
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `seed` | 7 | 0–999 | Another landscape |
+| `peaks` | 3 | 1–5 | Summits; close ones can merge into a ridge |
+| `basins` | 1 | 0–3 | Hollows between them; deep ones open down to the board |
+| `layers` | 7 | 4–8 | Contour plates, 15 mm apart or more |
+| `ruggedness` | 0.5 | 0–1 | Bends in the coast and the contours |
+| `slope` | 0.9 | 0.6–1.5 | Below 1 wide plains with steep summits, above 1 broad high plateaus |
+| `hollow` | true | true or false | Cuts away wood hidden under the next plate; looks the same |
+
+Islands too small for two clamps are left out. Eight layers need `envelope.depth_mm` of about 145.
+
+### Shards parameters
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `seed` | 4 | 0–999 | Another fracture |
+| `shards` | 15 | 6–22 | Number of cells |
+| `irregularity` | 0.5 | 0–1 | From even cells to a wild mix of sizes |
+| `focus` | 0.6 | 0–1 | Pulls small cells toward an impact point |
+| `gap_mm` | 10 | 6–30 | Width of the cracks |
+| `relief` | `burst` | `burst`, `crater`, `wave`, `scatter` | Highest at the impact, highest at the rim, a tilted wave, or random heights |
+| `facets` | 0.5 | 0–1 | Share of cells opened into frames |
+| `facet_ribs` | 1 | 1 or 2 | Ribs to the corners, or also a ring between them |
+| `cores` | 0.35 | 0–1 | Share of cells that carry a smaller floating shard, largest first |
+
+Cells that find no pair of bores are evened out step by step until all of them do. A floating
+shard is skipped where its cell has no room for two more clamps.
+
+### Vortex parameters
+
+The figure repeats exactly at 120°, like a mandala, and stays round on a rectangle.
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `arms` | 9 | 3, 6 or 9 | Blades in every layer |
+| `layers` | 2 | 1–3 | Layers of blades below the hub |
+| `sweep_deg` | 120 | 30–150 | How far a blade turns from hub to tip |
+| `blade_width` | 0.8 | 0.5–1 | Width relative to the room between neighbours |
+| `taper` | 0.6 | 0–1 | From blunt to drawn-out tips |
+| `counter` | true | true or false | Alternate layers turn the other way |
+| `stepped` | true | true or false | Upper layers are shorter |
+| `slits` | 0 | 0–5 | Slim openings along every blade |
+| `hub` | 1.0 | 0.8–1.3 | Size of the centre wheel |
+| `rotation_deg` | 0 | −30–30 | Turns the figure; it may slip by part of a blade to meet the bores |
+
+### Moire parameters
+
+| Parameter | Default | Range | Effect |
+| --- | --- | --- | --- |
+| `pattern` | `swirl` | `rings`, `waves`, `rays`, `swirl` | Pattern of every disc; alternate swirls are mirrored |
+| `layers` | 2 | 2–3 | Discs |
+| `pitch_mm` | 30 | 26–48 | Distance between bars |
+| `bar_mm` | 12 | 11–18 | Width of the bars |
+| `turn_deg` | 6 | 0–30 | Turn from disc to disc; small angles give the largest fringes |
+| `shift_mm` | 0 | 0–80 | Sideways shift from disc to disc, best with `rings` |
+| `spokes` | 5 | 3–9 | Cross ties of `rings` and `waves`; no effect on the other patterns |
+| `step` | 0.08 | 0–0.2 | Each disc in front is smaller by this share |
+| `separation` | 0.6 | 0.2–1 | Distance between discs; more makes the fringes move faster as you walk |
 
 ## Layered-creature parameters
 
@@ -285,11 +362,10 @@ not a current universal-support inventory.
 
 ## Actual CAD gallery
 
-There are **four generators**: laminar, layered-creature, radial-weave and
-rib-study. The [complete matched gallery](implementation/gallery.md) covers all
-15 current example configurations (six laminar, four creature, two radial, three
-rib-study); `examples/inventory.json` is a historical inventory fixture, not a
-sixteenth design. Geometry presets and saved-inventory pose/permutation examples
+There are **ten generators**. The [complete matched gallery](implementation/gallery.md)
+covers all 27 current example configurations (six laminar, four creature, two radial,
+three rib-study and two of every other style); `examples/inventory.json` is a historical
+inventory fixture, not another design. Geometry presets and saved-inventory pose/permutation examples
 are labeled separately.
 
 Every example has actual CAD front and three-quarter views plus mounting

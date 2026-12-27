@@ -6447,6 +6447,272 @@
       ],
       "structural_panels": 37
     },
+    "moire-rings": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 8,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 138.99999999999983,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "disc-0-plate",
+          "path_length_mm": 977.9999999999997,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -488.99999999999983,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 138.99999999999983,
+          "station_fractions": [
+            [
+              "end-clamp-3",
+              0.11656441717791398
+            ],
+            [
+              "end-clamp-0",
+              0.14212678936605305
+            ],
+            [
+              "end-clamp-6",
+              0.21881390593047026
+            ],
+            [
+              "end-clamp-4",
+              0.5
+            ],
+            [
+              "end-clamp-5",
+              0.5
+            ],
+            [
+              "end-clamp-7",
+              0.7811860940695297
+            ],
+            [
+              "end-clamp-1",
+              0.857873210633947
+            ],
+            [
+              "end-clamp-2",
+              0.883435582822086
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 0.0,
+            "end-clamp-1": 0.0,
+            "end-clamp-2": 303.10889132455344,
+            "end-clamp-3": 303.10889132455344,
+            "end-clamp-4": 433.0127018922193,
+            "end-clamp-5": 433.0127018922193,
+            "end-clamp-6": 303.10889132455344,
+            "end-clamp-7": 303.10889132455344
+          },
+          "tip_mm": [
+            488.99999999999983,
+            0.0
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 99.2399999999999,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "disc-1-plate",
+          "path_length_mm": 898.4799999999997,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -449.23999999999984,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 99.23999999999984,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.11045320986555057
+            ],
+            [
+              "end-clamp-6",
+              0.1939275220372183
+            ],
+            [
+              "end-clamp-4",
+              0.5
+            ],
+            [
+              "end-clamp-5",
+              0.5
+            ],
+            [
+              "end-clamp-7",
+              0.8060724779627816
+            ],
+            [
+              "end-clamp-1",
+              0.8895467901344494
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 0.0,
+            "end-clamp-1": 0.0,
+            "end-clamp-4": 433.0127018922193,
+            "end-clamp-5": 433.0127018922193,
+            "end-clamp-6": 303.1088913245535,
+            "end-clamp-7": 303.1088913245535
+          },
+          "tip_mm": [
+            449.23999999999984,
+            0.0
+          ]
+        }
+      ],
+      "structural_panels": 2
+    },
+    "moire-swirl": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 8,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 138.99999999999983,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "disc-0-plate",
+          "path_length_mm": 977.9999999999997,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -488.99999999999983,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 138.99999999999983,
+          "station_fractions": [
+            [
+              "end-clamp-3",
+              0.11656441717791398
+            ],
+            [
+              "end-clamp-0",
+              0.14212678936605305
+            ],
+            [
+              "end-clamp-6",
+              0.21881390593047026
+            ],
+            [
+              "end-clamp-4",
+              0.5
+            ],
+            [
+              "end-clamp-5",
+              0.5
+            ],
+            [
+              "end-clamp-7",
+              0.7811860940695297
+            ],
+            [
+              "end-clamp-1",
+              0.857873210633947
+            ],
+            [
+              "end-clamp-2",
+              0.883435582822086
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 0.0,
+            "end-clamp-1": 0.0,
+            "end-clamp-2": 303.10889132455344,
+            "end-clamp-3": 303.10889132455344,
+            "end-clamp-4": 433.0127018922193,
+            "end-clamp-5": 433.0127018922193,
+            "end-clamp-6": 303.10889132455344,
+            "end-clamp-7": 303.10889132455344
+          },
+          "tip_mm": [
+            488.99999999999983,
+            0.0
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 99.2399999999999,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "disc-1-plate",
+          "path_length_mm": 898.4799999999997,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -449.23999999999984,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 99.23999999999984,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.11045320986555057
+            ],
+            [
+              "end-clamp-6",
+              0.1939275220372183
+            ],
+            [
+              "end-clamp-4",
+              0.5
+            ],
+            [
+              "end-clamp-5",
+              0.5
+            ],
+            [
+              "end-clamp-7",
+              0.8060724779627816
+            ],
+            [
+              "end-clamp-1",
+              0.8895467901344494
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 0.0,
+            "end-clamp-1": 0.0,
+            "end-clamp-4": 433.0127018922193,
+            "end-clamp-5": 433.0127018922193,
+            "end-clamp-6": 303.1088913245535,
+            "end-clamp-7": 303.1088913245535
+          },
+          "tip_mm": [
+            449.23999999999984,
+            0.0
+          ]
+        }
+      ],
+      "structural_panels": 2
+    },
     "moth-emperor": {
       "all_parts_reach_backplate": true,
       "end_axes": 18,
@@ -12386,6 +12652,1228 @@
       ],
       "structural_panels": 4
     },
+    "shards-burst": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 41,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-15"
+          ],
+          "distal_unbraced_path_mm": 50.31204273485833,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-0-plate",
+          "path_length_mm": 198.42288903858602,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            75.42679701666223,
+            -12.13038110684981
+          ],
+          "root_support_ids": [
+            "end-clamp-14"
+          ],
+          "root_unbraced_path_mm": 18.044186047029466,
+          "station_fractions": [
+            [
+              "end-clamp-14",
+              0.09093802703134984
+            ],
+            [
+              "end-clamp-15",
+              0.7464403276323909
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-14": 25.420736255646972,
+            "end-clamp-15": 3.7528429354873736
+          },
+          "tip_mm": [
+            248.88845009428078,
+            -98.8771007937856
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-7"
+          ],
+          "distal_unbraced_path_mm": 46.50934911894001,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-1-plate",
+          "path_length_mm": 298.7364998416457,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -69.82540702844229,
+            208.9597984127529
+          ],
+          "root_support_ids": [
+            "end-clamp-6"
+          ],
+          "root_unbraced_path_mm": 41.556402758956146,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.13910721582727378
+            ],
+            [
+              "end-clamp-7",
+              0.8443131350082976
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-6": 1.4595096564262051,
+            "end-clamp-7": 21.050385030229794
+          },
+          "tip_mm": [
+            5.633141004540367,
+            -52.12316616177209
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-9"
+          ],
+          "distal_unbraced_path_mm": 19.612149679922528,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-2-plate",
+          "path_length_mm": 286.36661238917026,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -56.90876888955856,
+            -311.6151582276933
+          ],
+          "root_support_ids": [
+            "end-clamp-8"
+          ],
+          "root_unbraced_path_mm": 28.004997143758562,
+          "station_fractions": [
+            [
+              "end-clamp-8",
+              0.0977942117976378
+            ],
+            [
+              "end-clamp-9",
+              0.9315138398422308
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-8": 45.277015829067665,
+            "end-clamp-9": 8.242448473817303
+          },
+          "tip_mm": [
+            -10.521146302285896,
+            -69.06797563143718
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-40"
+          ],
+          "distal_unbraced_path_mm": 80.45199818373719,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-3-plate",
+          "path_length_mm": 300.1452580578758,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            135.17749579615526,
+            49.91598562752117
+          ],
+          "root_support_ids": [
+            "end-clamp-39"
+          ],
+          "root_unbraced_path_mm": 32.771224294492406,
+          "station_fractions": [
+            [
+              "end-clamp-39",
+              0.10918454786373223
+            ],
+            [
+              "end-clamp-40",
+              0.7319564576688267
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-39": 17.270096974396292,
+            "end-clamp-40": 29.12542193564443
+          },
+          "tip_mm": [
+            397.4087846903378,
+            175.41670943145385
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-38"
+          ],
+          "distal_unbraced_path_mm": 21.933996016521636,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-4-plate",
+          "path_length_mm": 271.71424690822585,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -205.07504025503005,
+            133.52967517033397
+          ],
+          "root_support_ids": [
+            "end-clamp-37"
+          ],
+          "root_unbraced_path_mm": 46.534878835922065,
+          "station_fractions": [
+            [
+              "end-clamp-37",
+              0.1712640370000167
+            ],
+            [
+              "end-clamp-38",
+              0.9192755026057575
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-37": 7.862934207821904,
+            "end-clamp-38": 23.58409164943584
+          },
+          "tip_mm": [
+            -64.74438248970665,
+            -74.24645596503908
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-11"
+          ],
+          "distal_unbraced_path_mm": 49.35853234871122,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-5-plate",
+          "path_length_mm": 279.1291480554629,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            210.25929699962478,
+            -350.12484265452736
+          ],
+          "root_support_ids": [
+            "end-clamp-10"
+          ],
+          "root_unbraced_path_mm": 27.7769878874872,
+          "station_fractions": [
+            [
+              "end-clamp-10",
+              0.09951303216089749
+            ],
+            [
+              "end-clamp-11",
+              0.8231695518273008
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 42.60412848557962,
+            "end-clamp-11": 25.32659578193892
+          },
+          "tip_mm": [
+            262.8278988417669,
+            -114.25100950104911
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-33"
+          ],
+          "distal_unbraced_path_mm": 38.37567090990819,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-6-plate",
+          "path_length_mm": 358.9355194592005,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -60.85031243604523,
+            223.67594980826357
+          ],
+          "root_support_ids": [
+            "end-clamp-32"
+          ],
+          "root_unbraced_path_mm": 14.135778967303128,
+          "station_fractions": [
+            [
+              "end-clamp-32",
+              0.03938250242996615
+            ],
+            [
+              "end-clamp-34",
+              0.4680428259461619
+            ],
+            [
+              "end-clamp-33",
+              0.893084777545204
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-32": 34.977231248837015,
+            "end-clamp-33": 10.59944335672717,
+            "end-clamp-34": 109.58749690254331
+          },
+          "tip_mm": [
+            112.45664262106976,
+            470.8263551390161
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-17",
+            "end-clamp-19"
+          ],
+          "distal_unbraced_path_mm": 65.33095869033326,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-7-plate",
+          "path_length_mm": 446.37492138244437,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -239.62293916345067,
+            -451.32449462165823
+          ],
+          "root_support_ids": [
+            "end-clamp-18"
+          ],
+          "root_unbraced_path_mm": 69.75245328200515,
+          "station_fractions": [
+            [
+              "end-clamp-18",
+              0.1562642745832998
+            ],
+            [
+              "end-clamp-16",
+              0.3883574254012087
+            ],
+            [
+              "end-clamp-17",
+              0.7185862363135963
+            ],
+            [
+              "end-clamp-19",
+              0.8536410636870007
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-16": 12.370176766344564,
+            "end-clamp-17": 22.955363575289766,
+            "end-clamp-18": 7.320215566706505,
+            "end-clamp-19": 11.193876478978037
+          },
+          "tip_mm": [
+            -72.62748801476243,
+            -90.7409765904484
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-25"
+          ],
+          "distal_unbraced_path_mm": 50.651809570170236,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-8-plate",
+          "path_length_mm": 373.61500167309714,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            322.15452633942647,
+            -130.03217171674183
+          ],
+          "root_support_ids": [
+            "end-clamp-24",
+            "end-clamp-35"
+          ],
+          "root_unbraced_path_mm": 54.63334965282381,
+          "station_fractions": [
+            [
+              "end-clamp-24",
+              0.14622900421066734
+            ],
+            [
+              "end-clamp-35",
+              0.29199433477418935
+            ],
+            [
+              "end-clamp-36",
+              0.6534935922777448
+            ],
+            [
+              "end-clamp-25",
+              0.8644277950742214
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-24": 18.004855457555312,
+            "end-clamp-25": 36.733914990911245,
+            "end-clamp-35": 5.924151310360922,
+            "end-clamp-36": 9.232256964834045
+          },
+          "tip_mm": [
+            480.63247202795776,
+            188.15889651856475
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-23",
+            "end-clamp-27"
+          ],
+          "distal_unbraced_path_mm": 37.0492065221227,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-9-plate",
+          "path_length_mm": 416.4527528340674,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -471.7713086608193,
+            219.35130111442425
+          ],
+          "root_support_ids": [
+            "end-clamp-22"
+          ],
+          "root_unbraced_path_mm": 37.76678197337245,
+          "station_fractions": [
+            [
+              "end-clamp-22",
+              0.09068683474021927
+            ],
+            [
+              "end-clamp-26",
+              0.47864344098730344
+            ],
+            [
+              "end-clamp-27",
+              0.7173560796975309
+            ],
+            [
+              "end-clamp-23",
+              0.9110362309529871
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-22": 28.273730476842605,
+            "end-clamp-23": 7.439921477418807,
+            "end-clamp-26": 61.17839887902316,
+            "end-clamp-27": 28.272265385180976
+          },
+          "tip_mm": [
+            -88.22578515142078,
+            211.58945880688586
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-13"
+          ],
+          "distal_unbraced_path_mm": 48.9669393913337,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-10-plate",
+          "path_length_mm": 487.0635825561978,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -222.59524934906668,
+            -466.67851517512514
+          ],
+          "root_support_ids": [
+            "end-clamp-12"
+          ],
+          "root_unbraced_path_mm": 41.471697060084814,
+          "station_fractions": [
+            [
+              "end-clamp-12",
+              0.08514637214803424
+            ],
+            [
+              "end-clamp-28",
+              0.365304673481317
+            ],
+            [
+              "end-clamp-29",
+              0.6911889981182372
+            ],
+            [
+              "end-clamp-13",
+              0.8994649956493435
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-12": 22.085521471710962,
+            "end-clamp-13": 9.583943240177367,
+            "end-clamp-28": 23.64693972325477,
+            "end-clamp-29": 32.09434078670267
+          },
+          "tip_mm": [
+            249.34099179850767,
+            -437.94668456012766
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-3"
+          ],
+          "distal_unbraced_path_mm": 59.21541599931308,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-11-plate",
+          "path_length_mm": 477.09173885311714,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            124.93539382409173,
+            487.74262269314454
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 44.06412327929454,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.09235985386211146
+            ],
+            [
+              "end-clamp-3",
+              0.8758825375143546
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 22.141749172779377,
+            "end-clamp-3": 1.5713306648442558
+          },
+          "tip_mm": [
+            482.9900798971844,
+            204.1385514170563
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 92.5986202413041,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-12-plate",
+          "path_length_mm": 526.1763237751596,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -396.288039955003,
+            -293.44377999982737
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 33.791763929205544,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.06422136915389812
+            ],
+            [
+              "end-clamp-20",
+              0.3236306653925519
+            ],
+            [
+              "end-clamp-21",
+              0.6572175758119658
+            ],
+            [
+              "end-clamp-1",
+              0.8240159884486319
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 2.7793735754166256,
+            "end-clamp-1": 1.4152263282428286,
+            "end-clamp-20": 18.543449989112883,
+            "end-clamp-21": 31.529060687108068
+          },
+          "tip_mm": [
+            -485.5006933467686,
+            200.10401381169797
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-31"
+          ],
+          "distal_unbraced_path_mm": 60.07057876090316,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-13-plate",
+          "path_length_mm": 390.08391742297255,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            259.8233390261023,
+            -423.90254880071075
+          ],
+          "root_support_ids": [
+            "end-clamp-30"
+          ],
+          "root_unbraced_path_mm": 36.88464593489983,
+          "station_fractions": [
+            [
+              "end-clamp-30",
+              0.09455566940204145
+            ],
+            [
+              "end-clamp-31",
+              0.8460060103022193
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-30": 10.31274326531439,
+            "end-clamp-31": 8.600296838781873
+          },
+          "tip_mm": [
+            487.5432740807181,
+            -123.90237829441321
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5"
+          ],
+          "distal_unbraced_path_mm": 29.276914090535175,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-14-plate",
+          "path_length_mm": 374.79868512163256,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -252.92111613267826,
+            425.1279568812406
+          ],
+          "root_support_ids": [
+            "end-clamp-4"
+          ],
+          "root_unbraced_path_mm": 47.57871330412618,
+          "station_fractions": [
+            [
+              "end-clamp-4",
+              0.12694471777211697
+            ],
+            [
+              "end-clamp-5",
+              0.9218862945556119
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-4": 25.60363555187541,
+            "end-clamp-5": 2.5814679189677596
+          },
+          "tip_mm": [
+            101.92552270587396,
+            488.0960730102528
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-17"
+          ],
+          "distal_unbraced_path_mm": 24.727332939323855,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "core-7-plate",
+          "path_length_mm": 244.5530991019987,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -223.31512040557084,
+            -356.1277090213864
+          ],
+          "root_support_ids": [
+            "end-clamp-16"
+          ],
+          "root_unbraced_path_mm": 60.90712257868113,
+          "station_fractions": [
+            [
+              "end-clamp-16",
+              0.24905479751568335
+            ],
+            [
+              "end-clamp-17",
+              0.8988876729425108
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-16": 13.076367148114302,
+            "end-clamp-17": 4.729828935215705
+          },
+          "tip_mm": [
+            -129.98075431492717,
+            -158.1660843644906
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-21"
+          ],
+          "distal_unbraced_path_mm": 47.734114631800296,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "core-12-plate",
+          "path_length_mm": 290.5539042953981,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -390.59000928318267,
+            -180.97510361960985
+          ],
+          "root_support_ids": [
+            "end-clamp-20"
+          ],
+          "root_unbraced_path_mm": 52.98464024399749,
+          "station_fractions": [
+            [
+              "end-clamp-20",
+              0.18235735077278284
+            ],
+            [
+              "end-clamp-21",
+              0.8357133945676726
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-20": 21.471090475254172,
+            "end-clamp-21": 20.91713522443273
+          },
+          "tip_mm": [
+            -438.59163223279074,
+            91.89166091484435
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-27"
+          ],
+          "distal_unbraced_path_mm": 40.84348917657657,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "core-9-plate",
+          "path_length_mm": 226.52786441295262,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -370.39381053863445,
+            233.0585878738156
+          ],
+          "root_support_ids": [
+            "end-clamp-26"
+          ],
+          "root_unbraced_path_mm": 29.30298247815542,
+          "station_fractions": [
+            [
+              "end-clamp-26",
+              0.12935707734716942
+            ],
+            [
+              "end-clamp-27",
+              0.8196977255649209
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-26": 38.751756989021,
+            "end-clamp-27": 23.68588922399969
+          },
+          "tip_mm": [
+            -163.19116863717517,
+            223.42877805101463
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-29"
+          ],
+          "distal_unbraced_path_mm": 46.45388574167124,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "core-10-plate",
+          "path_length_mm": 269.1518398822338,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -109.28312365973417,
+            -436.25004862892416
+          ],
+          "root_support_ids": [
+            "end-clamp-28"
+          ],
+          "root_unbraced_path_mm": 55.908189246599534,
+          "station_fractions": [
+            [
+              "end-clamp-28",
+              0.2077198850695649
+            ],
+            [
+              "end-clamp-29",
+              0.8274063972143124
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-28": 17.34174189530881,
+            "end-clamp-29": 26.995027056609366
+          },
+          "tip_mm": [
+            151.48117138290746,
+            -419.14777989176207
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-36"
+          ],
+          "distal_unbraced_path_mm": 31.874276569968032,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "core-8-plate",
+          "path_length_mm": 200.25983335327834,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            349.4327790026027,
+            -68.56255689585839
+          ],
+          "root_support_ids": [
+            "end-clamp-35"
+          ],
+          "root_unbraced_path_mm": 35.18265509719902,
+          "station_fractions": [
+            [
+              "end-clamp-35",
+              0.17568503133193616
+            ],
+            [
+              "end-clamp-36",
+              0.8408353985108006
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-35": 3.2476142588528365,
+            "end-clamp-36": 10.52772581392648
+          },
+          "tip_mm": [
+            429.0487827231048,
+            106.1044413159133
+          ]
+        }
+      ],
+      "structural_panels": 20
+    },
+    "shards-lattice": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 22,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-21"
+          ],
+          "distal_unbraced_path_mm": 28.304731239563967,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-0-plate",
+          "path_length_mm": 357.6192973685459,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -5.499416277905746,
+            -38.22728660913806
+          ],
+          "root_support_ids": [
+            "end-clamp-20"
+          ],
+          "root_unbraced_path_mm": 50.82932635660086,
+          "station_fractions": [
+            [
+              "end-clamp-20",
+              0.14213250439955566
+            ],
+            [
+              "end-clamp-21",
+              0.9208523380929458
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-20": 46.773147243154725,
+            "end-clamp-21": 5.8274669489467446
+          },
+          "tip_mm": [
+            212.32468420659,
+            199.25021438944617
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-17"
+          ],
+          "distal_unbraced_path_mm": 55.57791376846773,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-1-plate",
+          "path_length_mm": 312.75415457199057,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -285.0460440652568,
+            -31.16360249945146
+          ],
+          "root_support_ids": [
+            "end-clamp-16"
+          ],
+          "root_unbraced_path_mm": 43.26966593028071,
+          "station_fractions": [
+            [
+              "end-clamp-16",
+              0.13835041133025391
+            ],
+            [
+              "end-clamp-17",
+              0.8222952022986647
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-16": 18.045270638631415,
+            "end-clamp-17": 11.469461153437928
+          },
+          "tip_mm": [
+            -100.01781278131298,
+            180.85830291141593
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-12"
+          ],
+          "distal_unbraced_path_mm": 66.83365756174568,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-2-plate",
+          "path_length_mm": 496.07472949793515,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -12.788875062218764,
+            -87.30170382109381
+          ],
+          "root_support_ids": [
+            "end-clamp-11"
+          ],
+          "root_unbraced_path_mm": 55.66332249229245,
+          "station_fractions": [
+            [
+              "end-clamp-11",
+              0.11220753483780137
+            ],
+            [
+              "end-clamp-13",
+              0.4945117116146542
+            ],
+            [
+              "end-clamp-12",
+              0.8652750209038337
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 5.047359753581197,
+            "end-clamp-12": 16.984586857956295,
+            "end-clamp-13": 88.1924871278883
+          },
+          "tip_mm": [
+            442.4725966949493,
+            -230.74231487753542
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-10"
+          ],
+          "distal_unbraced_path_mm": 89.35094680364864,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-3-plate",
+          "path_length_mm": 472.746274065912,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -192.17378459023269,
+            483.07033229618753
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 61.43605380801709,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.12995565946956877
+            ],
+            [
+              "end-clamp-10",
+              0.8109959788044971
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 10.30787332612665,
+            "end-clamp-9": 24.35801165587974
+          },
+          "tip_mm": [
+            165.24514495566697,
+            228.62946375603696
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-4"
+          ],
+          "distal_unbraced_path_mm": 72.20073814325322,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-4-plate",
+          "path_length_mm": 429.7862435961326,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -181.3317649018949,
+            -483.72221145202457
+          ],
+          "root_support_ids": [
+            "end-clamp-3"
+          ],
+          "root_unbraced_path_mm": 54.90569395026951,
+          "station_fractions": [
+            [
+              "end-clamp-3",
+              0.1277511664655885
+            ],
+            [
+              "end-clamp-4",
+              0.832007796389361
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-3": 17.697471298025206,
+            "end-clamp-4": 8.216685594398845
+          },
+          "tip_mm": [
+            -59.49550747066037,
+            -94.66074064637168
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 68.13536584600534,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-5-plate",
+          "path_length_mm": 524.3988771957094,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            465.74408363458303,
+            -216.29230206616202
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 45.84835926425881,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.08743031546794841
+            ],
+            [
+              "end-clamp-2",
+              0.5483420378341359
+            ],
+            [
+              "end-clamp-1",
+              0.8700695809831478
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 0.53341288162047,
+            "end-clamp-1": 4.558657011162955,
+            "end-clamp-2": 87.74317352315559
+          },
+          "tip_mm": [
+            401.32793843281416,
+            278.44201682812684
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-6"
+          ],
+          "distal_unbraced_path_mm": 74.51021971146052,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-6-plate",
+          "path_length_mm": 527.5602345785165,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -481.6656938359655,
+            21.97154813106902
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 54.34670790188854,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.10301517123501117
+            ],
+            [
+              "end-clamp-6",
+              0.8587645261569251
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-5": 21.809397693430977,
+            "end-clamp-6": 6.675019290611287
+          },
+          "tip_mm": [
+            -216.9585128570426,
+            464.1475466818117
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-8"
+          ],
+          "distal_unbraced_path_mm": 108.55421942721927,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-7-plate",
+          "path_length_mm": 561.7173566327205,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -73.99167007110886,
+            -479.88026367932116
+          ],
+          "root_support_ids": [
+            "end-clamp-7"
+          ],
+          "root_unbraced_path_mm": 86.41010836728401,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.15383200705294098
+            ],
+            [
+              "end-clamp-8",
+              0.8067458337446433
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-7": 20.527969810194243,
+            "end-clamp-8": 4.7868328361530255
+          },
+          "tip_mm": [
+            424.26724302528714,
+            -258.91829212591085
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-19"
+          ],
+          "distal_unbraced_path_mm": 48.92513866793689,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-8-plate",
+          "path_length_mm": 409.2633233015597,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            40.86575686087498,
+            483.25770312346555
+          ],
+          "root_support_ids": [
+            "end-clamp-18"
+          ],
+          "root_unbraced_path_mm": 74.54024271392319,
+          "station_fractions": [
+            [
+              "end-clamp-18",
+              0.18213272108675935
+            ],
+            [
+              "end-clamp-19",
+              0.8804555994090701
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-18": 26.771960069033035,
+            "end-clamp-19": 14.95900965616441
+          },
+          "tip_mm": [
+            374.6164339338376,
+            294.352909626305
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-15"
+          ],
+          "distal_unbraced_path_mm": 52.7301971070292,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "shard-9-plate",
+          "path_length_mm": 416.6891812075809,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -287.693619692537,
+            -395.47939400055907
+          ],
+          "root_support_ids": [
+            "end-clamp-14"
+          ],
+          "root_unbraced_path_mm": 49.71694605548237,
+          "station_fractions": [
+            [
+              "end-clamp-14",
+              0.11931422340124309
+            ],
+            [
+              "end-clamp-15",
+              0.8734543648236436
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-14": 9.352103936023981,
+            "end-clamp-15": 18.26893591035337
+          },
+          "tip_mm": [
+            -417.95274711905705,
+            -6.813103574401375
+          ]
+        }
+      ],
+      "structural_panels": 10
+    },
     "single-module": {
       "all_parts_reach_backplate": true,
       "end_axes": 2,
@@ -12430,8 +13918,2828 @@
         }
       ],
       "structural_panels": 1
+    },
+    "strata-basin": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 13,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1",
+            "end-clamp-12"
+          ],
+          "distal_unbraced_path_mm": 144.8128134911199,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level1-0-plate",
+          "path_length_mm": 865.7433380362706,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -295.7198312668645,
+            299.5432084680696
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 97.69347534516154,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.11284346185874854
+            ],
+            [
+              "end-clamp-7",
+              0.15608451462879958
+            ],
+            [
+              "end-clamp-9",
+              0.3010272606210423
+            ],
+            [
+              "end-clamp-5",
+              0.3759770437363739
+            ],
+            [
+              "end-clamp-11",
+              0.3823880583437515
+            ],
+            [
+              "end-clamp-10",
+              0.4047445406160096
+            ],
+            [
+              "end-clamp-8",
+              0.5025199301361652
+            ],
+            [
+              "end-clamp-4",
+              0.5443840114045204
+            ],
+            [
+              "end-clamp-6",
+              0.6726636972020856
+            ],
+            [
+              "end-clamp-3",
+              0.7658570839880102
+            ],
+            [
+              "end-clamp-1",
+              0.7985567678249218
+            ],
+            [
+              "end-clamp-12",
+              0.8327300862405794
+            ],
+            [
+              "end-clamp-2",
+              0.8722813132470538
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 30.48329827889629,
+            "end-clamp-1": 1.7571326444141826,
+            "end-clamp-10": 74.60945005221868,
+            "end-clamp-11": 153.63400075908282,
+            "end-clamp-12": 43.46113728656994,
+            "end-clamp-2": 229.4355436031651,
+            "end-clamp-3": 275.6471396975728,
+            "end-clamp-4": 357.64211109614786,
+            "end-clamp-5": 290.74105957345324,
+            "end-clamp-6": 170.20264645005122,
+            "end-clamp-7": 115.40407303516682,
+            "end-clamp-8": 156.31330535522096,
+            "end-clamp-9": 212.2007129333786
+          },
+          "tip_mm": [
+            375.5773754818705,
+            -203.27777702532143
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-6"
+          ],
+          "distal_unbraced_path_mm": 193.06154747577366,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level2-0-plate",
+          "path_length_mm": 847.6528559444691,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -335.2793163830579,
+            -212.9029357754593
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 100.27658239090871,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.11829911465251756
+            ],
+            [
+              "end-clamp-8",
+              0.25797416379088506
+            ],
+            [
+              "end-clamp-10",
+              0.368914379000837
+            ],
+            [
+              "end-clamp-7",
+              0.3834243421093678
+            ],
+            [
+              "end-clamp-0",
+              0.4467905383624452
+            ],
+            [
+              "end-clamp-11",
+              0.6300191747278392
+            ],
+            [
+              "end-clamp-1",
+              0.7112360960837905
+            ],
+            [
+              "end-clamp-9",
+              0.7319247979488094
+            ],
+            [
+              "end-clamp-12",
+              0.7446494287096498
+            ],
+            [
+              "end-clamp-6",
+              0.7722398430892311
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 223.4748532503391,
+            "end-clamp-1": 223.87851505955547,
+            "end-clamp-10": 38.82709836141968,
+            "end-clamp-11": 95.16043412101634,
+            "end-clamp-12": 251.136418650475,
+            "end-clamp-5": 23.856225426005373,
+            "end-clamp-6": 2.1977893685702092,
+            "end-clamp-7": 178.57489630466736,
+            "end-clamp-8": 124.81303483949306,
+            "end-clamp-9": 175.75220774013326
+          },
+          "tip_mm": [
+            355.05524348206353,
+            175.67678404578464
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-6"
+          ],
+          "distal_unbraced_path_mm": 125.48268608558442,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level3-0-plate",
+          "path_length_mm": 764.3790404984371,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -337.3490089061094,
+            -179.4488762624323
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 79.67219521564799,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.10423126615781518
+            ],
+            [
+              "end-clamp-8",
+              0.2724994718960331
+            ],
+            [
+              "end-clamp-10",
+              0.38090250187499736
+            ],
+            [
+              "end-clamp-7",
+              0.3868306895576126
+            ],
+            [
+              "end-clamp-0",
+              0.48954347898977163
+            ],
+            [
+              "end-clamp-9",
+              0.6343686486440268
+            ],
+            [
+              "end-clamp-11",
+              0.6473762635349266
+            ],
+            [
+              "end-clamp-1",
+              0.807273912167241
+            ],
+            [
+              "end-clamp-12",
+              0.8340586221639144
+            ],
+            [
+              "end-clamp-6",
+              0.8358370920220948
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 215.07478054222327,
+            "end-clamp-1": 219.54480282102665,
+            "end-clamp-10": 38.84371044905863,
+            "end-clamp-11": 75.68789633856778,
+            "end-clamp-12": 243.31426993322881,
+            "end-clamp-5": 5.544202168914098,
+            "end-clamp-6": 6.682033966332193,
+            "end-clamp-7": 179.05211649548022,
+            "end-clamp-8": 134.51441716298476,
+            "end-clamp-9": 161.62209537106492
+          },
+          "tip_mm": [
+            287.00905110289494,
+            186.91018721778988
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-6"
+          ],
+          "distal_unbraced_path_mm": 113.96988442999245,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level4-0-plate",
+          "path_length_mm": 735.8073014975588,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -339.67368992313885,
+            -144.51582771790171
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 63.738968963553916,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.0866245399221081
+            ],
+            [
+              "end-clamp-8",
+              0.27700309795224953
+            ],
+            [
+              "end-clamp-7",
+              0.352225918734505
+            ],
+            [
+              "end-clamp-10",
+              0.3737326200560278
+            ],
+            [
+              "end-clamp-9",
+              0.6418226793313699
+            ],
+            [
+              "end-clamp-11",
+              0.6585227357037055
+            ],
+            [
+              "end-clamp-1",
+              0.8086929803187195
+            ],
+            [
+              "end-clamp-12",
+              0.8086929803187195
+            ],
+            [
+              "end-clamp-6",
+              0.8451090602144962
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 224.9579549802082,
+            "end-clamp-10": 28.982282360560692,
+            "end-clamp-11": 48.03959625480245,
+            "end-clamp-12": 250.92669246733664,
+            "end-clamp-5": 15.298817535062415,
+            "end-clamp-6": 4.873718035455395,
+            "end-clamp-7": 188.42741476450655,
+            "end-clamp-8": 135.13018879913895,
+            "end-clamp-9": 133.76593106839655
+          },
+          "tip_mm": [
+            209.7639466080345,
+            239.6125162156335
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-9",
+            "end-clamp-11"
+          ],
+          "distal_unbraced_path_mm": 92.09831044540327,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level5-0-plate",
+          "path_length_mm": 671.0646725558864,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -284.8458015301842,
+            -197.84619983616275
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 61.21195637513683,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.09121618061341037
+            ],
+            [
+              "end-clamp-8",
+              0.26752429087948354
+            ],
+            [
+              "end-clamp-10",
+              0.40825143276341713
+            ],
+            [
+              "end-clamp-11",
+              0.7482442617548216
+            ],
+            [
+              "end-clamp-6",
+              0.7954304425936243
+            ],
+            [
+              "end-clamp-9",
+              0.8627579215358959
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 27.75428472400751,
+            "end-clamp-11": 2.4986440565011976,
+            "end-clamp-5": 31.91523195554881,
+            "end-clamp-6": 128.67085207947085,
+            "end-clamp-8": 132.25231927528753,
+            "end-clamp-9": 44.96057452636231
+          },
+          "tip_mm": [
+            125.7435913612405,
+            323.77966894331513
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-12"
+          ],
+          "distal_unbraced_path_mm": 23.09200624920409,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level5-1-plate",
+          "path_length_mm": 103.41446476202688,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            227.6069189707906,
+            -67.66417299182199
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 29.290589838007683,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.28323494112172787
+            ],
+            [
+              "end-clamp-12",
+              0.7767042908132584
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 3.899026093189495,
+            "end-clamp-12": 33.48976391401604
+          },
+          "tip_mm": [
+            311.3963376675463,
+            -123.26564738838486
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-9",
+            "end-clamp-11"
+          ],
+          "distal_unbraced_path_mm": 61.19358247183348,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level6-0-plate",
+          "path_length_mm": 619.966388304163,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -283.8932374202182,
+            -173.11275300208672
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 38.56450040474315,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.06220417934306293
+            ],
+            [
+              "end-clamp-8",
+              0.3080468889541004
+            ],
+            [
+              "end-clamp-10",
+              0.408482299027938
+            ],
+            [
+              "end-clamp-11",
+              0.7765764126720572
+            ],
+            [
+              "end-clamp-9",
+              0.9012953224138158
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 5.284800016067658,
+            "end-clamp-11": 7.839373285035933,
+            "end-clamp-5": 21.464851719473625,
+            "end-clamp-8": 120.69923220289547,
+            "end-clamp-9": 36.44888149505383
+          },
+          "tip_mm": [
+            106.0327042645083,
+            300.9081618034443
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-10"
+          ],
+          "distal_unbraced_path_mm": 40.393587950190266,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level7-0-plate",
+          "path_length_mm": 283.6083424301583,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -304.14118366131356,
+            -96.72668088080624
+          ],
+          "root_support_ids": [
+            "end-clamp-5"
+          ],
+          "root_unbraced_path_mm": 29.152734774490504,
+          "station_fractions": [
+            [
+              "end-clamp-5",
+              0.10279223285425636
+            ],
+            [
+              "end-clamp-10",
+              0.85757263836434
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 30.428205316520934,
+            "end-clamp-5": 33.330356646948495
+          },
+          "tip_mm": [
+            -50.657289239622486,
+            5.316211279978424
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-9"
+          ],
+          "distal_unbraced_path_mm": 13.080322991097896,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level7-1-plate",
+          "path_length_mm": 134.5423058510244,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            51.53881636104376,
+            139.79035641185303
+          ],
+          "root_support_ids": [
+            "end-clamp-11"
+          ],
+          "root_unbraced_path_mm": 33.05964604532511,
+          "station_fractions": [
+            [
+              "end-clamp-11",
+              0.24571933590859737
+            ],
+            [
+              "end-clamp-9",
+              0.9027791079663713
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 9.224391925419697,
+            "end-clamp-9": 10.892283992766814
+          },
+          "tip_mm": [
+            60.39579014413728,
+            273.2649058229219
+          ]
+        }
+      ],
+      "structural_panels": 9
+    },
+    "strata-summits": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 14,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1",
+            "end-clamp-8"
+          ],
+          "distal_unbraced_path_mm": 115.20989645017141,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level1-0-plate",
+          "path_length_mm": 841.7099763215941,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -324.87342704357155,
+            -257.4315389299174
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 112.3973233585865,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.13353450300040473
+            ],
+            [
+              "end-clamp-3",
+              0.19109740237629733
+            ],
+            [
+              "end-clamp-9",
+              0.32073250411319326
+            ],
+            [
+              "end-clamp-5",
+              0.4177300110862357
+            ],
+            [
+              "end-clamp-6",
+              0.4209037482416306
+            ],
+            [
+              "end-clamp-12",
+              0.4595938748761847
+            ],
+            [
+              "end-clamp-13",
+              0.4660724238826433
+            ],
+            [
+              "end-clamp-11",
+              0.46808740805636895
+            ],
+            [
+              "end-clamp-10",
+              0.5255489280578948
+            ],
+            [
+              "end-clamp-4",
+              0.6549355274484605
+            ],
+            [
+              "end-clamp-2",
+              0.7383354067813054
+            ],
+            [
+              "end-clamp-8",
+              0.7516701068484126
+            ],
+            [
+              "end-clamp-7",
+              0.7943196305717322
+            ],
+            [
+              "end-clamp-1",
+              0.863123997943262
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 4.685452100980911,
+            "end-clamp-1": 13.409411030011224,
+            "end-clamp-10": 140.47160627809694,
+            "end-clamp-11": 209.5339220435415,
+            "end-clamp-12": 118.25043442244096,
+            "end-clamp-13": 167.95218634261485,
+            "end-clamp-2": 299.50442965807224,
+            "end-clamp-3": 248.80885988288833,
+            "end-clamp-4": 273.0665461383167,
+            "end-clamp-5": 229.87144865287132,
+            "end-clamp-6": 247.09067122929184,
+            "end-clamp-7": 174.91964382060002,
+            "end-clamp-8": 21.34627010192029,
+            "end-clamp-9": 171.99930610485941
+          },
+          "tip_mm": [
+            329.6943584923801,
+            268.5064180651502
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5",
+            "end-clamp-9"
+          ],
+          "distal_unbraced_path_mm": 112.74032008021072,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level2-0-plate",
+          "path_length_mm": 763.8601253598076,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -15.32826866112529,
+            383.33671711743744
+          ],
+          "root_support_ids": [
+            "end-clamp-4"
+          ],
+          "root_unbraced_path_mm": 92.18522865501315,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.03483900544470364
+            ],
+            [
+              "end-clamp-4",
+              0.12068338900605702
+            ],
+            [
+              "end-clamp-6",
+              0.231953579795702
+            ],
+            [
+              "end-clamp-13",
+              0.29629633072463685
+            ],
+            [
+              "end-clamp-12",
+              0.35056998002348994
+            ],
+            [
+              "end-clamp-1",
+              0.3975828241455838
+            ],
+            [
+              "end-clamp-8",
+              0.4442757401429893
+            ],
+            [
+              "end-clamp-10",
+              0.6172069696563258
+            ],
+            [
+              "end-clamp-0",
+              0.7120316369551225
+            ],
+            [
+              "end-clamp-9",
+              0.7970559193192216
+            ],
+            [
+              "end-clamp-11",
+              0.8167577903697081
+            ],
+            [
+              "end-clamp-5",
+              0.8524071144214974
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 257.32553195386976,
+            "end-clamp-1": 247.6830367218629,
+            "end-clamp-10": 94.13177908819632,
+            "end-clamp-11": 73.8297494733454,
+            "end-clamp-12": 100.511250489113,
+            "end-clamp-13": 105.05037354337597,
+            "end-clamp-4": 23.174706864956633,
+            "end-clamp-5": 32.77675885201319,
+            "end-clamp-6": 160.7842618054719,
+            "end-clamp-7": 117.84521561680565,
+            "end-clamp-8": 165.3058074355395,
+            "end-clamp-9": 57.599051367936795
+          },
+          "tip_mm": [
+            88.41860179788668,
+            -333.842461398445
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5"
+          ],
+          "distal_unbraced_path_mm": 83.35467110032025,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level3-0-plate",
+          "path_length_mm": 730.7234026830916,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -158.96849368069337,
+            299.8980594744157
+          ],
+          "root_support_ids": [
+            "end-clamp-4"
+          ],
+          "root_unbraced_path_mm": 72.82251627627858,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.006877169876132691
+            ],
+            [
+              "end-clamp-4",
+              0.09965811414946713
+            ],
+            [
+              "end-clamp-7",
+              0.19164194873943338
+            ],
+            [
+              "end-clamp-13",
+              0.2399113913816967
+            ],
+            [
+              "end-clamp-12",
+              0.2940355357277774
+            ],
+            [
+              "end-clamp-1",
+              0.4047588943790433
+            ],
+            [
+              "end-clamp-8",
+              0.42582908946296544
+            ],
+            [
+              "end-clamp-10",
+              0.628307950491575
+            ],
+            [
+              "end-clamp-9",
+              0.8205940255408194
+            ],
+            [
+              "end-clamp-11",
+              0.8485548187558358
+            ],
+            [
+              "end-clamp-5",
+              0.8859285595695223
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 214.03532891730185,
+            "end-clamp-10": 81.70480268656553,
+            "end-clamp-11": 70.54428613202928,
+            "end-clamp-12": 118.56704349642851,
+            "end-clamp-13": 113.71694781578442,
+            "end-clamp-4": 36.59893998100244,
+            "end-clamp-5": 26.93056474710228,
+            "end-clamp-6": 133.07682607005628,
+            "end-clamp-7": 147.11612617111965,
+            "end-clamp-8": 127.89677709887378,
+            "end-clamp-9": 60.11092942662482
+          },
+          "tip_mm": [
+            94.94476266533331,
+            -301.6917314439998
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5"
+          ],
+          "distal_unbraced_path_mm": 61.98797992733135,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level4-0-plate",
+          "path_length_mm": 752.685104396857,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -183.65830243238514,
+            268.1161303464435
+          ],
+          "root_support_ids": [
+            "end-clamp-6",
+            "end-clamp-13"
+          ],
+          "root_unbraced_path_mm": 63.76270693285641,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.08471365589724385
+            ],
+            [
+              "end-clamp-13",
+              0.16133803232215274
+            ],
+            [
+              "end-clamp-12",
+              0.20343294102301163
+            ],
+            [
+              "end-clamp-7",
+              0.31915147264368515
+            ],
+            [
+              "end-clamp-1",
+              0.4273559815048093
+            ],
+            [
+              "end-clamp-8",
+              0.4521279740707588
+            ],
+            [
+              "end-clamp-10",
+              0.6665583504639828
+            ],
+            [
+              "end-clamp-9",
+              0.8503483996337576
+            ],
+            [
+              "end-clamp-11",
+              0.8870384952305531
+            ],
+            [
+              "end-clamp-5",
+              0.9176442053054794
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 187.93375688552752,
+            "end-clamp-10": 78.67217116056055,
+            "end-clamp-11": 63.16911139672553,
+            "end-clamp-12": 94.24705375037743,
+            "end-clamp-13": 57.82022162811703,
+            "end-clamp-5": 16.709484737792756,
+            "end-clamp-6": 53.52881715628779,
+            "end-clamp-7": 163.6624934706725,
+            "end-clamp-8": 101.2587990148162,
+            "end-clamp-9": 65.56346176635505
+          },
+          "tip_mm": [
+            102.82225736025816,
+            -273.899656797982
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-1"
+          ],
+          "distal_unbraced_path_mm": 54.89038054401611,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level5-0-plate",
+          "path_length_mm": 591.3952020798201,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -276.70609546089673,
+            115.3230513937351
+          ],
+          "root_support_ids": [
+            "end-clamp-6",
+            "end-clamp-13"
+          ],
+          "root_unbraced_path_mm": 88.01340332088147,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.14882333000226533
+            ],
+            [
+              "end-clamp-13",
+              0.26320063864065574
+            ],
+            [
+              "end-clamp-12",
+              0.3321219290735764
+            ],
+            [
+              "end-clamp-7",
+              0.7166863095634103
+            ],
+            [
+              "end-clamp-8",
+              0.8158130610205335
+            ],
+            [
+              "end-clamp-1",
+              0.9071849410496103
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 3.730681826791618,
+            "end-clamp-12": 58.21238868428907,
+            "end-clamp-13": 18.161480083168637,
+            "end-clamp-6": 34.69167700481941,
+            "end-clamp-7": 106.06490650000197,
+            "end-clamp-8": 86.15941915915383
+          },
+          "tip_mm": [
+            278.18261301006316,
+            201.5462983133943
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-10"
+          ],
+          "distal_unbraced_path_mm": 16.178748056620755,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level5-1-plate",
+          "path_length_mm": 267.21506426928164,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -78.90101384033264,
+            -257.818324229594
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 67.82707259498106,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.25382952409685045
+            ],
+            [
+              "end-clamp-5",
+              0.5293540788221499
+            ],
+            [
+              "end-clamp-11",
+              0.6883773054695708
+            ],
+            [
+              "end-clamp-10",
+              0.9394542066673424
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 6.967582204350465,
+            "end-clamp-11": 45.72223432646278,
+            "end-clamp-5": 56.92394745086978,
+            "end-clamp-9": 6.119201899318536
+          },
+          "tip_mm": [
+            115.87533837602447,
+            -78.74059431435619
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-8"
+          ],
+          "distal_unbraced_path_mm": 48.9530459804565,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level6-0-plate",
+          "path_length_mm": 275.75217193782004,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            81.58710181574634,
+            340.7341594764693
+          ],
+          "root_support_ids": [
+            "end-clamp-7"
+          ],
+          "root_unbraced_path_mm": 29.215824185646795,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.10594957051592956
+            ],
+            [
+              "end-clamp-1",
+              0.5853654242757534
+            ],
+            [
+              "end-clamp-8",
+              0.8224744862880172
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 79.58084590836619,
+            "end-clamp-7": 24.425334271634576,
+            "end-clamp-8": 15.63423617981323
+          },
+          "tip_mm": [
+            146.98109795805095,
+            83.1754055678674
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-12"
+          ],
+          "distal_unbraced_path_mm": 16.748527210906563,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level6-1-plate",
+          "path_length_mm": 202.4001869028739,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -207.02360380951802,
+            231.3256248585322
+          ],
+          "root_support_ids": [
+            "end-clamp-6"
+          ],
+          "root_unbraced_path_mm": 55.961404305243775,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.2764888963867314
+            ],
+            [
+              "end-clamp-13",
+              0.6822196148085576
+            ],
+            [
+              "end-clamp-12",
+              0.9172504360436006
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-12": 0.7838360530475801,
+            "end-clamp-13": 19.288637008904132,
+            "end-clamp-6": 11.05164625047549
+          },
+          "tip_mm": [
+            -86.86300661735432,
+            76.18676873676061
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-11"
+          ],
+          "distal_unbraced_path_mm": 39.63002815556796,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level6-2-plate",
+          "path_length_mm": 198.56508235912045,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -56.495261611047994,
+            -187.24330815863397
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 21.652717281632118,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.10904594616726968
+            ],
+            [
+              "end-clamp-5",
+              0.6776370984565117
+            ],
+            [
+              "end-clamp-11",
+              0.8004179401296047
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 5.36175385553163,
+            "end-clamp-5": 49.04941060532878,
+            "end-clamp-9": 37.567896545427175
+          },
+          "tip_mm": [
+            139.6833875550503,
+            -167.46358483314071
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-8"
+          ],
+          "distal_unbraced_path_mm": 32.077032974158335,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level7-0-plate",
+          "path_length_mm": 247.55510564270452,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            76.14171856620922,
+            324.85880531206953
+          ],
+          "root_support_ids": [
+            "end-clamp-7"
+          ],
+          "root_unbraced_path_mm": 17.34977308035705,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.07008448900826922
+            ],
+            [
+              "end-clamp-1",
+              0.6921087441889525
+            ],
+            [
+              "end-clamp-8",
+              0.8704246761912678
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 75.23207913337241,
+            "end-clamp-7": 13.405212733938365,
+            "end-clamp-8": 17.43598179244552
+          },
+          "tip_mm": [
+            210.24555151040724,
+            118.13654073328642
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-13"
+          ],
+          "distal_unbraced_path_mm": 25.162746669293316,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "level7-1-plate",
+          "path_length_mm": 144.7698448413553,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -215.8231420448647,
+            205.71249766689667
+          ],
+          "root_support_ids": [
+            "end-clamp-6"
+          ],
+          "root_unbraced_path_mm": 35.09010912161903,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.24238548545846825
+            ],
+            [
+              "end-clamp-13",
+              0.8261879281775312
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-13": 15.595974571906122,
+            "end-clamp-6": 6.373522419530096
+          },
+          "tip_mm": [
+            -115.57687684349958,
+            102.18009937212823
+          ]
+        }
+      ],
+      "structural_panels": 11
+    },
+    "vortex-scythe": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 36,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-9"
+          ],
+          "distal_unbraced_path_mm": 119.27022137840233,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-0-plate",
+          "path_length_mm": 661.9046556148407,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            129.99327415581394,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-6"
+          ],
+          "root_unbraced_path_mm": 91.11227612653818,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.1376516622955376
+            ],
+            [
+              "end-clamp-12",
+              0.4900667982506248
+            ],
+            [
+              "end-clamp-9",
+              0.8198075502768406
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-12": 12.320238500405988,
+            "end-clamp-6": 5.91307361276395,
+            "end-clamp-9": 9.585293242375547
+          },
+          "tip_mm": [
+            -240.2439227262971,
+            416.1146803715984
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-10"
+          ],
+          "distal_unbraced_path_mm": 119.2702213784024,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-3-plate",
+          "path_length_mm": 661.9046556148407,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -64.99663707790697,
+            112.57747774004999
+          ],
+          "root_support_ids": [
+            "end-clamp-7"
+          ],
+          "root_unbraced_path_mm": 91.11227612653822,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.13765166229553766
+            ],
+            [
+              "end-clamp-13",
+              0.49006679825062477
+            ],
+            [
+              "end-clamp-10",
+              0.8198075502768405
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 9.58529324237553,
+            "end-clamp-13": 12.32023850040602,
+            "end-clamp-7": 5.913073612763957
+          },
+          "tip_mm": [
+            -240.24392272629757,
+            -416.11468037159807
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-11"
+          ],
+          "distal_unbraced_path_mm": 119.27022137840231,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-6-plate",
+          "path_length_mm": 661.9046556148406,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -64.99663707790697,
+            -112.57747774004999
+          ],
+          "root_support_ids": [
+            "end-clamp-8"
+          ],
+          "root_unbraced_path_mm": 91.11227612653818,
+          "station_fractions": [
+            [
+              "end-clamp-8",
+              0.13765166229553763
+            ],
+            [
+              "end-clamp-14",
+              0.490066798250625
+            ],
+            [
+              "end-clamp-11",
+              0.8198075502768406
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 9.585293242375547,
+            "end-clamp-14": 12.320238500406,
+            "end-clamp-8": 5.913073612763951
+          },
+          "tip_mm": [
+            480.4878454525947,
+            -3.126388037344441e-13
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-18"
+          ],
+          "distal_unbraced_path_mm": 92.54170936755722,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-1-plate",
+          "path_length_mm": 661.9046556148405,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            99.58062530990313,
+            83.55806596994262
+          ],
+          "root_support_ids": [
+            "end-clamp-15"
+          ],
+          "root_unbraced_path_mm": 105.48253472093269,
+          "station_fractions": [
+            [
+              "end-clamp-15",
+              0.15936212840647027
+            ],
+            [
+              "end-clamp-31",
+              0.43057678478052513
+            ],
+            [
+              "end-clamp-21",
+              0.5070246520642717
+            ],
+            [
+              "end-clamp-18",
+              0.8601887619575729
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-15": 6.54633135979476,
+            "end-clamp-18": 1.8132232493756237,
+            "end-clamp-21": 9.076139310999032,
+            "end-clamp-31": 2.9534804675083643
+          },
+          "tip_mm": [
+            -451.5108827491231,
+            164.3365217679385
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-19"
+          ],
+          "distal_unbraced_path_mm": 92.54170936755703,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-4-plate",
+          "path_length_mm": 661.9046556148403,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -122.15372047601788,
+            44.460318258144426
+          ],
+          "root_support_ids": [
+            "end-clamp-16"
+          ],
+          "root_unbraced_path_mm": 105.48253472093269,
+          "station_fractions": [
+            [
+              "end-clamp-16",
+              0.15936212840647032
+            ],
+            [
+              "end-clamp-32",
+              0.4305767847805252
+            ],
+            [
+              "end-clamp-22",
+              0.5070246520642718
+            ],
+            [
+              "end-clamp-19",
+              0.8601887619575731
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-16": 6.546331359794738,
+            "end-clamp-19": 1.8132232493756533,
+            "end-clamp-22": 9.076139310999013,
+            "end-clamp-32": 2.9534804675083692
+          },
+          "tip_mm": [
+            83.43583875395241,
+            -473.18815542984686
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-20"
+          ],
+          "distal_unbraced_path_mm": 92.54170936755722,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-7-plate",
+          "path_length_mm": 661.9046556148405,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            22.57309516611475,
+            -128.01838422808703
+          ],
+          "root_support_ids": [
+            "end-clamp-17"
+          ],
+          "root_unbraced_path_mm": 105.48253472093269,
+          "station_fractions": [
+            [
+              "end-clamp-17",
+              0.15936212840647027
+            ],
+            [
+              "end-clamp-30",
+              0.43057678478052513
+            ],
+            [
+              "end-clamp-23",
+              0.5070246520642719
+            ],
+            [
+              "end-clamp-20",
+              0.8601887619575729
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-17": 6.546331359794748,
+            "end-clamp-20": 1.813223249375621,
+            "end-clamp-23": 9.076139310999029,
+            "end-clamp-30": 2.953480467508381
+          },
+          "tip_mm": [
+            368.0750439951707,
+            308.85163366190835
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-3"
+          ],
+          "distal_unbraced_path_mm": 170.7234540292457,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-2-plate",
+          "path_length_mm": 661.9046556148405,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            22.573095166114772,
+            128.01838422808706
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 84.57866705168492,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.12778074052541621
+            ],
+            [
+              "end-clamp-3",
+              0.7420724381056644
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 6.454405334864124,
+            "end-clamp-3": 11.581148317578236
+          },
+          "tip_mm": [
+            -451.5108827491233,
+            -164.33652176793788
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-4"
+          ],
+          "distal_unbraced_path_mm": 170.7234540292459,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-5-plate",
+          "path_length_mm": 661.9046556148407,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -122.15372047601788,
+            -44.460318258144426
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 84.57866705168493,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.1277807405254162
+            ],
+            [
+              "end-clamp-4",
+              0.7420724381056641
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 6.454405334864141,
+            "end-clamp-4": 11.581148317578238
+          },
+          "tip_mm": [
+            368.07504399517023,
+            -308.85163366190886
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5"
+          ],
+          "distal_unbraced_path_mm": 170.7234540292458,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-8-plate",
+          "path_length_mm": 661.9046556148406,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            99.58062530990311,
+            -83.55806596994263
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 84.57866705168493,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.12778074052541621
+            ],
+            [
+              "end-clamp-5",
+              0.7420724381056643
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 6.45440533486413,
+            "end-clamp-5": 11.581148317578233
+          },
+          "tip_mm": [
+            83.43583875395306,
+            473.1881554298468
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-33"
+          ],
+          "distal_unbraced_path_mm": 51.26049585290195,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-0-plate",
+          "path_length_mm": 384.4053677845748,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            120.5376506238084,
+            43.87211693544519
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 105.3419816136673,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.2740387893664954
+            ],
+            [
+              "end-clamp-33",
+              0.8666498957901417
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 4.381456059580555,
+            "end-clamp-33": 5.2894652877602235
+          },
+          "tip_mm": [
+            127.91043447405885,
+            -305.9424586474582
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-34"
+          ],
+          "distal_unbraced_path_mm": 51.260495852901855,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-3-plate",
+          "path_length_mm": 384.40536778457476,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -98.26319309580123,
+            82.45260908498867
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 105.34198161366731,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.2740387893664955
+            ],
+            [
+              "end-clamp-34",
+              0.866649895790142
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 4.38145605958056,
+            "end-clamp-34": 5.2894652877602235
+          },
+          "tip_mm": [
+            200.99872404793945,
+            263.7449149873689
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-35"
+          ],
+          "distal_unbraced_path_mm": 51.260495852901805,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-6-plate",
+          "path_length_mm": 384.4053677845747,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -22.274457528007172,
+            -126.32472602043384
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 105.34198161366729,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.27403878936649545
+            ],
+            [
+              "end-clamp-35",
+              0.8666498957901421
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 4.381456059580549,
+            "end-clamp-35": 5.2894652877602315
+          },
+          "tip_mm": [
+            -328.9091585219983,
+            42.19754366008931
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-30"
+          ],
+          "distal_unbraced_path_mm": 109.96326375533489,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-1-plate",
+          "path_length_mm": 384.40536778457476,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            64.1367442701621,
+            111.08809970797279
+          ],
+          "root_support_ids": [
+            "end-clamp-6"
+          ],
+          "root_unbraced_path_mm": 91.1503394017294,
+          "station_fractions": [
+            [
+              "end-clamp-6",
+              0.23712036053776206
+            ],
+            [
+              "end-clamp-30",
+              0.7139393125827536
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-30": 5.8195084187033945,
+            "end-clamp-6": 3.858545652685832
+          },
+          "tip_mm": [
+            294.6410992414095,
+            -152.1462779314961
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-31"
+          ],
+          "distal_unbraced_path_mm": 109.96326375533481,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-4-plate",
+          "path_length_mm": 384.4053677845746,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -128.27348854032417,
+            1.4210854715202004e-14
+          ],
+          "root_support_ids": [
+            "end-clamp-7"
+          ],
+          "root_unbraced_path_mm": 91.15033940172938,
+          "station_fractions": [
+            [
+              "end-clamp-7",
+              0.23712036053776214
+            ],
+            [
+              "end-clamp-31",
+              0.7139393125827537
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-31": 5.819508418703404,
+            "end-clamp-7": 3.858545652685831
+          },
+          "tip_mm": [
+            -15.558007840781436,
+            331.23981590778055
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-32"
+          ],
+          "distal_unbraced_path_mm": 109.96326375533506,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-7-plate",
+          "path_length_mm": 384.40536778457476,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            64.13674427016205,
+            -111.0880997079728
+          ],
+          "root_support_ids": [
+            "end-clamp-8"
+          ],
+          "root_unbraced_path_mm": 91.15033940172938,
+          "station_fractions": [
+            [
+              "end-clamp-8",
+              0.23712036053776203
+            ],
+            [
+              "end-clamp-32",
+              0.7139393125827531
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-32": 5.819508418703392,
+            "end-clamp-8": 3.8585456526858155
+          },
+          "tip_mm": [
+            -279.08309140062806,
+            -179.0935379762845
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-27"
+          ],
+          "distal_unbraced_path_mm": 26.77946163725789,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-2-plate",
+          "path_length_mm": 384.4053677845749,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -22.274457528007158,
+            126.32472602043386
+          ],
+          "root_support_ids": [
+            "end-clamp-15"
+          ],
+          "root_unbraced_path_mm": 84.66414257560533,
+          "station_fractions": [
+            [
+              "end-clamp-15",
+              0.22024703521583514
+            ],
+            [
+              "end-clamp-27",
+              0.9303353598010489
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-15": 8.46466155199937,
+            "end-clamp-27": 6.145282516291992
+          },
+          "tip_mm": [
+            323.5059191026393,
+            72.84083714614185
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-28"
+          ],
+          "distal_unbraced_path_mm": 26.77946163725784,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-5-plate",
+          "path_length_mm": 384.40536778457476,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -98.26319309580123,
+            -82.45260908498865
+          ],
+          "root_support_ids": [
+            "end-clamp-16"
+          ],
+          "root_unbraced_path_mm": 84.66414257560533,
+          "station_fractions": [
+            [
+              "end-clamp-16",
+              0.22024703521583522
+            ],
+            [
+              "end-clamp-28",
+              0.930335359801049
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-16": 8.464661551999376,
+            "end-clamp-28": 6.145282516291979
+          },
+          "tip_mm": [
+            -224.8349749528037,
+            243.74392564444824
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-29"
+          ],
+          "distal_unbraced_path_mm": 26.77946163725784,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-8-plate",
+          "path_length_mm": 384.40536778457476,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            120.53765062380839,
+            -43.872116935445206
+          ],
+          "root_support_ids": [
+            "end-clamp-17"
+          ],
+          "root_unbraced_path_mm": 84.6641425756053,
+          "station_fractions": [
+            [
+              "end-clamp-17",
+              0.22024703521583514
+            ],
+            [
+              "end-clamp-29",
+              0.930335359801049
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-17": 8.464661551999388,
+            "end-clamp-29": 6.145282516291993
+          },
+          "tip_mm": [
+            -98.67094414983563,
+            -316.5847627905901
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-26"
+          ],
+          "distal_unbraced_path_mm": 0.0,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "hub-0-plate",
+          "path_length_mm": 124.0,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -62.0,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-24"
+          ],
+          "root_unbraced_path_mm": 0.0,
+          "station_fractions": [
+            [
+              "end-clamp-24",
+              0.0
+            ],
+            [
+              "end-clamp-25",
+              0.5
+            ],
+            [
+              "end-clamp-26",
+              1.0
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-24": 45.21061822182926,
+            "end-clamp-25": 86.60254037844386,
+            "end-clamp-26": 45.21061822182926
+          },
+          "tip_mm": [
+            62.0,
+            0.0
+          ]
+        }
+      ],
+      "structural_panels": 19
+    },
+    "vortex-turbine": {
+      "all_parts_reach_backplate": true,
+      "end_axes": 30,
+      "manufactured_support_spans": [
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-3"
+          ],
+          "distal_unbraced_path_mm": 62.91190959532774,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-0-plate",
+          "path_length_mm": 675.5587746482347,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            113.90682146339344,
+            29.246300899997358
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 15.731856743711528,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.02328717697716701
+            ],
+            [
+              "end-clamp-25",
+              0.35274798004626795
+            ],
+            [
+              "end-clamp-6",
+              0.5381523495464927
+            ],
+            [
+              "end-clamp-3",
+              0.9068742617870871
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 7.458280234135471,
+            "end-clamp-25": 26.337650869533917,
+            "end-clamp-3": 9.03885725016836,
+            "end-clamp-6": 6.21856260575462
+          },
+          "tip_mm": [
+            -381.71784669384795,
+            273.2831370042412
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-4"
+          ],
+          "distal_unbraced_path_mm": 62.911909595327536,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-2-plate",
+          "path_length_mm": 675.5587746482349,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -82.28145027781812,
+            84.02305060163859
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 15.73185674371154,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.02328717697716702
+            ],
+            [
+              "end-clamp-26",
+              0.3527479800462678
+            ],
+            [
+              "end-clamp-7",
+              0.5381523495464926
+            ],
+            [
+              "end-clamp-4",
+              0.9068742617870874
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 7.4582802341354775,
+            "end-clamp-26": 26.33765086953393,
+            "end-clamp-4": 9.038857250168371,
+            "end-clamp-7": 6.218562605754669
+          },
+          "tip_mm": [
+            -45.81121572465207,
+            -467.2189208168867
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-5"
+          ],
+          "distal_unbraced_path_mm": 62.911909595327515,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-4-plate",
+          "path_length_mm": 675.5587746482347,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -31.625371185575318,
+            -113.26935150163594
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 15.731856743711539,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.023287176977167028
+            ],
+            [
+              "end-clamp-24",
+              0.352747980046268
+            ],
+            [
+              "end-clamp-8",
+              0.5381523495464927
+            ],
+            [
+              "end-clamp-5",
+              0.9068742617870874
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 7.458280234135467,
+            "end-clamp-24": 26.33765086953391,
+            "end-clamp-5": 9.03885725016839,
+            "end-clamp-8": 6.218562605754672
+          },
+          "tip_mm": [
+            427.5290624185,
+            193.93578381264547
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-12"
+          ],
+          "distal_unbraced_path_mm": 62.91190959532762,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-1-plate",
+          "path_length_mm": 675.558774648235,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            31.62537118557534,
+            113.26935150163594
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 15.731856743711552,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.023287176977167034
+            ],
+            [
+              "end-clamp-19",
+              0.352747980046268
+            ],
+            [
+              "end-clamp-12",
+              0.9068742617870873
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-12": 9.03885725016832,
+            "end-clamp-19": 26.33765086953388,
+            "end-clamp-9": 7.458280234135453
+          },
+          "tip_mm": [
+            -427.5290624185001,
+            -193.93578381264547
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-13"
+          ],
+          "distal_unbraced_path_mm": 62.91190959532768,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-3-plate",
+          "path_length_mm": 675.5587746482348,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -113.90682146339344,
+            -29.246300899997337
+          ],
+          "root_support_ids": [
+            "end-clamp-10"
+          ],
+          "root_unbraced_path_mm": 15.73185674371155,
+          "station_fractions": [
+            [
+              "end-clamp-10",
+              0.023287176977167038
+            ],
+            [
+              "end-clamp-20",
+              0.3527479800462681
+            ],
+            [
+              "end-clamp-13",
+              0.9068742617870872
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 7.458280234135454,
+            "end-clamp-13": 9.038857250168318,
+            "end-clamp-20": 26.337650869533903
+          },
+          "tip_mm": [
+            381.71784669384795,
+            -273.28313700424127
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-14"
+          ],
+          "distal_unbraced_path_mm": 62.91190959532762,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer1-5-plate",
+          "path_length_mm": 675.558774648235,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            82.2814502778181,
+            -84.0230506016386
+          ],
+          "root_support_ids": [
+            "end-clamp-11"
+          ],
+          "root_unbraced_path_mm": 15.731856743711564,
+          "station_fractions": [
+            [
+              "end-clamp-11",
+              0.023287176977167052
+            ],
+            [
+              "end-clamp-18",
+              0.3527479800462681
+            ],
+            [
+              "end-clamp-14",
+              0.9068742617870873
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 7.458280234135457,
+            "end-clamp-14": 9.038857250168283,
+            "end-clamp-18": 26.337650869533896
+          },
+          "tip_mm": [
+            45.81121572465216,
+            467.21892081688674
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-21"
+          ],
+          "distal_unbraced_path_mm": 6.447017998913342,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-0-plate",
+          "path_length_mm": 535.190106985645,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            96.1206827620469,
+            65.81520508456966
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 37.03869528604793,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.06920661425275822
+            ],
+            [
+              "end-clamp-24",
+              0.5183219822296414
+            ],
+            [
+              "end-clamp-21",
+              0.9879537795733465
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 4.0619807449083405,
+            "end-clamp-21": 5.955973995689208,
+            "end-clamp-24": 4.252904383395627
+          },
+          "tip_mm": [
+            66.17090237339002,
+            -389.561728312919
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-22"
+          ],
+          "distal_unbraced_path_mm": 6.44701799891322,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-2-plate",
+          "path_length_mm": 535.1901069856448,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -105.05798093954353,
+            50.33535055875276
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 37.03869528604795,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.06920661425275827
+            ],
+            [
+              "end-clamp-25",
+              0.5183219822296418
+            ],
+            [
+              "end-clamp-22",
+              0.9879537795733467
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 4.061980744908335,
+            "end-clamp-22": 5.955973995689216,
+            "end-clamp-25": 4.2529043833956255
+          },
+          "tip_mm": [
+            304.2849018744644,
+            252.08654660315526
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-23"
+          ],
+          "distal_unbraced_path_mm": 6.447017998913223,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-4-plate",
+          "path_length_mm": 535.190106985645,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            8.937298177496624,
+            -116.1505556433224
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 37.03869528604793,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.06920661425275822
+            ],
+            [
+              "end-clamp-26",
+              0.5183219822296417
+            ],
+            [
+              "end-clamp-23",
+              0.9879537795733467
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 4.061980744908323,
+            "end-clamp-23": 5.955973995689233,
+            "end-clamp-26": 4.252904383395634
+          },
+          "tip_mm": [
+            -370.4558042478545,
+            137.47518170976375
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-15"
+          ],
+          "distal_unbraced_path_mm": 6.447017998913336,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-1-plate",
+          "path_length_mm": 535.1901069856445,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -8.93729817749657,
+            116.15055564332242
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 37.03869528604789,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.06920661425275819
+            ],
+            [
+              "end-clamp-18",
+              0.5183219822296417
+            ],
+            [
+              "end-clamp-15",
+              0.9879537795733465
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-15": 5.955973995689317,
+            "end-clamp-18": 4.252904383395703,
+            "end-clamp-9": 4.061980744908301
+          },
+          "tip_mm": [
+            370.45580424785436,
+            -137.47518170976386
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-16"
+          ],
+          "distal_unbraced_path_mm": 6.447017998913218,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-3-plate",
+          "path_length_mm": 535.1901069856445,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -96.12068276204691,
+            -65.8152050845696
+          ],
+          "root_support_ids": [
+            "end-clamp-10"
+          ],
+          "root_unbraced_path_mm": 37.03869528604789,
+          "station_fractions": [
+            [
+              "end-clamp-10",
+              0.06920661425275819
+            ],
+            [
+              "end-clamp-19",
+              0.5183219822296417
+            ],
+            [
+              "end-clamp-16",
+              0.9879537795733467
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 4.061980744908301,
+            "end-clamp-16": 5.955973995689324,
+            "end-clamp-19": 4.252904383395702
+          },
+          "tip_mm": [
+            -66.17090237338986,
+            389.56172831291894
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-17"
+          ],
+          "distal_unbraced_path_mm": 6.447017998913339,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer2-5-plate",
+          "path_length_mm": 535.1901069856448,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            105.05798093954348,
+            -50.335350558752815
+          ],
+          "root_support_ids": [
+            "end-clamp-11"
+          ],
+          "root_unbraced_path_mm": 37.03869528604789,
+          "station_fractions": [
+            [
+              "end-clamp-11",
+              0.06920661425275816
+            ],
+            [
+              "end-clamp-20",
+              0.5183219822296413
+            ],
+            [
+              "end-clamp-17",
+              0.9879537795733465
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 4.061980744908295,
+            "end-clamp-17": 5.95597399568936,
+            "end-clamp-20": 4.252904383395719
+          },
+          "tip_mm": [
+            -304.2849018744645,
+            -252.08654660315506
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-19"
+          ],
+          "distal_unbraced_path_mm": 84.43636254481555,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-0-plate",
+          "path_length_mm": 398.37389729734554,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            67.33654427294127,
+            94.05468981890814
+          ],
+          "root_support_ids": [
+            "end-clamp-9"
+          ],
+          "root_unbraced_path_mm": 56.39736148734468,
+          "station_fractions": [
+            [
+              "end-clamp-9",
+              0.14156891771764302
+            ],
+            [
+              "end-clamp-19",
+              0.7880474521105674
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-19": 17.0343573652017,
+            "end-clamp-9": 15.199373813253379
+          },
+          "tip_mm": [
+            -282.3348604508819,
+            156.80532047952715
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-20"
+          ],
+          "distal_unbraced_path_mm": 84.43636254481555,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-2-plate",
+          "path_length_mm": 398.3738972973456,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -115.12202286471069,
+            11.287813033968618
+          ],
+          "root_support_ids": [
+            "end-clamp-10"
+          ],
+          "root_unbraced_path_mm": 56.397361487344625,
+          "station_fractions": [
+            [
+              "end-clamp-10",
+              0.14156891771764285
+            ],
+            [
+              "end-clamp-20",
+              0.7880474521105674
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-10": 15.199373813253377,
+            "end-clamp-20": 17.0343573652017
+          },
+          "tip_mm": [
+            5.370039241610136,
+            -322.9118217641617
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-18"
+          ],
+          "distal_unbraced_path_mm": 84.43636254481561,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-4-plate",
+          "path_length_mm": 398.37389729734565,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            47.78547859176942,
+            -105.34250285287676
+          ],
+          "root_support_ids": [
+            "end-clamp-11"
+          ],
+          "root_unbraced_path_mm": 56.397361487344675,
+          "station_fractions": [
+            [
+              "end-clamp-11",
+              0.14156891771764296
+            ],
+            [
+              "end-clamp-18",
+              0.7880474521105673
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-11": 15.199373813253379,
+            "end-clamp-18": 17.034357365201668
+          },
+          "tip_mm": [
+            276.96482120927175,
+            166.10650128463453
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-26"
+          ],
+          "distal_unbraced_path_mm": 84.4363625448155,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-1-plate",
+          "path_length_mm": 398.3738972973455,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -47.78547859176942,
+            105.34250285287678
+          ],
+          "root_support_ids": [
+            "end-clamp-1"
+          ],
+          "root_unbraced_path_mm": 56.39736148734472,
+          "station_fractions": [
+            [
+              "end-clamp-1",
+              0.14156891771764313
+            ],
+            [
+              "end-clamp-26",
+              0.7880474521105675
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-1": 15.1993738132534,
+            "end-clamp-26": 17.034357365201735
+          },
+          "tip_mm": [
+            -276.96482120927175,
+            -166.1065012846345
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-24"
+          ],
+          "distal_unbraced_path_mm": 84.43636254481542,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-3-plate",
+          "path_length_mm": 398.37389729734537,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -67.33654427294128,
+            -94.05468981890814
+          ],
+          "root_support_ids": [
+            "end-clamp-2"
+          ],
+          "root_unbraced_path_mm": 56.39736148734473,
+          "station_fractions": [
+            [
+              "end-clamp-2",
+              0.1415689177176432
+            ],
+            [
+              "end-clamp-24",
+              0.7880474521105676
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-2": 15.199373813253386,
+            "end-clamp-24": 17.034357365201718
+          },
+          "tip_mm": [
+            282.3348604508818,
+            -156.80532047952715
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-25"
+          ],
+          "distal_unbraced_path_mm": 84.43636254481561,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "layer3-5-plate",
+          "path_length_mm": 398.3738972973456,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            115.1220228647107,
+            -11.287813033968632
+          ],
+          "root_support_ids": [
+            "end-clamp-0"
+          ],
+          "root_unbraced_path_mm": 56.397361487344746,
+          "station_fractions": [
+            [
+              "end-clamp-0",
+              0.14156891771764316
+            ],
+            [
+              "end-clamp-25",
+              0.7880474521105673
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-0": 15.199373813253393,
+            "end-clamp-25": 17.034357365201707
+          },
+          "tip_mm": [
+            -5.370039241610091,
+            322.9118217641617
+          ]
+        },
+        {
+          "criterion": "laminar-medial",
+          "distal_support_ids": [
+            "end-clamp-28"
+          ],
+          "distal_unbraced_path_mm": 12.000000000000004,
+          "end_region_fraction": 0.3,
+          "fraction_parameter": "path arclength",
+          "part_id": "hub-0-plate",
+          "path_length_mm": 124.0,
+          "path_offset_limit_mm": 60,
+          "root_mm": [
+            -62.0,
+            0.0
+          ],
+          "root_support_ids": [
+            "end-clamp-27",
+            "end-clamp-29"
+          ],
+          "root_unbraced_path_mm": 37.0,
+          "station_fractions": [
+            [
+              "end-clamp-27",
+              0.29838709677419356
+            ],
+            [
+              "end-clamp-29",
+              0.29838709677419356
+            ],
+            [
+              "end-clamp-28",
+              0.9032258064516129
+            ]
+          ],
+          "station_path_offsets_mm": {
+            "end-clamp-27": 43.30127018922193,
+            "end-clamp-28": 0.0,
+            "end-clamp-29": 43.30127018922193
+          },
+          "tip_mm": [
+            62.0,
+            0.0
+          ]
+        }
+      ],
+      "structural_panels": 19
     }
   },
-  "examples_checked": 19,
+  "examples_checked": 27,
   "manufacturing_revision": "triangular-symmetric-mounts-v3"
 }

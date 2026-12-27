@@ -166,6 +166,57 @@ class Moth:
 
 
 @dataclass(frozen=True)
+class Strata:
+    seed: int = 7
+    peaks: int = 3
+    basins: int = 1
+    layers: int = 7
+    ruggedness: float = 0.5
+    slope: float = 0.9
+    hollow: bool = True
+
+
+@dataclass(frozen=True)
+class Shards:
+    seed: int = 4
+    shards: int = 15
+    irregularity: float = 0.5
+    focus: float = 0.6
+    gap_mm: float = 10.0
+    relief: str = "burst"
+    facets: float = 0.5
+    facet_ribs: int = 1
+    cores: float = 0.35
+
+
+@dataclass(frozen=True)
+class Vortex:
+    arms: int = 9
+    layers: int = 2
+    sweep_deg: float = 120.0
+    blade_width: float = 0.8
+    taper: float = 0.6
+    counter: bool = True
+    stepped: bool = True
+    slits: int = 0
+    hub: float = 1.0
+    rotation_deg: float = 0.0
+
+
+@dataclass(frozen=True)
+class Moire:
+    pattern: str = "swirl"
+    layers: int = 2
+    pitch_mm: float = 30.0
+    bar_mm: float = 12.0
+    turn_deg: float = 6.0
+    shift_mm: float = 0.0
+    spokes: int = 5
+    step: float = 0.08
+    separation: float = 0.6
+
+
+@dataclass(frozen=True)
 class RibStudy:
     recipe: ModuleRecipe = ModuleRecipe()
     placements: tuple[ModulePlacement, ...] = (ModulePlacement(),)
@@ -178,9 +229,17 @@ STYLE_PARAMETERS = {
     "rib-study": RibStudy,
     "mandala": Mandala,
     "moth": Moth,
+    "strata": Strata,
+    "shards": Shards,
+    "vortex": Vortex,
+    "moire": Moire,
 }
+# Abstract compositions; each plate may use more than two clamps.
+ABSTRACT_STYLES = ("strata", "shards", "vortex", "moire")
 # Styles made of single plates on tube clamps; they share one assembly pipeline.
-PLATE_STYLES = ("laminar", "mandala", "moth")
+PLATE_STYLES = ("laminar", "mandala", "moth", *ABSTRACT_STYLES)
+# Styles that always repeat exactly at 120 degrees.
+THREEFOLD_STYLES = ("mandala", "vortex")
 
 # (low, high) for floats and integers, or the allowed values. Shared by validation,
 # the desktop editor's hints and the documentation test.
@@ -196,6 +255,29 @@ FIGURE_LIMITS = {
         "lattice": (False, True), "veins": range(3, 9), "cross_veins": range(0, 3),
         "eye_spots": range(0, 3), "eye_size": (1.0, 1.4), "abdomen": (0.6, 1.2),
         "segments": range(3, 11), "antennae": (0.0, 1.1),
+    },
+    "strata": {
+        "seed": range(0, 1000), "peaks": range(1, 6), "basins": range(0, 4),
+        "layers": range(4, 9), "ruggedness": (0.0, 1.0), "slope": (0.6, 1.5),
+        "hollow": (False, True),
+    },
+    "shards": {
+        "seed": range(0, 1000), "shards": range(6, 23), "irregularity": (0.0, 1.0),
+        "focus": (0.0, 1.0), "gap_mm": (6.0, 30.0),
+        "relief": ("burst", "crater", "wave", "scatter"), "facets": (0.0, 1.0),
+        "facet_ribs": range(1, 3), "cores": (0.0, 1.0),
+    },
+    "vortex": {
+        "arms": (3, 6, 9), "layers": range(1, 4), "sweep_deg": (30.0, 150.0),
+        "blade_width": (0.5, 1.0), "taper": (0.0, 1.0), "counter": (False, True),
+        "stepped": (False, True), "slits": range(0, 6), "hub": (0.8, 1.3),
+        "rotation_deg": (-30.0, 30.0),
+    },
+    "moire": {
+        "pattern": ("rings", "waves", "rays", "swirl"), "layers": range(2, 4),
+        "pitch_mm": (26.0, 48.0), "bar_mm": (11.0, 18.0), "turn_deg": (0.0, 30.0),
+        "shift_mm": (0.0, 80.0), "spokes": range(3, 10), "step": (0.0, 0.2),
+        "separation": (0.2, 1.0),
     },
 }
 
@@ -247,7 +329,8 @@ class DesignConfig:
     schema_version: int = 2
     units: str = "mm"
     style: str = "laminar"
-    parameters: Organism | CreatureMask | RadialWeave | RibStudy | Mandala | Moth = Organism()
+    parameters: Organism | CreatureMask | RadialWeave | (
+        RibStudy | Mandala | Moth | Strata | Shards | Vortex | Moire) = Organism()
     envelope: Envelope = Envelope()
     material: Material = Material()
     grid: Grid = Grid()
@@ -294,6 +377,14 @@ def _sculptural_modules(c):
             return p.petals * p.tiers + 1
         if c.style == "moth":
             return 5 + 4 * p.lattice + 2 * p.eye_spots
+        if c.style == "vortex":
+            return p.arms * p.layers + 1
+        if c.style == "moire":
+            return p.layers
+        if c.style == "strata":
+            return p.layers
+        if c.style == "shards":
+            return p.shards
         if c.style == "radial-weave":
             return 12
         return len(p.placements)
@@ -438,7 +529,7 @@ def validate_config(c):
             bad("envelope", "aspect ratio requires 0.7..1.4")
         if not 120 <= c.envelope.depth_mm <= 240:
             bad("envelope.depth_mm", "relief requires 120..240 mm")
-    if (c.style == "mandala" or (c.style == "laminar" and c.parameters.symmetry == "rotational")) and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.pitch_x_mm, c.grid.pitch_y_mm, c.grid.offset_mm, c.grid.origin_x_mm, c.grid.origin_y_mm)):
+    if (c.style in THREEFOLD_STYLES or (c.style == "laminar" and c.parameters.symmetry == "rotational")) and all(isinstance(v, (int, float)) and math.isfinite(v) for v in (c.grid.pitch_x_mm, c.grid.pitch_y_mm, c.grid.offset_mm, c.grid.origin_x_mm, c.grid.origin_y_mm)):
         if c.style == "laminar" and (c.parameters.arrangement != "whorl" or c.parameters.focal_count % 3):
             bad("parameters.symmetry", "exact C3 requires whorl and focal_count divisible by3")
         if (abs(c.grid.pitch_y_mm - c.grid.pitch_x_mm * math.sqrt(3) / 2) > 1e-8

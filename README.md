@@ -2,8 +2,8 @@
 
 Generate varied plywood relief sculptures from one configuration workflow.
 Choose **laminar**, **layered-creature**, **radial-weave**, **rib-study**,
-**mandala** or **moth**, then
-adjust that style's parameters. Each style keeps its useful geometry and joinery;
+**mandala**, **moth**, or one of the abstract styles **strata**, **shards**,
+**vortex** and **moire**, then adjust that style's parameters. Each style keeps its useful geometry and joinery;
 all share immutable manufactured inventory, laser cuts, preview and projection
 assets. Nominal plywood is 6 mm. Width, height and depth are independent requests;
 manufacturing dimensions never scale with the artwork.
@@ -46,13 +46,13 @@ artwork: WS2812B-style strips stand on curved plywood rails behind it and throw 
 bolt into free board holes, and all wires run behind the board on planned routes. The export has a front plan,
 a wiring drawing seen from behind, cut lists and an LED position map for the controller. Where the artwork sits
 too low for rails, small clamps carry the strips instead. Set `lighting.enabled` to `true` in JSON or the desktop
-tree; `examples/*-led.json` show it on five styles.
+tree; `examples/*-led.json` show it on six styles.
 
 | Rails from the front | Wiring from behind | Glow (sketch) |
 | --- | --- | --- |
 | ![](docs/implementation/images/led-rails/plan.webp) | ![](docs/implementation/images/led-rails/wiring.webp) | ![](docs/implementation/images/led-rails/glow.webp) |
 
-There are **six implemented generators** and **19 example configurations**, including geometry presets and supported inventory poses. The [complete matched gallery](docs/implementation/gallery.md) shows every example, its actual mounting hardware, and exact end-support evidence. All nominal-size designs use the **same physical backplate and hole grid**; 800/1400 mm presets require different board stock sizes.
+There are **ten implemented generators** and **27 example configurations**, including geometry presets and supported inventory poses. The [complete matched gallery](docs/implementation/gallery.md) shows every example, its actual mounting hardware, and exact end-support evidence. All nominal-size designs use the **same physical backplate and hole grid**; 800/1400 mm presets require different board stock sizes.
 
 The same orthographic cameras, materials and framing apply below. Front looks onto XY from +Z; three-quarter shows relief. Blue-grey end-clamp hardware is real modeled geometry; [mounting details](docs/implementation/mounting.md) explain the load paths.
 
@@ -66,6 +66,13 @@ The same orthographic cameras, materials and framing apply below. Front looks on
 | Front | ![](docs/implementation/images/gallery/mandala/front.png) | ![](docs/implementation/images/gallery/moth/front.png) |
 | Three-quarter | ![](docs/implementation/images/gallery/mandala/three-quarter.png) | ![](docs/implementation/images/gallery/moth/three-quarter.png) |
 | Projected show (simulated) | ![](docs/implementation/images/projection/lotus-bloom.webp) | ![](docs/implementation/images/projection/moth-flight.webp) |
+
+| View | Strata · `strata-basin` | Shards · `shards-burst` | Vortex · `vortex-scythe` | Moire · `moire-swirl` |
+| --- | --- | --- | --- | --- |
+| Front | ![](docs/implementation/images/gallery/strata/front.png) | ![](docs/implementation/images/gallery/shards/front.png) | ![](docs/implementation/images/gallery/vortex/front.png) | ![](docs/implementation/images/gallery/moire/front.png) |
+| Three-quarter | ![](docs/implementation/images/gallery/strata/three-quarter.png) | ![](docs/implementation/images/gallery/shards/three-quarter.png) | ![](docs/implementation/images/gallery/vortex/three-quarter.png) | ![](docs/implementation/images/gallery/moire/three-quarter.png) |
+
+![The four abstract styles under their own projection looks](docs/implementation/images/projection/abstract-looks.webp)
 
 Projection content is built from up to six layers with nine effects, twelve coordinates,
 colour ramps, tempo and part selection. Pick one of the named looks or compose your own:

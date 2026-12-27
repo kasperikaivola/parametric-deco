@@ -1,4 +1,4 @@
-"""Render all 19 example configurations once; scene, views and evidence share one CAD.
+"""Render all 27 example configurations once; scene, views and evidence share one CAD.
 
 python scripts/design_gallery.py [--reuse]
 --reuse consumes already exported result.json records (no regeneration).
@@ -26,12 +26,16 @@ from parametric_deco.geometry.symmetry import kind as symmetry_kind, verify_symm
 
 REPRESENTATIVES = {'laminar': 'organism-low', 'layered-creature': 'creature-alien-six',
                    'radial-weave': 'radial-weave', 'rib-study': 'single-module',
-                   'mandala': 'mandala-lotus', 'moth': 'moth-emperor'}
+                   'mandala': 'mandala-lotus', 'moth': 'moth-emperor',
+                   'strata': 'strata-basin', 'shards': 'shards-burst',
+                   'vortex': 'vortex-scythe', 'moire': 'moire-swirl'}
 EXAMPLES = ('organism-low', 'organism-medium', 'organism-high', 'organism-bilateral',
             'organism-small', 'organism-large', 'creature-alien-two', 'creature-mask',
             'creature-mask-raised', 'creature-alien-six', 'radial-weave',
             'radial-weave-reconfigured', 'single-module', 'intertwined', 'reconfigured',
-            'mandala-lotus', 'mandala-sunflower', 'moth-emperor', 'moth-luna')
+            'mandala-lotus', 'mandala-sunflower', 'moth-emperor', 'moth-luna',
+            'strata-basin', 'strata-summits', 'shards-burst', 'shards-lattice',
+            'vortex-scythe', 'vortex-turbine', 'moire-swirl', 'moire-rings')
 REPLAYS = {'creature-mask-raised': 'creature-mask',
            'radial-weave-reconfigured': 'radial-weave', 'reconfigured': 'intertwined'}
 
@@ -289,7 +293,7 @@ def main():
             for name, e in evidence.items()},
     })
     text = ['# All implemented families and examples', '',
-            'There are **six implemented generators**, with 19 style-bearing example configurations. '
+            'There are **ten implemented generators**, with 27 style-bearing example configurations. '
             '`examples/inventory.json` is a saved inventory input, not another design family or preset.', '',
             'Front (+Z onto XY) and three-quarter cameras, materials and framing are matched. '
             'Shadows are cast from the real layer heights. Blue-grey parts are the modeled tubes, bolts, washers, heads and nuts of every clamp, root bolts included. '
@@ -298,7 +302,7 @@ def main():
             'Every 1000 × 1000 example uses the identical manufactured board fingerprint; '
             '800 and 1400 mm size presets require separate board stock sizes with the same equilateral triangular grid (50 mm X, 25√3 mm rows, 25 mm stagger). '
             'Family-specific eye/aperture/trestle cuts are absent from the universal board. '
-            'The common board stays behind the artwork voids. Standard laminar presets repeat exact120° sectors including mounts; organism-bilateral is explicitly mirrored instead. Creature and moth geometry and every support stack are exact left/right reflections; mandalas repeat every 120°.', '',
+            'The common board stays behind the artwork voids. Standard laminar presets repeat exact120° sectors including mounts; organism-bilateral is explicitly mirrored instead. Creature and moth geometry and every support stack are exact left/right reflections; mandalas and vortices repeat every 120°; strata, shards and moire discs are free compositions.', '',
             '| Example | Family / configuration | Front | Three-quarter | End clamps / panel spans | Mounting evidence |',
             '| --- | --- | --- | --- | --- | --- |']
     for name, e in evidence.items():

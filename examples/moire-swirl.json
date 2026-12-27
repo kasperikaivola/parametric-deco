@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "style": "moire",
+  "parameters": {},
+  "projection": {
+    "preset": "interference"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

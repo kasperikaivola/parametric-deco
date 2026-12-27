@@ -52,6 +52,10 @@ def _require_family(config, layout):
         "rib-study": None,
         "mandala": "lotus-mandala-v1",
         "moth": "layered-moth-v1",
+        "strata": "contour-strata-v1",
+        "shards": "fractured-shards-v1",
+        "vortex": "blade-vortex-v1",
+        "moire": "moire-discs-v1",
     }[config.style]
     if (layout.get("family") if isinstance(layout, dict) else None) != expected:
         raise ValueError("inventory style/family differs from request; generate new cuts")

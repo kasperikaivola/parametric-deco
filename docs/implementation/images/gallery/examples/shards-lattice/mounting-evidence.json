@@ -1,0 +1,1524 @@
+{
+  "backplate": {
+    "backplate": {
+      "rotation_deg": 22.5,
+      "sides": 8
+    },
+    "definition_id": "backplate",
+    "fingerprint": "64a19588a6bd4cc032bcdc00426c8ff8a9c9537610e8a0a56d8c0c38f1e86958",
+    "grid": {
+      "edge_margin_mm": 15,
+      "hole_diameter_mm": 6.5,
+      "offset_mm": 25,
+      "origin_x_mm": 0,
+      "origin_y_mm": 0,
+      "pitch_x_mm": 50,
+      "pitch_y_mm": 43.30127018922193
+    },
+    "grid_hole_count": 361,
+    "size_mm": [
+      1000,
+      1000
+    ],
+    "standard": "universal-triangular-board-v3",
+    "stock_mm": 6
+  },
+  "end_supports": {
+    "all_parts_reach_backplate": true,
+    "revision": "triangular-symmetric-mounts-v3",
+    "spans": [
+      {
+        "part_id": "shard-0-plate",
+        "path_endpoints_mm": [
+          [
+            -5.499416277905746,
+            -38.22728660913806
+          ],
+          [
+            212.32468420659,
+            199.25021438944617
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 357.6192973685459,
+        "placed_station_fractions": [
+          0.14213250439955566,
+          0.9208523380929458
+        ],
+        "station_ids": [
+          "end-clamp-20",
+          "end-clamp-21"
+        ]
+      },
+      {
+        "part_id": "shard-1-plate",
+        "path_endpoints_mm": [
+          [
+            -285.0460440652568,
+            -31.16360249945146
+          ],
+          [
+            -100.01781278131298,
+            180.85830291141593
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 312.75415457199057,
+        "placed_station_fractions": [
+          0.13835041133025391,
+          0.8222952022986647
+        ],
+        "station_ids": [
+          "end-clamp-16",
+          "end-clamp-17"
+        ]
+      },
+      {
+        "part_id": "shard-2-plate",
+        "path_endpoints_mm": [
+          [
+            -12.788875062218764,
+            -87.30170382109381
+          ],
+          [
+            442.4725966949493,
+            -230.74231487753542
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 496.07472949793515,
+        "placed_station_fractions": [
+          0.11220753483780137,
+          0.4945117116146542,
+          0.8652750209038337
+        ],
+        "station_ids": [
+          "end-clamp-11",
+          "end-clamp-12",
+          "end-clamp-13"
+        ]
+      },
+      {
+        "part_id": "shard-3-plate",
+        "path_endpoints_mm": [
+          [
+            -192.17378459023269,
+            483.07033229618753
+          ],
+          [
+            165.24514495566697,
+            228.62946375603696
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 472.746274065912,
+        "placed_station_fractions": [
+          0.12995565946956877,
+          0.8109959788044971
+        ],
+        "station_ids": [
+          "end-clamp-9",
+          "end-clamp-10"
+        ]
+      },
+      {
+        "part_id": "shard-4-plate",
+        "path_endpoints_mm": [
+          [
+            -181.3317649018949,
+            -483.72221145202457
+          ],
+          [
+            -59.49550747066037,
+            -94.66074064637168
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 429.7862435961326,
+        "placed_station_fractions": [
+          0.1277511664655885,
+          0.832007796389361
+        ],
+        "station_ids": [
+          "end-clamp-3",
+          "end-clamp-4"
+        ]
+      },
+      {
+        "part_id": "shard-5-plate",
+        "path_endpoints_mm": [
+          [
+            465.74408363458303,
+            -216.29230206616202
+          ],
+          [
+            401.32793843281416,
+            278.44201682812684
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 524.3988771957094,
+        "placed_station_fractions": [
+          0.08743031546794841,
+          0.5483420378341359,
+          0.8700695809831478
+        ],
+        "station_ids": [
+          "end-clamp-0",
+          "end-clamp-1",
+          "end-clamp-2"
+        ]
+      },
+      {
+        "part_id": "shard-6-plate",
+        "path_endpoints_mm": [
+          [
+            -481.6656938359655,
+            21.97154813106902
+          ],
+          [
+            -216.9585128570426,
+            464.1475466818117
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 527.5602345785165,
+        "placed_station_fractions": [
+          0.10301517123501117,
+          0.8587645261569251
+        ],
+        "station_ids": [
+          "end-clamp-5",
+          "end-clamp-6"
+        ]
+      },
+      {
+        "part_id": "shard-7-plate",
+        "path_endpoints_mm": [
+          [
+            -73.99167007110886,
+            -479.88026367932116
+          ],
+          [
+            424.26724302528714,
+            -258.91829212591085
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 561.7173566327205,
+        "placed_station_fractions": [
+          0.15383200705294098,
+          0.8067458337446433
+        ],
+        "station_ids": [
+          "end-clamp-7",
+          "end-clamp-8"
+        ]
+      },
+      {
+        "part_id": "shard-8-plate",
+        "path_endpoints_mm": [
+          [
+            40.86575686087498,
+            483.25770312346555
+          ],
+          [
+            374.6164339338376,
+            294.352909626305
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 409.2633233015597,
+        "placed_station_fractions": [
+          0.18213272108675935,
+          0.8804555994090701
+        ],
+        "station_ids": [
+          "end-clamp-18",
+          "end-clamp-19"
+        ]
+      },
+      {
+        "part_id": "shard-9-plate",
+        "path_endpoints_mm": [
+          [
+            -287.693619692537,
+            -395.47939400055907
+          ],
+          [
+            -417.95274711905705,
+            -6.813103574401375
+          ]
+        ],
+        "path_kind": "laminar-medial",
+        "path_length_mm": 416.6891812075809,
+        "placed_station_fractions": [
+          0.11931422340124309,
+          0.8734543648236436
+        ],
+        "station_ids": [
+          "end-clamp-14",
+          "end-clamp-15"
+        ]
+      }
+    ],
+    "stations": [
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 140.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-0-tube-0",
+          "end-clamp-0-washer-front-1",
+          "end-clamp-0-washer-rear-2",
+          "end-clamp-0-shaft-3",
+          "end-clamp-0-head-4",
+          "end-clamp-0-locking-nut-5"
+        ],
+        "id": "end-clamp-0",
+        "module_id": "shard-5",
+        "orbit_id": "orbit-0",
+        "plate_ids": [
+          "shard-5-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-5-plate",
+        "reference_xy": [
+          450.0,
+          -173.20508075688772
+        ],
+        "shared_modules": [
+          "shard-5"
+        ],
+        "top_mm": 139.0,
+        "tube_lengths_mm": [
+          117.0
+        ],
+        "xy": [
+          450,
+          -173.20508075688772
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 140.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-1-tube-0",
+          "end-clamp-1-washer-front-1",
+          "end-clamp-1-washer-rear-2",
+          "end-clamp-1-shaft-3",
+          "end-clamp-1-head-4",
+          "end-clamp-1-locking-nut-5"
+        ],
+        "id": "end-clamp-1",
+        "module_id": "shard-5",
+        "orbit_id": "orbit-1",
+        "plate_ids": [
+          "shard-5-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-5-plate",
+        "reference_xy": [
+          375.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "shard-5"
+        ],
+        "top_mm": 139.0,
+        "tube_lengths_mm": [
+          117.0
+        ],
+        "xy": [
+          375,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 140.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-2-tube-0",
+          "end-clamp-2-washer-front-1",
+          "end-clamp-2-washer-rear-2",
+          "end-clamp-2-shaft-3",
+          "end-clamp-2-head-4",
+          "end-clamp-2-locking-nut-5"
+        ],
+        "id": "end-clamp-2",
+        "module_id": "shard-5",
+        "orbit_id": "orbit-2",
+        "plate_ids": [
+          "shard-5-plate"
+        ],
+        "purpose": "spread",
+        "reference_id": "shard-5-plate",
+        "reference_xy": [
+          275.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "shard-5"
+        ],
+        "top_mm": 139.0,
+        "tube_lengths_mm": [
+          117.0
+        ],
+        "xy": [
+          275,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 141.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-3-tube-0",
+          "end-clamp-3-washer-front-1",
+          "end-clamp-3-washer-rear-2",
+          "end-clamp-3-shaft-3",
+          "end-clamp-3-head-4",
+          "end-clamp-3-locking-nut-5"
+        ],
+        "id": "end-clamp-3",
+        "module_id": "shard-4",
+        "orbit_id": "orbit-3",
+        "plate_ids": [
+          "shard-4-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-4-plate",
+        "reference_xy": [
+          -150.0,
+          -433.0127018922193
+        ],
+        "shared_modules": [
+          "shard-4"
+        ],
+        "top_mm": 140.0,
+        "tube_lengths_mm": [
+          118.0
+        ],
+        "xy": [
+          -150,
+          -433.0127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 150,
+          "length_mm": 141.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-4-tube-0",
+          "end-clamp-4-washer-front-1",
+          "end-clamp-4-washer-rear-2",
+          "end-clamp-4-shaft-3",
+          "end-clamp-4-head-4",
+          "end-clamp-4-locking-nut-5"
+        ],
+        "id": "end-clamp-4",
+        "module_id": "shard-4",
+        "orbit_id": "orbit-4",
+        "plate_ids": [
+          "shard-4-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-4-plate",
+        "reference_xy": [
+          -125.0,
+          -129.9038105676658
+        ],
+        "shared_modules": [
+          "shard-4"
+        ],
+        "top_mm": 140.0,
+        "tube_lengths_mm": [
+          118.0
+        ],
+        "xy": [
+          -125,
+          -129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-5-tube-0",
+          "end-clamp-5-washer-front-1",
+          "end-clamp-5-washer-rear-2",
+          "end-clamp-5-shaft-3",
+          "end-clamp-5-head-4",
+          "end-clamp-5-locking-nut-5"
+        ],
+        "id": "end-clamp-5",
+        "module_id": "shard-6",
+        "orbit_id": "orbit-5",
+        "plate_ids": [
+          "shard-6-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-6-plate",
+        "reference_xy": [
+          -425.0,
+          43.30127018922193
+        ],
+        "shared_modules": [
+          "shard-6"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          -425,
+          43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 180.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-6-tube-0",
+          "end-clamp-6-washer-front-1",
+          "end-clamp-6-washer-rear-2",
+          "end-clamp-6-shaft-3",
+          "end-clamp-6-head-4",
+          "end-clamp-6-locking-nut-5"
+        ],
+        "id": "end-clamp-6",
+        "module_id": "shard-6",
+        "orbit_id": "orbit-6",
+        "plate_ids": [
+          "shard-6-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-6-plate",
+        "reference_xy": [
+          -225.0,
+          389.7114317029974
+        ],
+        "shared_modules": [
+          "shard-6"
+        ],
+        "top_mm": 178.0,
+        "tube_lengths_mm": [
+          156.0
+        ],
+        "xy": [
+          -225,
+          389.7114317029974
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 160,
+          "length_mm": 152.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-7-tube-0",
+          "end-clamp-7-washer-front-1",
+          "end-clamp-7-washer-rear-2",
+          "end-clamp-7-shaft-3",
+          "end-clamp-7-head-4",
+          "end-clamp-7-locking-nut-5"
+        ],
+        "id": "end-clamp-7",
+        "module_id": "shard-7",
+        "orbit_id": "orbit-7",
+        "plate_ids": [
+          "shard-7-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-7-plate",
+        "reference_xy": [
+          0.0,
+          -433.0127018922193
+        ],
+        "shared_modules": [
+          "shard-7"
+        ],
+        "top_mm": 151.0,
+        "tube_lengths_mm": [
+          129.0
+        ],
+        "xy": [
+          0,
+          -433.0127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 160,
+          "length_mm": 152.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-8-tube-0",
+          "end-clamp-8-washer-front-1",
+          "end-clamp-8-washer-rear-2",
+          "end-clamp-8-shaft-3",
+          "end-clamp-8-head-4",
+          "end-clamp-8-locking-nut-5"
+        ],
+        "id": "end-clamp-8",
+        "module_id": "shard-7",
+        "orbit_id": "orbit-8",
+        "plate_ids": [
+          "shard-7-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-7-plate",
+        "reference_xy": [
+          325.0,
+          -303.1088913245535
+        ],
+        "shared_modules": [
+          "shard-7"
+        ],
+        "top_mm": 151.0,
+        "tube_lengths_mm": [
+          129.0
+        ],
+        "xy": [
+          325,
+          -303.1088913245535
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 120,
+          "length_mm": 120.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-9-tube-0",
+          "end-clamp-9-washer-front-1",
+          "end-clamp-9-washer-rear-2",
+          "end-clamp-9-shaft-3",
+          "end-clamp-9-head-4",
+          "end-clamp-9-locking-nut-5"
+        ],
+        "id": "end-clamp-9",
+        "module_id": "shard-3",
+        "orbit_id": "orbit-9",
+        "plate_ids": [
+          "shard-3-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-3-plate",
+        "reference_xy": [
+          -150.0,
+          433.0127018922193
+        ],
+        "shared_modules": [
+          "shard-3"
+        ],
+        "top_mm": 117.0,
+        "tube_lengths_mm": [
+          95.0
+        ],
+        "xy": [
+          -150,
+          433.0127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 120,
+          "length_mm": 120.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-10-tube-0",
+          "end-clamp-10-washer-front-1",
+          "end-clamp-10-washer-rear-2",
+          "end-clamp-10-shaft-3",
+          "end-clamp-10-head-4",
+          "end-clamp-10-locking-nut-5"
+        ],
+        "id": "end-clamp-10",
+        "module_id": "shard-3",
+        "orbit_id": "orbit-10",
+        "plate_ids": [
+          "shard-3-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-3-plate",
+        "reference_xy": [
+          75.0,
+          216.50635094610965
+        ],
+        "shared_modules": [
+          "shard-3"
+        ],
+        "top_mm": 117.0,
+        "tube_lengths_mm": [
+          95.0
+        ],
+        "xy": [
+          75,
+          216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 92.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-11-tube-0",
+          "end-clamp-11-washer-front-1",
+          "end-clamp-11-washer-rear-2",
+          "end-clamp-11-shaft-3",
+          "end-clamp-11-head-4",
+          "end-clamp-11-locking-nut-5"
+        ],
+        "id": "end-clamp-11",
+        "module_id": "shard-2",
+        "orbit_id": "orbit-11",
+        "plate_ids": [
+          "shard-2-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-2-plate",
+        "reference_xy": [
+          25.0,
+          -129.9038105676658
+        ],
+        "shared_modules": [
+          "shard-2"
+        ],
+        "top_mm": 91.0,
+        "tube_lengths_mm": [
+          69.0
+        ],
+        "xy": [
+          25,
+          -129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 92.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-12-tube-0",
+          "end-clamp-12-washer-front-1",
+          "end-clamp-12-washer-rear-2",
+          "end-clamp-12-shaft-3",
+          "end-clamp-12-head-4",
+          "end-clamp-12-locking-nut-5"
+        ],
+        "id": "end-clamp-12",
+        "module_id": "shard-2",
+        "orbit_id": "orbit-12",
+        "plate_ids": [
+          "shard-2-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-2-plate",
+        "reference_xy": [
+          375.0,
+          -216.50635094610965
+        ],
+        "shared_modules": [
+          "shard-2"
+        ],
+        "top_mm": 91.0,
+        "tube_lengths_mm": [
+          69.0
+        ],
+        "xy": [
+          375,
+          -216.50635094610965
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 95,
+          "length_mm": 92.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-13-tube-0",
+          "end-clamp-13-washer-front-1",
+          "end-clamp-13-washer-rear-2",
+          "end-clamp-13-shaft-3",
+          "end-clamp-13-head-4",
+          "end-clamp-13-locking-nut-5"
+        ],
+        "id": "end-clamp-13",
+        "module_id": "shard-2",
+        "orbit_id": "orbit-13",
+        "plate_ids": [
+          "shard-2-plate"
+        ],
+        "purpose": "spread",
+        "reference_id": "shard-2-plate",
+        "reference_xy": [
+          225.0,
+          -43.30127018922193
+        ],
+        "shared_modules": [
+          "shard-2"
+        ],
+        "top_mm": 91.0,
+        "tube_lengths_mm": [
+          69.0
+        ],
+        "xy": [
+          225,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 175.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-14-tube-0",
+          "end-clamp-14-washer-front-1",
+          "end-clamp-14-washer-rear-2",
+          "end-clamp-14-shaft-3",
+          "end-clamp-14-head-4",
+          "end-clamp-14-locking-nut-5"
+        ],
+        "id": "end-clamp-14",
+        "module_id": "shard-9",
+        "orbit_id": "orbit-14",
+        "plate_ids": [
+          "shard-9-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-9-plate",
+        "reference_xy": [
+          -300.0,
+          -346.41016151377545
+        ],
+        "shared_modules": [
+          "shard-9"
+        ],
+        "top_mm": 174.0,
+        "tube_lengths_mm": [
+          152.0
+        ],
+        "xy": [
+          -300,
+          -346.41016151377545
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 180,
+          "length_mm": 175.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-15-tube-0",
+          "end-clamp-15-washer-front-1",
+          "end-clamp-15-washer-rear-2",
+          "end-clamp-15-shaft-3",
+          "end-clamp-15-head-4",
+          "end-clamp-15-locking-nut-5"
+        ],
+        "id": "end-clamp-15",
+        "module_id": "shard-9",
+        "orbit_id": "orbit-15",
+        "plate_ids": [
+          "shard-9-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-9-plate",
+        "reference_xy": [
+          -375.0,
+          -43.30127018922193
+        ],
+        "shared_modules": [
+          "shard-9"
+        ],
+        "top_mm": 174.0,
+        "tube_lengths_mm": [
+          152.0
+        ],
+        "xy": [
+          -375,
+          -43.30127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-16-tube-0",
+          "end-clamp-16-washer-front-1",
+          "end-clamp-16-washer-rear-2",
+          "end-clamp-16-shaft-3",
+          "end-clamp-16-head-4",
+          "end-clamp-16-locking-nut-5"
+        ],
+        "id": "end-clamp-16",
+        "module_id": "shard-1",
+        "orbit_id": "orbit-16",
+        "plate_ids": [
+          "shard-1-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-1-plate",
+        "reference_xy": [
+          -250.0,
+          0.0
+        ],
+        "shared_modules": [
+          "shard-1"
+        ],
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
+        "xy": [
+          -250,
+          0.0
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 90,
+          "length_mm": 90.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-17-tube-0",
+          "end-clamp-17-washer-front-1",
+          "end-clamp-17-washer-rear-2",
+          "end-clamp-17-shaft-3",
+          "end-clamp-17-head-4",
+          "end-clamp-17-locking-nut-5"
+        ],
+        "id": "end-clamp-17",
+        "module_id": "shard-1",
+        "orbit_id": "orbit-17",
+        "plate_ids": [
+          "shard-1-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-1-plate",
+        "reference_xy": [
+          -125.0,
+          129.9038105676658
+        ],
+        "shared_modules": [
+          "shard-1"
+        ],
+        "top_mm": 88.0,
+        "tube_lengths_mm": [
+          66.0
+        ],
+        "xy": [
+          -125,
+          129.9038105676658
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 134.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-18-tube-0",
+          "end-clamp-18-washer-front-1",
+          "end-clamp-18-washer-rear-2",
+          "end-clamp-18-shaft-3",
+          "end-clamp-18-head-4",
+          "end-clamp-18-locking-nut-5"
+        ],
+        "id": "end-clamp-18",
+        "module_id": "shard-8",
+        "orbit_id": "orbit-18",
+        "plate_ids": [
+          "shard-8-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-8-plate",
+        "reference_xy": [
+          100.0,
+          433.0127018922193
+        ],
+        "shared_modules": [
+          "shard-8"
+        ],
+        "top_mm": 133.0,
+        "tube_lengths_mm": [
+          111.0
+        ],
+        "xy": [
+          100,
+          433.0127018922193
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 140,
+          "length_mm": 134.0,
+          "type": "hex bolt, cut to length"
+        },
+        "hardware_ids": [
+          "end-clamp-19-tube-0",
+          "end-clamp-19-washer-front-1",
+          "end-clamp-19-washer-rear-2",
+          "end-clamp-19-shaft-3",
+          "end-clamp-19-head-4",
+          "end-clamp-19-locking-nut-5"
+        ],
+        "id": "end-clamp-19",
+        "module_id": "shard-8",
+        "orbit_id": "orbit-19",
+        "plate_ids": [
+          "shard-8-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-8-plate",
+        "reference_xy": [
+          325.0,
+          303.1088913245535
+        ],
+        "shared_modules": [
+          "shard-8"
+        ],
+        "top_mm": 133.0,
+        "tube_lengths_mm": [
+          111.0
+        ],
+        "xy": [
+          325,
+          303.1088913245535
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 35,
+          "length_mm": 35.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-20-tube-0",
+          "end-clamp-20-washer-front-1",
+          "end-clamp-20-washer-rear-2",
+          "end-clamp-20-shaft-3",
+          "end-clamp-20-head-4",
+          "end-clamp-20-locking-nut-5"
+        ],
+        "id": "end-clamp-20",
+        "module_id": "shard-0",
+        "orbit_id": "orbit-20",
+        "plate_ids": [
+          "shard-0-plate"
+        ],
+        "purpose": "root",
+        "reference_id": "shard-0-plate",
+        "reference_xy": [
+          50.0,
+          0.0
+        ],
+        "shared_modules": [
+          "shard-0"
+        ],
+        "top_mm": 32.0,
+        "tube_lengths_mm": [
+          10.0
+        ],
+        "xy": [
+          50,
+          0.0
+        ]
+      },
+      {
+        "board_top_mm": 16.0,
+        "bolt": {
+          "buy_length_mm": 35,
+          "length_mm": 35.0,
+          "type": "hex bolt"
+        },
+        "hardware_ids": [
+          "end-clamp-21-tube-0",
+          "end-clamp-21-washer-front-1",
+          "end-clamp-21-washer-rear-2",
+          "end-clamp-21-shaft-3",
+          "end-clamp-21-head-4",
+          "end-clamp-21-locking-nut-5"
+        ],
+        "id": "end-clamp-21",
+        "module_id": "shard-0",
+        "orbit_id": "orbit-21",
+        "plate_ids": [
+          "shard-0-plate"
+        ],
+        "purpose": "distal",
+        "reference_id": "shard-0-plate",
+        "reference_xy": [
+          200.0,
+          173.20508075688772
+        ],
+        "shared_modules": [
+          "shard-0"
+        ],
+        "top_mm": 32.0,
+        "tube_lengths_mm": [
+          10.0
+        ],
+        "xy": [
+          200,
+          173.20508075688772
+        ]
+      }
+    ],
+    "symmetry": "none"
+  },
+  "manufactured_support_spans": [
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-21"
+      ],
+      "distal_unbraced_path_mm": 28.304731239563967,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-0-plate",
+      "path_length_mm": 357.6192973685459,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -5.499416277905746,
+        -38.22728660913806
+      ],
+      "root_support_ids": [
+        "end-clamp-20"
+      ],
+      "root_unbraced_path_mm": 50.82932635660086,
+      "station_fractions": [
+        [
+          "end-clamp-20",
+          0.14213250439955566
+        ],
+        [
+          "end-clamp-21",
+          0.9208523380929458
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-20": 46.773147243154725,
+        "end-clamp-21": 5.8274669489467446
+      },
+      "tip_mm": [
+        212.32468420659,
+        199.25021438944617
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-17"
+      ],
+      "distal_unbraced_path_mm": 55.57791376846773,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-1-plate",
+      "path_length_mm": 312.75415457199057,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -285.0460440652568,
+        -31.16360249945146
+      ],
+      "root_support_ids": [
+        "end-clamp-16"
+      ],
+      "root_unbraced_path_mm": 43.26966593028071,
+      "station_fractions": [
+        [
+          "end-clamp-16",
+          0.13835041133025391
+        ],
+        [
+          "end-clamp-17",
+          0.8222952022986647
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-16": 18.045270638631415,
+        "end-clamp-17": 11.469461153437928
+      },
+      "tip_mm": [
+        -100.01781278131298,
+        180.85830291141593
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-12"
+      ],
+      "distal_unbraced_path_mm": 66.83365756174568,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-2-plate",
+      "path_length_mm": 496.07472949793515,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -12.788875062218764,
+        -87.30170382109381
+      ],
+      "root_support_ids": [
+        "end-clamp-11"
+      ],
+      "root_unbraced_path_mm": 55.66332249229245,
+      "station_fractions": [
+        [
+          "end-clamp-11",
+          0.11220753483780137
+        ],
+        [
+          "end-clamp-13",
+          0.4945117116146542
+        ],
+        [
+          "end-clamp-12",
+          0.8652750209038337
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-11": 5.047359753581197,
+        "end-clamp-12": 16.984586857956295,
+        "end-clamp-13": 88.1924871278883
+      },
+      "tip_mm": [
+        442.4725966949493,
+        -230.74231487753542
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-10"
+      ],
+      "distal_unbraced_path_mm": 89.35094680364864,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-3-plate",
+      "path_length_mm": 472.746274065912,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -192.17378459023269,
+        483.07033229618753
+      ],
+      "root_support_ids": [
+        "end-clamp-9"
+      ],
+      "root_unbraced_path_mm": 61.43605380801709,
+      "station_fractions": [
+        [
+          "end-clamp-9",
+          0.12995565946956877
+        ],
+        [
+          "end-clamp-10",
+          0.8109959788044971
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-10": 10.30787332612665,
+        "end-clamp-9": 24.35801165587974
+      },
+      "tip_mm": [
+        165.24514495566697,
+        228.62946375603696
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-4"
+      ],
+      "distal_unbraced_path_mm": 72.20073814325322,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-4-plate",
+      "path_length_mm": 429.7862435961326,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -181.3317649018949,
+        -483.72221145202457
+      ],
+      "root_support_ids": [
+        "end-clamp-3"
+      ],
+      "root_unbraced_path_mm": 54.90569395026951,
+      "station_fractions": [
+        [
+          "end-clamp-3",
+          0.1277511664655885
+        ],
+        [
+          "end-clamp-4",
+          0.832007796389361
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-3": 17.697471298025206,
+        "end-clamp-4": 8.216685594398845
+      },
+      "tip_mm": [
+        -59.49550747066037,
+        -94.66074064637168
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-1"
+      ],
+      "distal_unbraced_path_mm": 68.13536584600534,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-5-plate",
+      "path_length_mm": 524.3988771957094,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        465.74408363458303,
+        -216.29230206616202
+      ],
+      "root_support_ids": [
+        "end-clamp-0"
+      ],
+      "root_unbraced_path_mm": 45.84835926425881,
+      "station_fractions": [
+        [
+          "end-clamp-0",
+          0.08743031546794841
+        ],
+        [
+          "end-clamp-2",
+          0.5483420378341359
+        ],
+        [
+          "end-clamp-1",
+          0.8700695809831478
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-0": 0.53341288162047,
+        "end-clamp-1": 4.558657011162955,
+        "end-clamp-2": 87.74317352315559
+      },
+      "tip_mm": [
+        401.32793843281416,
+        278.44201682812684
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-6"
+      ],
+      "distal_unbraced_path_mm": 74.51021971146052,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-6-plate",
+      "path_length_mm": 527.5602345785165,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -481.6656938359655,
+        21.97154813106902
+      ],
+      "root_support_ids": [
+        "end-clamp-5"
+      ],
+      "root_unbraced_path_mm": 54.34670790188854,
+      "station_fractions": [
+        [
+          "end-clamp-5",
+          0.10301517123501117
+        ],
+        [
+          "end-clamp-6",
+          0.8587645261569251
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-5": 21.809397693430977,
+        "end-clamp-6": 6.675019290611287
+      },
+      "tip_mm": [
+        -216.9585128570426,
+        464.1475466818117
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-8"
+      ],
+      "distal_unbraced_path_mm": 108.55421942721927,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-7-plate",
+      "path_length_mm": 561.7173566327205,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -73.99167007110886,
+        -479.88026367932116
+      ],
+      "root_support_ids": [
+        "end-clamp-7"
+      ],
+      "root_unbraced_path_mm": 86.41010836728401,
+      "station_fractions": [
+        [
+          "end-clamp-7",
+          0.15383200705294098
+        ],
+        [
+          "end-clamp-8",
+          0.8067458337446433
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-7": 20.527969810194243,
+        "end-clamp-8": 4.7868328361530255
+      },
+      "tip_mm": [
+        424.26724302528714,
+        -258.91829212591085
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-19"
+      ],
+      "distal_unbraced_path_mm": 48.92513866793689,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-8-plate",
+      "path_length_mm": 409.2633233015597,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        40.86575686087498,
+        483.25770312346555
+      ],
+      "root_support_ids": [
+        "end-clamp-18"
+      ],
+      "root_unbraced_path_mm": 74.54024271392319,
+      "station_fractions": [
+        [
+          "end-clamp-18",
+          0.18213272108675935
+        ],
+        [
+          "end-clamp-19",
+          0.8804555994090701
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-18": 26.771960069033035,
+        "end-clamp-19": 14.95900965616441
+      },
+      "tip_mm": [
+        374.6164339338376,
+        294.352909626305
+      ]
+    },
+    {
+      "criterion": "laminar-medial",
+      "distal_support_ids": [
+        "end-clamp-15"
+      ],
+      "distal_unbraced_path_mm": 52.7301971070292,
+      "end_region_fraction": 0.3,
+      "fraction_parameter": "path arclength",
+      "part_id": "shard-9-plate",
+      "path_length_mm": 416.6891812075809,
+      "path_offset_limit_mm": 60,
+      "root_mm": [
+        -287.693619692537,
+        -395.47939400055907
+      ],
+      "root_support_ids": [
+        "end-clamp-14"
+      ],
+      "root_unbraced_path_mm": 49.71694605548237,
+      "station_fractions": [
+        [
+          "end-clamp-14",
+          0.11931422340124309
+        ],
+        [
+          "end-clamp-15",
+          0.8734543648236436
+        ]
+      ],
+      "station_path_offsets_mm": {
+        "end-clamp-14": 9.352103936023981,
+        "end-clamp-15": 18.26893591035337
+      },
+      "tip_mm": [
+        -417.95274711905705,
+        -6.813103574401375
+      ]
+    }
+  ],
+  "symmetry": {
+    "actual_extruded_material_hardware_and_layer_orbits": "PASS",
+    "group": "none"
+  },
+  "upright_joinery": []
+}

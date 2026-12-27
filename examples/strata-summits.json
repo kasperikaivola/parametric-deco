@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "style": "strata",
+  "parameters": {
+    "seed": 40,
+    "peaks": 4,
+    "basins": 3,
+    "layers": 7,
+    "slope": 0.6
+  },
+  "projection": {
+    "preset": "aurora"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}

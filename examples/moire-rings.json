@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "style": "moire",
+  "parameters": {
+    "pattern": "rings",
+    "shift_mm": 40.0
+  },
+  "projection": {
+    "preset": "ripple"
+  },
+  "envelope": {
+    "width_mm": 1000,
+    "height_mm": 1000,
+    "depth_mm": 200
+  }
+}
